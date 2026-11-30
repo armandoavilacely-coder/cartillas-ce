@@ -1531,3 +1531,10 @@ QUE FALTA
 - Fuentes: MEN, Guía 34 actualizada (PDF articles-430002_recurso_3, pp. 10, 66-67) y comunicado del 6 de agosto de 2026 (19 a 15 procesos, 93 a 45 componentes).
 - Revisado: la "Circular 134 del 22 de septiembre de 2026" que circula en redes es de la SED Nariño, no del MEN; no se usó.
 - Para la otra IA: se respetaron los bloques por nivel (solo cambió el contenido de d-doc-pri, d-doc-sec y d-doc-dir); no se regeneró br-ddoc.
+
+## 2026-11-30 · Admin: registro de envíos de correos (php.pak + cartilla.enc)
+- Problema: si un envío masivo se cortaba (límite diario, sin conexión, se cerró la página), no se sabía a quién le llegó y a quién faltaba.
+- Servidor (acceso/lib.php y api.php): ops nuevas msg_camp_crear, msg_camp_lista y msg_camp_ver. Cada envío masivo crea un registro en ce_data/campanas/<id>.json (se guardan los 80 más recientes) con el asunto, el cuerpo, la imagen, el botón y la lista de destinatarios. msg_enviar acepta "camp" y marca a cada persona: ok, fallo (con el error) u omitido (baja, sin correo, sin mercadeo, sin código, correo no válido). El límite diario NO se marca: esa persona queda pendiente. Los programados también crean su registro (campo camp en programados.json) y lo pasan en cada tanda.
+- Panel (Email marketing): botón «📋 Registro de envíos» con la lista de envíos (enviados, pendientes, fallos, omitidos) y el detalle persona por persona, filtros, «⬇ Descargar CSV», «Copiar correos pendientes» y «▶ Continuar con los pendientes», que reenvía el mismo correo solo a pendientes y fallidos. Registran: Enviar ahora, Lista CSV, Avance de clientes y Programados.
+- Compatible: si el servidor aún no tiene el lib.php nuevo, el panel envía como antes (sin registro).
+- Para la otra IA: al regenerar la cartilla conserva campIni, campDlg y el parámetro camp en los tres envíos; al regenerar lib.php conserva $cm(...) en msg_enviar.
