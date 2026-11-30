@@ -1525,3 +1525,9 @@ QUE FALTA
 ## 2026-11-20 · Decisión: NO subir precios por ahora
 - Ariel decidió no cambiar precios (ventas bajas). No se regeneraron páginas con ALZA.
 - Pendiente de decidir: wompi.php aplica +10000 automático desde epoch 1795237200 (21 nov 00:00 Bogotá). Confirmar con Ariel si se quita esa fecha.
+
+## 2026-11-30 · Docentes: Guía 34 de 2026, enfoques y nombres de áreas (cartilla.enc)
+- Que: (1) lección nueva en fd-gd (bloque d-doc-dir, _o 16): "Los enfoques de la Guía 34 de 2026: formación integral, liderazgo distribuido y los demás", con los 10 enfoques de la p. 10 de la Guía, liderazgo distribuido (pp. 13, 16, 23-24), caso y "cómo te lo preguntan". (2) 5 preguntas de caso nuevas en fd-gd (_o 107 a 111, nuevo=true, respuestas 1/0/2/3/1). (3) Donde el texto habla de la Guía 34 o de la autoevaluación se cambiaron los nombres viejos de las áreas por los de 2026 (directiva y estratégica, académica y pedagógica, administrativa y financiera, y de la comunidad): fun-aula (pri y sec), fd-gd (lección 0 y una pregunta), esp-frec, esp-fcoo y esp-rec. No se tocaron los títulos "Gestión directiva/académica/administrativa/comunitaria" de las competencias funcionales ni la evaluación de desempeño, porque esos nombres son los del Manual (Res. 3842 de 2022) y del Decreto 3782.
+- Fuentes: MEN, Guía 34 actualizada (PDF articles-430002_recurso_3, pp. 10, 66-67) y comunicado del 6 de agosto de 2026 (19 a 15 procesos, 93 a 45 componentes).
+- Revisado: la "Circular 134 del 22 de septiembre de 2026" que circula en redes es de la SED Nariño, no del MEN; no se usó.
+- Para la otra IA: se respetaron los bloques por nivel (solo cambió el contenido de d-doc-pri, d-doc-sec y d-doc-dir); no se regeneró br-ddoc.
