@@ -1544,3 +1544,9 @@ QUE FALTA
 - Generador: /tmp/cce/page/mkcurso_pgn.py (usa como plantilla guias/material-de-estudio-procuraduria-2026.html).
 - Enlaces internos agregados en «Sigue estudiando» de: material de estudio, guía Procuraduría 2026, ejes temáticos (concursos y guias). Sitemap: nueva URL.
 - OJO otra IA: este paquete se armó desde el sitio.pak vigente (no desde /tmp/cce/site2, que está desactualizado).
+
+## 2026-12-01 · Noticia: Procuraduría publicó la lista definitiva (consolidado de admitidos y no admitidos) (sitio.pak)
+- QUÉ SE HIZO: noticia nueva guias/noticia-procuraduria-lista-definitiva-admitidos-publicada (NewsArticle, tarjeta propia og-noticia-procuraduria-lista-definitiva-admitidos-publicada.png, bloque Compartir y resumen ce-copy con emojis). Es la noticia principal de /guias/noticias-concursos (la de DIAN acceso a pruebas pasó a la primera tarjeta de "Últimas noticias"), está de primera en "Para no perderte" y en el sitemap. La noticia del 8 de nov (calendario hasta la lista definitiva) lleva aviso de actualización con enlace a la nueva.
+- DATOS (de la captura del portal oficial que mandó Ariel): aviso "Consolidado de la Lista de Admitidos y No Admitidos etapa de Verificación de Requisitos Mínimos" publicado el 2026/11/30 8:00 p. m.; "Decisión recursos de apelación" el 2026/11/26 8:00 a. m.; contador del portal: 295.925 inscritos y 38.940 preinscritos. La fecha de la prueba sigue sin publicarse (mayo de 2027 como preliminar).
+- CÓMO: herramientas/noticias/mknot_pgn_lista.py (clona la noticia del 8 de nov como plantilla) y og-procuraduria-lista-definitiva.html (tarjeta, fuentes locales Inter/DejaVu porque /tmp/cce/fonts ya no existe). Paquete armado desde el sitio.pak vigente.
+- FALTA (Ariel): pedir indexación en Search Console y pasar el enlace por el depurador de Facebook.
