@@ -1538,3 +1538,9 @@ QUE FALTA
 - Panel (Email marketing): botón «📋 Registro de envíos» con la lista de envíos (enviados, pendientes, fallos, omitidos) y el detalle persona por persona, filtros, «⬇ Descargar CSV», «Copiar correos pendientes» y «▶ Continuar con los pendientes», que reenvía el mismo correo solo a pendientes y fallidos. Registran: Enviar ahora, Lista CSV, Avance de clientes y Programados.
 - Compatible: si el servidor aún no tiene el lib.php nuevo, el panel envía como antes (sin registro).
 - Para la otra IA: al regenerar la cartilla conserva campIni, campDlg y el parámetro camp en los tres envíos; al regenerar lib.php conserva $cm(...) en msg_enviar.
+
+## 2026-11-30 · Nueva página SEO: Curso concurso Procuraduría 2026 (sitio.pak)
+- Página nueva /guias/curso-concurso-procuraduria-2026 (palabra clave "curso concurso Procuraduría"). Presenta la cartilla como curso virtual a tu ritmo (sin clases en vivo): cómo funciona, qué incluye, módulos (ejes), pesos de la prueba, plan de estudio sugerido de diciembre a mayo, precios por nivel ($50.000 a $65.000), CTA a pagar.html?c=pgn, buscador de ejes y WhatsApp. JSON-LD: BreadcrumbList, Course (AggregateOffer 50000-65000 COP) y FAQPage (7 preguntas).
+- Generador: /tmp/cce/page/mkcurso_pgn.py (usa como plantilla guias/material-de-estudio-procuraduria-2026.html).
+- Enlaces internos agregados en «Sigue estudiando» de: material de estudio, guía Procuraduría 2026, ejes temáticos (concursos y guias). Sitemap: nueva URL.
+- OJO otra IA: este paquete se armó desde el sitio.pak vigente (no desde /tmp/cce/site2, que está desactualizado).
