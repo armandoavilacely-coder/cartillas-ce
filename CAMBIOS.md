@@ -1587,3 +1587,8 @@ QUE FALTA
 - Servidor (cm_contactos en acceso/lib.php): las cuentas gratis de accesos_admin (c='gratis') ahora salen con tipo 'reg', origen "cuenta gratis", concurso = sus intereses (sub + interes, p. ej. "pgn doc") y fecha de alta; antes salían como "cliente" con concurso "gratis" y el filtro por concurso las escondía. Siguen usando el id c:<fp>, así que msg_enviar y el registro de envíos funcionan igual.
 - Panel: «Quiénes» abre en "Todos" (antes "Clientes con código"); opción nueva "Registrados con cuenta gratis"; "Clientes con código" pasa a "Clientes que compraron". «Concurso» agrega ESE y Docentes; CAR ahora también reconoce "Corporaciones Autónomas Regionales" (texto de los suscriptores) y ESE reconoce "E.S.E. 2". La columna de origen dice "cuenta gratis".
 - Recordatorio: un mensaje marcado como comercial solo sale a quienes autorizaron mercadeo (suscriptores con casilla, clientes y registrados con mk).
+
+## 2026-12-03 · Email marketing: filtro «Interesados que aún no compran» (cartilla.enc)
+- Qué: opción nueva en «Quiénes». Muestra suscriptores y registrados con cuenta gratis que no han comprado el acceso al concurso elegido en «Concurso» (cruce por correo, sin mayúsculas, y por los últimos 10 dígitos del celular contra los contactos tipo cli). Quien compró otro concurso sí aparece; con Concurso = Todos se excluye a cualquiera que haya comprado algo. Índice de clientes calculado una vez por carga del panel (ixc/yaCompro, CCF con las mismas expresiones del filtro de concurso).
+- Por qué: Ariel quiere hacer seguimiento (secuencia de correos) a los interesados que no han comprado, sin escribirle de venta a quien ya pagó.
+- Solo cambia el panel; el servidor no se tocó. Maqueta aprobada por Ariel el 3 de dic.
