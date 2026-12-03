@@ -1,3 +1,14 @@
+## 2026-12-02 · SEO: títulos y descripciones de páginas con mucho alcance y pocos clics, noticias actualizadas y simulacro de 30 (sitio.pak)
+- POR QUÉ: en Search Console (3 al 30 de nov.) varias páginas salían mucho en Google pero casi nadie entraba (CTR de 0,8 % a 4,1 %), y algunas noticias tenían datos vencidos. Además, la página del curso de Procuraduría ofrecía "10 preguntas gratis" (regla: siempre el simulacro gratis de 30 preguntas).
+- Títulos y descripciones nuevos (title, description, og y JSON-LD, dateModified 2026-12-02): docentes-fechas (1.937 impresiones, 2,7 %), docentes-empleo-docente-orientador (798, 4,1 %), guia-procuraduria-2026 (820, 1,3 %), noticia DIAN resultados 20 nov (1.181, 0,8 %), noticia DIAN reclamaciones 27 nov (442, 1,4 %), noticia Procuraduría cronograma (423, 0,9 %) y noticia DIAN acceso a pruebas.
+- Avisos «Actualización» (caja amarilla) en las noticias vencidas, con enlace a la noticia vigente: DIAN resultados y DIAN reclamaciones → jornada del 6 de dic.; Procuraduría cronograma → lista definitiva publicada.
+- Noticia DIAN acceso a pruebas: la fecha ya está anunciada (aviso CNSC 27 nov.): jornada domingo 6 de dic., puertas 7:30-8:30 a. m., complemento de reclamación 7 o 9 de dic. (el 8 es festivo); la citación ya está en SIMO «Alertas». También se actualizó su tarjeta en noticias-concursos.
+- Guía Procuraduría: la lista definitiva "se publicó" el 30 de nov. (antes "se publica"), cómo consultar (Mi Cuenta → «Ver mi estado en el concurso»; en el PDF solo por número de registro), línea de tiempo con el 30 de nov. cumplido y FAQ al día.
+- Curso Procuraduría: botón «Prueba 10 preguntas gratis» (/procuraduria) → «Simulacro gratis de 30 preguntas» (/guias/simulacro-procuraduria).
+- Sitemap: lastmod 2026-12-02 en las 9 páginas tocadas.
+- CÓMO: /tmp/seo/patch.py sobre el sitio.pak vigente (7506281); verificado: mismas 1.437 entradas, solo cambian los 10 archivos listados.
+- FALTA (Ariel): pedir indexación en Search Console de estas páginas y de las nuevas (curso Procuraduría, lista definitiva, ejes temáticos).
+
 ## 2026-11-27 · Noticia: DIAN 2676, jornada de acceso a pruebas (sitio.pak)
 **Qué:** nueva noticia guias/noticia-dian-2676-acceso-a-pruebas-ver-tu-examen.html (con imagen og propia): quién puede ir, ciudad y citación en SIMO («Alertas»), horario (7:30 apertura, 8:00 inicio, 8:30 cierre de puertas, 10:30 fin), material que se entrega, documentos válidos, elementos permitidos y prohibidos, acuerdo de confidencialidad y plazo de 2 días hábiles para completar la reclamación. Se vuelve la principal en noticias-concursos (la del cierre de reclamaciones pasa a «Últimas noticias»), se enlaza desde dian.html bajo el título y se agrega al sitemap.
 **Por qué:** la CNSC publicó en noviembre la Guía de Orientación al Aspirante para el acceso al material de las pruebas escritas del Proceso DIAN 2676 (Claudia pidió la noticia). La guía no trae la fecha de la jornada; la noticia lo dice así.
