@@ -1,3 +1,9 @@
+## 2026-12-02 · Pagos: respaldo cuando el aviso de Wompi no llega (sitio.pak + wompi.php del servidor)
+- POR QUÉ: el antibots de HostGator bloquea a veces el aviso (webhook) de Wompi; el pago queda aprobado en Wompi pero el cliente no recibe código ni correo.
+- pagar.html: al volver de Wompi, la consulta de estado envía también el id de transacción que Wompi pone en la URL (?id=…) como &tx=.
+- acceso/wompi.php (archivo solo del servidor, Ariel lo sube a mano): la lógica de aprobación pasó a la función wp_procesar() (la usan el evento firmado y el respaldo, sin duplicar códigos). En la consulta de estado, si el pedido sigue PENDING y llega tx, el servidor pregunta a Wompi GET /v1/transactions/{id} (production o sandbox según la llave pública) y aprueba solo si la referencia, el estado APPROVED y el monto en COP coinciden. Máximo una consulta cada 15 s por pedido. Log: "APPROVED (consulta)".
+- Probado en local con datos simulados: aprueba, rechaza monto distinto y no duplica si después llega el evento.
+
 ## 2026-12-02 · Ebook docente actualizado a 31.211 vacantes (php.pak)
 - POR QUÉ: el PDF "Concurso docente 2026: tu ruta, paso a paso" seguía con las cifras del corte del 14 de oct. (31.163) y el sitio ya dice 31.211.
 - QUÉ: PDF v5 con 31.211 vacantes, 2.259 reservadas, 29.214 cargos docentes, Rector 677, Director Rural 40 y "corte 19/11/2026" (portada, p. 3 y p. 7; números reescritos con PyMuPDF en Lora/Inter, mismo diseño). Subido a Drive (id 1G3Q7Eyb2gA5mjfGytQluDHPDcOk2Hy-v, carpeta de ebooks, cualquiera con el enlace) y cambiado el enlace en _suscripcion.php (correo) y descargar.php (link de descarga). El PDF anterior (1ZljnKDV…) queda en Drive sin uso.
