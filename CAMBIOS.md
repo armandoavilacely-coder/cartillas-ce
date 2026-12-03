@@ -1,3 +1,10 @@
+## 2026-12-03 · Noticia: el procurador anuncia la prueba escrita del concurso PGN para el 17 de abril de 2027 (sitio.pak)
+- POR QUÉ: en un evento público de la Procuraduría (lanzamiento de SIGMA) el procurador Gregorio Eljach anunció la fecha; Ariel compartió el video. Aún no hay aviso oficial en el portal (último aviso: consolidado del 30 de nov.; última norma: Res. 298 del 28 de oct.).
+- QUÉ: noticia nueva guias/noticia-procuraduria-prueba-escrita-17-abril-2027 (+ og-...png), atribuida al procurador y con la aclaración de que falta la citación oficial; hero del índice de noticias; aviso de actualización en la noticia de la lista definitiva; procuraduria.html y curso-concurso-procuraduria-2026 cambian «mayo de 2027» por el anuncio del 17 de abril (plan de estudio ahora «unas 19 semanas»); sitemap lastmod 2026-12-03.
+- También en el curso: el FAQ «diez preguntas de muestra» pasó a «simulacro gratis de 30 preguntas» (era lo único que quedaba con 10 preguntas).
+- CÓMO: herramientas/noticias/mknot_pgn_prueba.py sobre el sitio.pak vigente (66717f0); 1.439 entradas (2 nuevas). Imagen FB en /tmp/cce/fb/pgn-prueba.
+- FALTA (Ariel): pedir indexación en Search Console de la noticia nueva.
+
 ## 2026-12-03 · Procuraduría: auditoría de ejes (limpieza, ejes vacíos), capítulo 29 «Temas técnicos especializados» y Código de Integridad III (cartilla.enc)
 - POR QUÉ: auditoría de los 666 cargos frente al Manual de Funciones v10: 74 ejes sin lecciones en 58 cargos y 62 ejes con texto pegado del PDF (pies de página «www.procuraduría.gov.co… N de M», nombres de dependencias tras el punto). 517 cargos coinciden exactamente con el manual.
 - QUÉ: módulo nuevo pgn_ux_zzzzzzzzzzzzzzzzzzzzzzzzz_tecn.js (va justo después de ..._coac.js):
