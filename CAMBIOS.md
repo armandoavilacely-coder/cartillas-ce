@@ -1631,3 +1631,7 @@ QUE FALTA
 - Qué: opción nueva en «Quiénes». Muestra suscriptores y registrados con cuenta gratis que no han comprado el acceso al concurso elegido en «Concurso» (cruce por correo, sin mayúsculas, y por los últimos 10 dígitos del celular contra los contactos tipo cli). Quien compró otro concurso sí aparece; con Concurso = Todos se excluye a cualquiera que haya comprado algo. Índice de clientes calculado una vez por carga del panel (ixc/yaCompro, CCF con las mismas expresiones del filtro de concurso).
 - Por qué: Ariel quiere hacer seguimiento (secuencia de correos) a los interesados que no han comprado, sin escribirle de venta a quien ya pagó.
 - Solo cambia el panel; el servidor no se tocó. Maqueta aprobada por Ariel el 3 de dic.
+
+## 2026-12-07 · Panel: permiso de mercadeo visible y «Datos de una persona» sin ventanas emergentes
+- Qué: cada cliente muestra «📣 mercadeo» o «sin mercadeo» junto al nombre; pestañas y filtro nuevos «🎯 Prospectos» (cuenta gratis, con mercadeo, sin compra) y «📣 Mercadeo»; «Datos de una persona» usa un cuadro dentro de la página en vez de prompt().
+- Por qué: saber de un vistazo a quién se le pueden enviar ofertas por WhatsApp y evitar ventanas que bloquean el navegador.
