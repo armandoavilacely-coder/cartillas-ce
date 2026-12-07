@@ -1635,3 +1635,7 @@ QUE FALTA
 ## 2026-12-07 · Panel: permiso de mercadeo visible y «Datos de una persona» sin ventanas emergentes
 - Qué: cada cliente muestra «📣 mercadeo» o «sin mercadeo» junto al nombre; pestañas y filtro nuevos «🎯 Prospectos» (cuenta gratis, con mercadeo, sin compra) y «📣 Mercadeo»; «Datos de una persona» usa un cuadro dentro de la página en vez de prompt().
 - Por qué: saber de un vistazo a quién se le pueden enviar ofertas por WhatsApp y evitar ventanas que bloquean el navegador.
+
+## 2026-12-07 · Correos de códigos sin límite diario
+- Qué: los correos no comerciales que llevan {codigo} (entrega de códigos) o que van a 5 personas o menos ya no se detienen por el límite diario de envíos; siguen contando en el total del día. Las campañas y los correos comerciales mantienen el límite.
+- Por qué: que la entrega de códigos a clientes nunca se frene aunque ese día ya se haya llegado al tope de correos masivos.
