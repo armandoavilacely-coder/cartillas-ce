@@ -48,7 +48,7 @@ Tu cartilla trae:
 Ariel Ávila · Concursos del Estado
 
 ## Correo 4 · Lunes 14 de diciembre, 8:00 a. m.
-**Asunto:** {nombre}, los precios de 2026 van hasta fin de año
+**Asunto:** {nombre}, aprovecha los precios de 2026
 
 Hola, {nombre}:
 
@@ -58,7 +58,7 @@ Estos son los precios de las cartillas de la Procuraduría:
 - Profesional: $60.000
 - Asesor y ejecutivo: $65.000
 
-En enero se ajustan con la inflación y el salario mínimo. Si compras ahora, quedas con el precio de 2026.
+Pronto se ajustan con la inflación y el salario mínimo. Si compras ahora, quedas con el precio de 2026.
 
 [Comprar mi cartilla] → https://concursosdelestado.com/procuraduria.html
 ¿Dudas? Escríbenos al WhatsApp 316 698 2472.
