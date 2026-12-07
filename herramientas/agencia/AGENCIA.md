@@ -37,7 +37,7 @@ El desarrollo web (sitio, paquetes, commits) lo cubre la otra IA del repositorio
 - Lunes: reporte del analista (pendiente de conectar datos de ventas y Analytics).
 - Miércoles: correo a la base segmentada.
 - Viernes: auditoría del revisor (fechas vencidas, precios, textos prohibidos).
-- Último día del mes: comparación con la competencia (Concursemos, Pruebas Globales, Material Concursos) y ajuste.
+- Último día del mes: comparación con la competencia en la Biblioteca de Anuncios de Meta (anuncios activos en Colombia: «concurso procuraduría», «concurso docente», «concurso car», «Concursos del Estado») y ajuste. Último informe: herramientas/agencia/competencia-2026-12.md.
 
 ## Lista de reglas del revisor de calidad
 
