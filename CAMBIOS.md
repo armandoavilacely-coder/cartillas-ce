@@ -1639,3 +1639,7 @@ QUE FALTA
 ## 2026-12-07 · Correos de códigos sin límite diario
 - Qué: los correos no comerciales que llevan {codigo} (entrega de códigos) o que van a 5 personas o menos ya no se detienen por el límite diario de envíos; siguen contando en el total del día. Las campañas y los correos comerciales mantienen el límite.
 - Por qué: que la entrega de códigos a clientes nunca se frene aunque ese día ya se haya llegado al tope de correos masivos.
+
+## 2026-12-07 · Imagen del correo informativo de Procuraduría
+- Qué: se agrega og-correo-pgn-ultima-hora.png (1200x630) en la raíz del sitio.
+- Por qué: es la imagen del correo «No lo dejes para última hora», programado desde el panel.
