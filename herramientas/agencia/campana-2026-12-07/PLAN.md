@@ -18,7 +18,7 @@ Meta de la semana: medir la línea base (costo por registro, por conversación y
 | Jue 10 | Caso práctico corto Procuraduría (pregunta con 4 opciones) | Pieza ESE 2 | Anuncio «Elige tu cargo» |
 | Vie 11 | Simulacro gratis | Pieza Procuraduría estilo 3D | Pregunta: «¿Cuántas horas estudias al día?» (interacción) |
 | Sáb 12 | Precios 2026 | Testimonio o captura de la plataforma (sin datos personales) | Reel Procuraduría |
-| Dom 13 | Cuenta regresiva: «19 semanas para la prueba» | — | Resumen de la semana + enlace al simulacro |
+| Dom 13 | Cuenta regresiva: «19 semanas para la prueba» | — | Resumen de la semana + pieza del simulacro gratis (sin enlace en el copy) |
 
 Regla: responder comentarios y mensajes en menos de 1 hora entre 7 a. m. y 8 p. m.
 
@@ -46,7 +46,7 @@ Envío en horario comercial (lunes a viernes 7 a. m. a 7 p. m., sábado 8 a. m. 
 1. Lunes 7, 8:00 a. m. — Noticia del 17 de abril.
 2. Miércoles 9, 10:00 a. m. — Simulacro gratis.
 3. Viernes 11, 9:00 a. m. — Cómo funciona la cartilla por cargo.
-4. Domingo 13 no; lunes 14, 8:00 a. m. — Precios 2026 antes del ajuste de enero.
+4. Domingo 13 no; lunes 14, 8:00 a. m. — Aprovecha los precios de 2026.
 Textos completos en `CORREOS.md`.
 
 ## 5. Métricas que se revisan el lunes 14
