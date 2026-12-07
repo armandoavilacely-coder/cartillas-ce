@@ -1,7 +1,7 @@
 # Campaña de arranque · semana del 7 al 13 de diciembre de 2026
 
 Objetivo de la semana: volver a vender Procuraduría con fuerza (prueba escrita anunciada para el 17 de abril de 2027) y sostener CAR, Docentes y ESE 2.
-Meta medible: 15 registros al simulacro gratis por día y 1 venta diaria atribuible a Facebook o WhatsApp.
+Meta de la semana: medir la línea base (costo por registro, por conversación y por venta) para fijar metas reales el lunes 14.
 
 ## 1. Perfil de Facebook (lunes antes de las 9 a. m.)
 - Subir `piezas/portada-facebook.png` como portada.
@@ -12,7 +12,7 @@ Meta medible: 15 registros al simulacro gratis por día y 1 venta diaria atribui
 ## 2. Calendario de publicaciones (3 al día)
 | Día | 7:00 a. m. | 12:30 p. m. | 7:30 p. m. |
 |---|---|---|---|
-| Lun 7 | Noticia 17 de abril (enlace a la noticia del sitio) | Anuncio «Elige tu cargo» | Reel Procuraduría |
+| Lun 7 | Noticia 17 de abril (imagen de la noticia, sin enlace en el copy) | Anuncio «Elige tu cargo» | Reel Procuraduría |
 | Mar 8 | Pieza CAR estilo 3D | Simulacro gratis | Pregunta: «¿Qué eje te cuesta más?» (interacción) |
 | Mié 9 | Pieza Docentes estilo 3D | Reel Procuraduría (repost como historia) | Precios 2026 todos los concursos |
 | Jue 10 | Caso práctico corto Procuraduría (pregunta con 4 opciones) | Pieza ESE 2 | Anuncio «Elige tu cargo» |
@@ -22,7 +22,11 @@ Meta medible: 15 registros al simulacro gratis por día y 1 venta diaria atribui
 
 Regla: responder comentarios y mensajes en menos de 1 hora entre 7 a. m. y 8 p. m.
 
-## 3. Anuncios pagados (Meta) — falta definir presupuesto diario con Ariel
+## 3. Anuncios pagados (Meta)
+
+> Reemplazado por la estructura de la junta del 6 de diciembre: ver ACTA-junta-publicidad-2026-12-06.md (3 campañas: Procuraduría, Docentes, remarketing; eventos del píxel primero).
+
+### Versión 1 (archivada) — falta definir presupuesto diario con Ariel
 Sugerencia de arranque: 2 conjuntos, mismo presupuesto, 7 días, y se apaga el que tenga costo por registro más alto.
 
 **Conjunto A · Simulacro gratis (registro)**
@@ -38,7 +42,7 @@ Sugerencia de arranque: 2 conjuntos, mismo presupuesto, 7 días, y se apaga el q
 - Botón: Más información / Enviar WhatsApp.
 
 ## 4. Correos a «Interesados que aún no compran» (Procuraduría)
-Envío en horario comercial (lunes a sábado, 7 a. m. a 7 p. m.).
+Envío en horario comercial (lunes a viernes 7 a. m. a 7 p. m., sábado 8 a. m. a 3 p. m.).
 1. Lunes 7, 8:00 a. m. — Noticia del 17 de abril.
 2. Miércoles 9, 10:00 a. m. — Simulacro gratis.
 3. Viernes 11, 9:00 a. m. — Cómo funciona la cartilla por cargo.
