@@ -1,3 +1,16 @@
+## 2026-12-11 · Docentes: lectura crítica y razonamiento (+110), saber disciplinar de primaria (+90), preescolar (+25) y casos del orientador (+60) (cartilla.enc)
+- POR QUÉ: el diagnóstico del 11 dic mostró que lectura crítica y razonamiento cuantitativo (2 de los 4 componentes de la prueba de aptitudes, comunes a todos) tenían 65 preguntas; primaria y preescolar (los empleos con más vacantes) tenían 32 preguntas disciplinares, y el orientador recibía menos contenido que primaria y secundaria pagando más.
+- QUÉ:
+  1. Bloque «lectura» del tronco común: 65 → 175 preguntas; 2 lecciones nuevas (falacias y sesgos en textos escolares; tasas, puntos porcentuales, conteo y probabilidad).
+  2. Bloque nuevo esp-dpri «Tu saber disciplinar en primaria» (4 lecciones, 90 casos: matemáticas, lenguaje, ciencias, sociales). Registrado en NV doc-pri, doc-todos y ESP «Docente de primaria».
+  3. esp-pre: 15 → 40 preguntas y lección «Las actividades rectoras y las dimensiones del desarrollo».
+  4. Bloque nuevo esp-ori «Casos del orientador» (3 lecciones, 60 casos). Registrado en NV doc-ori, doc-todos y ESP «Docente orientador» (nueva clave).
+  5. CE_NUEVOS: esp-dpri, esp-ori, lectura, esp-pre (2026-12-11).
+- Preguntas nuevas: situacionales, posición de la correcta balanceada (A/B/C/D) y sin que la correcta sea la opción más larga.
+- RESULTADO por nivel: primaria 520 → 745 preguntas; orientador 431 → 601; secundaria 851 → 961; directivos 562 → 672. Probado en navegador con los cargos Docente de primaria, preescolar y orientador; sin errores.
+- CÓMO: /tmp/cce/doc/nuevas/master.py sobre cartilla.enc 71a3b8a.
+- FALTA: química y física, más sociales e inglés, rebalancear las preguntas antiguas, corregir el PDF «ruta v5».
+
 ## 2026-12-03 · Noticia: el procurador anuncia la prueba escrita del concurso PGN para el 17 de abril de 2027 (sitio.pak)
 - POR QUÉ: en un evento público de la Procuraduría (lanzamiento de SIGMA) el procurador Gregorio Eljach anunció la fecha; Ariel compartió el video. Aún no hay aviso oficial en el portal (último aviso: consolidado del 30 de nov.; última norma: Res. 298 del 28 de oct.).
 - QUÉ: noticia nueva guias/noticia-procuraduria-prueba-escrita-17-abril-2027 (+ og-...png), atribuida al procurador y con la aclaración de que falta la citación oficial; hero del índice de noticias; aviso de actualización en la noticia de la lista definitiva; procuraduria.html y curso-concurso-procuraduria-2026 cambian «mayo de 2027» por el anuncio del 17 de abril (plan de estudio ahora «unas 19 semanas»); sitemap lastmod 2026-12-03.
