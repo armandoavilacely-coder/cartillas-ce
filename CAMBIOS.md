@@ -1,3 +1,14 @@
+## 2026-12-11 · Docentes: química, física, sociales, inglés, artes, ed. física, religión, filosofía, tecnología y economía; rebalanceo de respuestas (cartilla.enc)
+- POR QUÉ: segunda parte del diagnóstico del 11 dic: química y física son empleos aparte en la OPEC y tenían unas 5 preguntas propias; sociales, inglés y varias áreas de secundaria estaban por debajo de 30; la letra D casi no era respuesta correcta.
+- QUÉ:
+  1. Bloques nuevos esp-qui y esp-fis (1 lección + 30 preguntas cada uno), registrados en NV doc-sec, doc-todos y ESP de Química y Física.
+  2. Preguntas nuevas: esp-soc 11 → 35; esp-ing 27 → 52; esp-art 85 → 107 (plásticas y escénicas); esp-efi 15 → 30; esp-rel 15 → 29; esp-fil 15 → 30; esp-tec 15 → 30; esp-eco 9 → 29.
+  3. Rebalanceo: en 1.028 preguntas antiguas se cambió de lugar la opción correcta para repartir A/B/C/D por bloque; se omitieron 8 que dependen del orden («todas las anteriores») o que citan la letra en la explicación.
+  4. CE_NUEVOS para los bloques tocados (2026-12-11).
+- RESULTADO: secundaria 961 → 1.171 preguntas. Probado en navegador (química, física, inglés, sociales, artes plásticas, religión, tecnología, económicas, matemáticas); sin errores.
+- CÓMO: /tmp/cce/doc/nuevas/master2.py, master3.py y master4.py sobre cartilla.enc 559413e.
+- FALTA: reescribir las 624 preguntas antiguas en que la correcta es la opción más larga.
+
 ## 2026-12-11 · Docentes: lectura crítica y razonamiento (+110), saber disciplinar de primaria (+90), preescolar (+25) y casos del orientador (+60) (cartilla.enc)
 - POR QUÉ: el diagnóstico del 11 dic mostró que lectura crítica y razonamiento cuantitativo (2 de los 4 componentes de la prueba de aptitudes, comunes a todos) tenían 65 preguntas; primaria y preescolar (los empleos con más vacantes) tenían 32 preguntas disciplinares, y el orientador recibía menos contenido que primaria y secundaria pagando más.
 - QUÉ:
