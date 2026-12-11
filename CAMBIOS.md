@@ -1,3 +1,12 @@
+## 2026-12-11 · Docentes: 10 casos de comprensión lectora y reescritura de opciones en el tronco común (cartilla.enc)
+- POR QUÉ: la prueba real presenta textos con varias preguntas; y en el tronco común la opción correcta era a menudo la más larga.
+- QUÉ:
+  1. Bloque «lectura»: 10 casos con texto (circular, informe, columna, artículo del SIEE, relato, datos de matrícula, aviso, texto expositivo, carta, infografía) con 4 preguntas cada uno, usando el campo «caso» (se muestra en recuadro con «pregunta N de 4»). Textos originales. Lección nueva «Comprensión lectora · Cómo resolver casos con texto». 175 → 215 preguntas.
+  2. Tronco común: 108 preguntas antiguas reescritas (se acortó la correcta o se alargaron las incorrectas). Quedan 0 con la correcta notablemente más larga (más de 8 caracteres sobre la siguiente).
+- RESULTADO: primaria 785, secundaria 1.211, orientador 641, directivos 712 preguntas. Probado en navegador (simulacro por capítulo muestra el caso).
+- CÓMO: /tmp/cce/doc/nuevas/master5.py sobre 2ca1637.
+- FALTA: 172 preguntas con el sesgo en los bloques de cada nivel (36 pri, 98 sec, 14 ori, 24 dir).
+
 ## 2026-12-11 · Docentes: química, física, sociales, inglés, artes, ed. física, religión, filosofía, tecnología y economía; rebalanceo de respuestas (cartilla.enc)
 - POR QUÉ: segunda parte del diagnóstico del 11 dic: química y física son empleos aparte en la OPEC y tenían unas 5 preguntas propias; sociales, inglés y varias áreas de secundaria estaban por debajo de 30; la letra D casi no era respuesta correcta.
 - QUÉ:
