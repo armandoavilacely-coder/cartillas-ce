@@ -1,3 +1,8 @@
+## 2026-12-12 · DIAN deja de venderse (sitio.pak)
+**Qué:** pagar.html ya no ofrece DIAN: se quitó la opción del selector, los enlaces viejos ?c=dian abren Procuraduría, el respaldo de niveles usa pgn y el buscador de cargos de la página excluye los cargos DIAN. Se quitó «DIAN 2676» del menú Concursos (escritorio y móvil) en 1.042 páginas. /dian muestra un aviso: el concurso terminó, los códigos vigentes siguen funcionando hasta su vencimiento, con enlaces a Procuraduría, Docentes, CAR y ESE 2; los botones de pago de DIAN quedan ocultos.
+**Por qué:** Ariel confirmó que DIAN se acabó; el 11-dic alguien abrió un pago DIAN en Wompi.
+**Pendiente:** wompi.php (solo servidor) todavía acepta concurso=dian si alguien arma el pago a mano; el chat (chat_core.php) y el simulacro DIAN siguen existiendo.
+
 ## 2026-12-11 · Ebook gratis «Tus documentos también compiten» en la web (sitio.pak, php.pak)
 - POR QUÉ: la competencia (ETE Group) usa la revisión documental como gancho; este ebook da gratis la misma información, basada en el Anexo técnico.
 - QUÉ:
