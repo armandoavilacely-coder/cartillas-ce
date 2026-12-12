@@ -1,3 +1,7 @@
+## 2026-12-12 · Chat Rocky deja de ofrecer DIAN (php.pak)
+**Qué:** acceso/chat_core.php: la ficha de DIAN ahora dice que el concurso terminó y no se vende (quien compró sigue con su código hasta el vencimiento; ofrecer Procuraduría, Docentes, CAR y ESE 2); se quitaron los precios DIAN, el requisito de manual/indicadores, la fecha de la prueba DIAN, «dian» de los códigos de pago [[IRPAGAR|...]] y la nota de DIAN tras el botón. Los resultados de búsqueda de cargos DIAN salen marcados «concurso terminado: ya NO se vende». php -l OK.
+**Por qué:** DIAN se acabó (Ariel, 12-dic).
+
 ## 2026-12-12 · DIAN deja de venderse (sitio.pak)
 **Qué:** pagar.html ya no ofrece DIAN: se quitó la opción del selector, los enlaces viejos ?c=dian abren Procuraduría, el respaldo de niveles usa pgn y el buscador de cargos de la página excluye los cargos DIAN. Se quitó «DIAN 2676» del menú Concursos (escritorio y móvil) en 1.042 páginas. /dian muestra un aviso: el concurso terminó, los códigos vigentes siguen funcionando hasta su vencimiento, con enlaces a Procuraduría, Docentes, CAR y ESE 2; los botones de pago de DIAN quedan ocultos.
 **Por qué:** Ariel confirmó que DIAN se acabó; el 11-dic alguien abrió un pago DIAN en Wompi.
