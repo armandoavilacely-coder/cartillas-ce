@@ -1,3 +1,11 @@
+## 2026-12-11 · Ebook gratis «Tus documentos también compiten» en la web (sitio.pak, php.pak)
+- POR QUÉ: la competencia (ETE Group) usa la revisión documental como gancho; este ebook da gratis la misma información, basada en el Anexo técnico.
+- QUÉ:
+  1. Página nueva /guias/ebook-soportes-docente (copia del formato de la guía de estudio): formulario con ebook "sop", concurso DOC, imágenes og-ebook-sop*.png.
+  2. Tarjeta en /guias/ y entrada en sitemap.xml.
+  3. php.pak: catálogo 'sop' en descargar.php y _suscripcion.php (entrega por enlace público de Drive 1dI87g3bPD5Ced0u0pNrGMlHOdGurdUq3), mensaje de envío por correo en _suscripcion.php y confirmar.php, cm_dl_url acepta 'sop', y el chat ahora habla de cinco ebooks.
+- CÓMO: herramientas/ebook-soportes-docente (fuente y PDF); /tmp/cce/eb2/patch.py. php -l sin errores; página probada en móvil sin scroll horizontal.
+
 ## 2026-12-11 · Docentes: reescritura de opciones en los bloques de cada nivel (cartilla.enc)
 - POR QUÉ: en 172 preguntas de los bloques propios de primaria, secundaria, orientador y directivos la opción correcta era notablemente la más larga.
 - QUÉ: se acortó la opción correcta (la explicación que traía pegada sigue en el campo «e»). Quedan 0 con la correcta más de 8 caracteres sobre la siguiente.
