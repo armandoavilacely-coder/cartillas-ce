@@ -1,3 +1,9 @@
+## 2026-12-11 · Docentes: reescritura de opciones en los bloques de cada nivel (cartilla.enc)
+- POR QUÉ: en 172 preguntas de los bloques propios de primaria, secundaria, orientador y directivos la opción correcta era notablemente la más larga.
+- QUÉ: se acortó la opción correcta (la explicación que traía pegada sigue en el campo «e»). Quedan 0 con la correcta más de 8 caracteres sobre la siguiente.
+- RESULTADO: la correcta es la opción más larga en el 27 % (primaria y secundaria), 28 % (orientador) y 24 % (directivos), cerca del azar; antes era 46 %.
+- CÓMO: /tmp/cce/doc/nuevas/master6.py (rew3.py, rew4.py) sobre a4da5fb. Probado en navegador.
+
 ## 2026-12-11 · Docentes: 10 casos de comprensión lectora y reescritura de opciones en el tronco común (cartilla.enc)
 - POR QUÉ: la prueba real presenta textos con varias preguntas; y en el tronco común la opción correcta era a menudo la más larga.
 - QUÉ:
