@@ -19,7 +19,13 @@ page('', '''<div class="br"><div class="ic">%s</div><div><b>CONCURSOS</b><em>DEL
 <div class="foot"><div class="u">concursosdelestado<span>.com</span></div><div class="d">Edición de diciembre de 2026<br>Con el Anexo técnico de la CNSC</div></div>''' % (lg(70,66),cover_scene()), 'cover')
 
 # 2. Cómo usar
-page('Antes de empezar', ic='libro', body='''<p class="kick">Antes de empezar</p>
+page('Índice', ic='libro', body='''<p class="kick">Índice</p>
+<h1>Tabla de contenido</h1>
+<p class="lead">Toca cualquier tema para ir directo a su página. Al pie de cada página tienes el enlace «Volver al índice».</p>
+<div class="toc"><a class="toc-r toc-cap" href="#p{p:antes}"><span class="c">Inicio</span><span class="t">Por qué tus documentos importan tanto</span><span class="dots"></span><span class="n">{p:antes}</span></a><a class="toc-r toc-cap" href="#p{p:ruta}"><span class="c">Capítulo 1</span><span class="t">El camino que recorren tus documentos</span><span class="dots"></span><span class="n">{p:ruta}</span></a><a class="toc-r" href="#p{p:corte}"><span class="c"></span><span class="t">La fecha de corte: lo que cuenta y lo que no</span><span class="dots"></span><span class="n">{p:corte}</span></a><a class="toc-r toc-cap" href="#p{p:simo}"><span class="c">Capítulo 2</span><span class="t">SIMO paso a paso y las reglas del archivo</span><span class="dots"></span><span class="n">{p:simo}</span></a><a class="toc-r toc-cap" href="#p{p:cert}"><span class="c">Capítulo 3</span><span class="t">Qué debe decir cada certificado</span><span class="dots"></span><span class="n">{p:cert}</span></a><a class="toc-r" href="#p{p:cert2}"><span class="c"></span><span class="t">Certificados de experiencia</span><span class="dots"></span><span class="n">{p:cert2}</span></a><a class="toc-r" href="#p{p:chk}"><span class="c"></span><span class="t">Lista de chequeo para imprimir</span><span class="dots"></span><span class="n">{p:chk}</span></a><a class="toc-r toc-cap" href="#p{p:tab}"><span class="c">Capítulo 4</span><span class="t">Cuántos puntos da cada cosa</span><span class="dots"></span><span class="n">{p:tab}</span></a><a class="toc-r" href="#p{p:aula}"><span class="c"></span><span class="t">Tabla de docente de aula</span><span class="dots"></span><span class="n">{p:aula}</span></a><a class="toc-r" href="#p{p:ori}"><span class="c"></span><span class="t">Tabla de docente orientador</span><span class="dots"></span><span class="n">{p:ori}</span></a><a class="toc-r" href="#p{p:tabd}"><span class="c"></span><span class="t">Tabla de directivos docentes</span><span class="dots"></span><span class="n">{p:tabd}</span></a><a class="toc-r toc-cap" href="#p{p:reg}"><span class="c">Capítulo 5</span><span class="t">Las reglas finas del puntaje</span><span class="dots"></span><span class="n">{p:reg}</span></a><a class="toc-r" href="#p{p:ej}"><span class="c"></span><span class="t">Un ejemplo calculado</span><span class="dots"></span><span class="n">{p:ej}</span></a><a class="toc-r toc-cap" href="#p{p:err}"><span class="c">Capítulo 6</span><span class="t">12 errores frecuentes</span><span class="dots"></span><span class="n">{p:err}</span></a><a class="toc-r" href="#p{p:rec}"><span class="c"></span><span class="t">Cómo reclamar</span><span class="dots"></span><span class="n">{p:rec}</span></a></div>
+''')
+
+page('Antes de empezar', ic='libro', key='antes', body='''<p class="kick">Antes de empezar</p>
 <h1>Por qué tus documentos importan tanto</h1>
 <p class="lead">En el concurso docente la prueba escrita decide si sigues. Pero después, <b>tus documentos deciden si te admiten y cuántos puntos sumas</b>. Un certificado mal hecho puede dejarte por fuera aunque hayas sacado buen puntaje.</p>
 <p>Tus soportes pasan por dos revisiones:</p>
@@ -27,19 +33,10 @@ page('Antes de empezar', ic='libro', body='''<p class="kick">Antes de empezar</p
 <div class="card"><h3><span class="num">1</span>Verificación de requisitos</h3><p>¿Cumples el título y la experiencia que pide el empleo? Si no, quedas <b>inadmitido</b> y sales del concurso.</p></div>
 <div class="card"><h3><span class="num">2</span>Valoración de antecedentes</h3><p>Puntúa tu formación y experiencia adicionales. Pesa <b>30 %</b> del puntaje final en docentes y <b>25 %</b> en directivos.</p></div>
 </div>
-<h2>Lo que vas a encontrar</h2>
-<table><tr><th>Tema</th><th style="width:20mm">Página</th></tr>
-<tr><td>La fecha de corte: lo que cuenta y lo que no</td><td>{p:corte}</td></tr>
-<tr><td>SIMO paso a paso y las reglas del archivo</td><td>{p:simo}</td></tr>
-<tr><td>Qué debe decir cada certificado</td><td>{p:cert}</td></tr>
-<tr><td>Lista de chequeo para imprimir</td><td>{p:chk}</td></tr>
-<tr><td>Cuántos puntos da cada cosa, por cargo</td><td>{p:tab} a {p:tabd}</td></tr>
-<tr><td>Las reglas finas del puntaje y un ejemplo calculado</td><td>{p:reg} y {p:ej}</td></tr>
-<tr><td>12 errores frecuentes y cómo reclamar</td><td>{p:err} y {p:rec}</td></tr></table>
 <p class="tip">Basado en el Anexo técnico de los procesos de selección docentes y directivos docentes 2026 de la CNSC. Las fechas oficiales siempre se confirman en www.cnsc.gov.co.</p>''')
 
 # 3. Ruta del concurso
-page('La ruta', ic='ruta', body='''<p class="kick">Capítulo 1</p>
+page('La ruta', ic='ruta', key='ruta', body='''<p class="kick">Capítulo 1</p>
 <h1>El camino que recorren tus documentos</h1>
 <p class="lead">Tus soportes se cargan antes de la prueba, pero se revisan después. Así va el proceso:</p>
 ''' + flujo([
@@ -99,7 +96,7 @@ page('Certificados', ic='ley', key='cert', body='''<p class="kick">Capítulo 3</
 ''' + SI('Un diplomado de 80 horas no suma. Un curso de 120 horas de hace 6 años tampoco. Y el nombre del curso no basta: cuentan el contenido, la fecha y la intensidad.'))
 
 # 7. Certificados de experiencia
-page('Certificados', ic='lapiz', body='''<p class="kick">Capítulo 3</p>
+page('Certificados', ic='lapiz', key='cert2', body='''<p class="kick">Capítulo 3</p>
 <h1>Certificados de experiencia</h1>
 ''' + NO('Anexo técnico 2026, numeral 4.1.2.1, literal c', 'Los certificados de experiencia en entidades públicas o privadas deben indicar de manera expresa y exacta: a) Nombre o razón social de la entidad que la expide. b) Cargos desempeñados. c) Funciones, salvo que la ley las establezca. d) Fecha de ingreso y de retiro (día, mes y año).') + '''
 <table class="sm"><tr><th>Caso</th><th>Cómo se acredita</th></tr>
@@ -140,7 +137,7 @@ page('Lista de chequeo', ic='eval', key='chk', body='''<p class="kick">Para impr
 
 # 9. Tabla docente de aula
 page('', opener('Capítulo 4','Cuántos puntos da cada cosa','La valoración de antecedentes se califica de 0 a 100 con seis factores. Cada factor tiene un tope y lo que pase del tope no se traslada a otro.',['Docente de aula','Docente orientador','Rector, coordinador y director rural'],'<div class="i4">'+''.join('<div>%s<b>%s</b></div>'%(icon(k,90),t) for k,t in [('ped','Títulos'),('num','Saber Pro y lengua'),('libro','Cursos'),('cargo','Experiencia')])+'</div>','#B5651D'),'op',key='tab')
-page('Docente de aula', ic='ped', body='''<p class="kick">Capítulo 4 · Docente de aula</p>
+page('Docente de aula', ic='ped', key='aula', body='''<p class="kick">Capítulo 4 · Docente de aula</p>
 <h1>Tabla de antecedentes: docente de aula</h1>
 <table class="sm"><tr><th>Factor</th><th>Criterio</th><th style="width:22mm">Tope</th></tr>
 <tr><td>1. Título mínimo</td><td>El título con el que cumples el requisito: 5 puntos</td><td>5</td></tr>
@@ -154,7 +151,7 @@ page('Docente de aula', ic='ped', body='''<p class="kick">Capítulo 4 · Docente
 EX('El título que usaste como requisito solo suma en el factor 1. Una maestría en educación vale 18 en el factor 2; la misma maestría en otra área vale 8 en el factor 3.'))
 
 # 10. Orientador
-page('Docente orientador', ic='mente', body='''<p class="kick">Capítulo 4 · Docente orientador</p>
+page('Docente orientador', ic='mente', key='ori', body='''<p class="kick">Capítulo 4 · Docente orientador</p>
 <h1>Tabla de antecedentes: docente orientador</h1>
 <table class="sm"><tr><th>Factor</th><th>Criterio</th><th style="width:22mm">Tope</th></tr>
 <tr><td>1. Título mínimo</td><td>5 puntos</td><td>5</td></tr>

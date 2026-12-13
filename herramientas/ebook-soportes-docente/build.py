@@ -76,6 +76,7 @@ table.sm{font-size:10.4pt}table.sm td,table.sm th{padding:1.8mm 2.4mm}
 .end .cta{background:#F6C445;color:#0B1B3F;border-radius:3mm;padding:5mm 6mm;font:700 15pt PS;margin:6mm 0}
 .end table td{border-color:rgba(255,255,255,.15);color:#fff}.end tr:nth-child(even) td{background:rgba(255,255,255,.05)}
 .end th{background:#F6C445;color:#0B1B3F}
+.toc{margin-top:2mm}.toc a{display:flex;align-items:baseline;gap:3mm;padding:2.1mm 3mm;border-radius:2mm;color:#0B1B3F;text-decoration:none;font-size:11pt}.toc a:nth-child(odd){background:#F6F8FC}.toc .c{flex:none;width:24mm;font:600 8.5pt M;letter-spacing:.08em;text-transform:uppercase;color:#B5651D}.toc .t{flex:none}.toc-cap .t{font-weight:700}.toc .dots{flex:1;border-bottom:1.5px dotted #9AA8C4;transform:translateY(-1mm)}.toc .n{flex:none;font:700 12pt PS;color:#2A6FC4;min-width:8mm;text-align:right}
 .legal{font-size:9.2pt;color:#AFC0DE;position:absolute;left:17mm;right:17mm;bottom:14mm}
 '''.replace('{F}',F)
 PAGES=[]
@@ -86,8 +87,8 @@ def page(sec,body,cls='',key=None,ic=None):
     if key: KEYS[key]=n
     if ic: body='<div class="pic">%s</div>'%icon(ic,70)+body
     hd='' if cls else '<div class="hd"><span><b>Tus documentos también compiten</b> · Concurso docente 2026</span><span>%s</span></div>'%sec
-    ft='' if cls else '<div class="ft"><span>concursosdelestado.com</span><span>%d</span></div>'%n
-    PAGES.append('<section class="pg %s">%s%s%s</section>'%(cls,hd,body,ft))
+    ft='' if cls else '<div class="ft"><span>concursosdelestado.com · <a href="#p2" style="color:inherit">Volver al índice</a></span><span>%d</span></div>'%n
+    PAGES.append('<section class="pg %s" id="p%d">%s%s%s</section>'%(cls,n,hd,body,ft))
 def T(term,txt): return '<div class="box term"><span class="lbl">Término</span><b>%s.</b> %s</div>'%(term,txt)
 def NO(src,txt): return '<div class="box norma"><span class="src">%s</span><q>%s</q></div>'%(src,txt)
 def SI(txt): return '<div class="box simple"><span class="lbl">En palabras simples</span>%s</div>'%txt
