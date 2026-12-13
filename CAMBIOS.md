@@ -1,3 +1,7 @@
+## 2026-12-13 · Procuraduría: lección minero-energético (cartilla.enc)
+**Qué:** en s-pgn, capítulo TERR, nueva lección «Temas misionales de vigilancia preventiva (III): minero-energético» (Ley 685 de 2001, título y Registro Minero Nacional, ANM, PTO y licencia, zonas excluidas y páramos Ley 1930/2018, consulta previa, art. 306 y 307 Código de Minas, art. 338 C.P., regalías Ley 2056/2020, energía Leyes 142/143, CREG, Superservicios, UPME, Leyes 1715/2014 y 2099/2021, ANH) y 2 casos con 8 preguntas de 4 opciones.
+**Por qué:** compromiso con cliente Asesor 1AS-19 (Lucas) que pidió reforzar minero-energético.
+
 ## 2026-12-12 · Chat Rocky deja de ofrecer DIAN (php.pak)
 **Qué:** acceso/chat_core.php: la ficha de DIAN ahora dice que el concurso terminó y no se vende (quien compró sigue con su código hasta el vencimiento; ofrecer Procuraduría, Docentes, CAR y ESE 2); se quitaron los precios DIAN, el requisito de manual/indicadores, la fecha de la prueba DIAN, «dian» de los códigos de pago [[IRPAGAR|...]] y la nota de DIAN tras el botón. Los resultados de búsqueda de cargos DIAN salen marcados «concurso terminado: ya NO se vende». php -l OK.
 **Por qué:** DIAN se acabó (Ariel, 12-dic).
