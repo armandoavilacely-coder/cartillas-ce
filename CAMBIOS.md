@@ -1,3 +1,11 @@
+## 2026-12-13 (2) · Docentes: 286 preguntas pasan de 3 a 4 opciones y lección del trámite de la entrevista (cartilla.enc)
+- POR QUÉ: pendiente del diagnóstico del 11 dic (286 preguntas con 3 opciones; el examen usa 4). La lección de entrevista no tenía el trámite del anexo (num. 6.4 a 6.6).
+- QUÉ:
+  1. 286 preguntas (254 enunciados distintos; fun-aula está en pri y sec) con una cuarta opción incorrecta escrita a mano para cada una (/tmp/cce/gl/d4.py y d4b.py, en herramientas/docentes-tanda2). Opciones barajadas con semilla por enunciado: correcta en 0:69, 1:77, 2:69, 3:71. Donde la correcta era la más larga, la opción nueva se alargó con una cola plausible: la correcta ya no es la más larga en ninguna de las 286. Ninguna explicación citaba letras, así que no hubo que reasignarlas.
+  2. cc: lección nueva «Psicotécnica y entrevista · El trámite de la entrevista: citación, inasistencia y reclamaciones» (5 citas literales del anexo, verificadas contra el PDF) y 4 preguntas de caso al final del capítulo. CE_NUEVOS cc → 2026-12-13.
+- CÓMO: /tmp/cce/gl/build2.py sobre cartilla.enc 8cb8f67; d-doc y los 4 d-doc-* reserializados idénticos antes de editar; br-* al día (ninguna requirió cambio); CE-PUB 49927259. Chromium 400 px: primaria, matemáticas, coordinador y orientador con 4 opciones y la lección visible, sin errores ni desbordes.
+- FALTA: fuentes propias por área y PDF «ruta v5».
+
 ## 2026-12-13 · Docentes: glosario de 78 conceptos y 30 preguntas de lectura crítica y razonamiento; br-pgn regenerada (cartilla.enc)
 - POR QUÉ: Ariel subió 6 PDF (volúmenes 1 a 5 y banco 1). La revisión (herramientas/agencia/docentes-revision-volumenes-2026-12-13.md) encontró errores, así que solo se usó lo verificado. Docentes no tenía glosario en el tronco común.
 - QUÉ:
