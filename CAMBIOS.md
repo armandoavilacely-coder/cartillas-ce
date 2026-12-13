@@ -1,3 +1,6 @@
+## 2026-12-13 · Ebook «Tus documentos también compiten» v2 (php.pak)
+**Qué:** ilustraciones 3D (degradados, brillos, vidrio), página de tabla de contenido con enlaces a cada página, «Volver al índice» en el pie y marcadores PDF; 18 páginas. descargar.php y _suscripcion.php ('sop') apuntan al nuevo PDF de Drive 1l3Mq3jMEELiSupKuzVObr-KxVcm-mEr7 (público con enlace). El anterior 1dI87g3bPD5Ced0u0pNrGMlHOdGurdUq3 queda en Drive sin usar.
+
 ## 2026-12-13 · Procuraduría: lección minero-energético (cartilla.enc)
 **Qué:** en s-pgn, capítulo TERR, nueva lección «Temas misionales de vigilancia preventiva (III): minero-energético» (Ley 685 de 2001, título y Registro Minero Nacional, ANM, PTO y licencia, zonas excluidas y páramos Ley 1930/2018, consulta previa, art. 306 y 307 Código de Minas, art. 338 C.P., regalías Ley 2056/2020, energía Leyes 142/143, CREG, Superservicios, UPME, Leyes 1715/2014 y 2099/2021, ANH) y 2 casos con 8 preguntas de 4 opciones.
 **Por qué:** compromiso con cliente Asesor 1AS-19 (Lucas) que pidió reforzar minero-energético.
