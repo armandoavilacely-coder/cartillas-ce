@@ -1,0 +1,377 @@
+[
+ {
+  "q": "De acuerdo con el planteamiento global del texto, ¿cuál es la tesis central que defiende el autor respecto a la evaluación en el entorno escolar?",
+  "o": [
+   "La eliminación definitiva de las calificaciones numéricas en los boletines escolares constituye el único mecanismo eficaz para erradicar la memorización mecánica en los estudiantes.",
+   "El promedio aritmético de exámenes periódicos resulta indispensable para garantizar la autonomía intelectual cuando los estudiantes conocen previamente los criterios de calificación, tal como lo sostiene el autor del fragmento.",
+   "La evaluación formativa mantiene altos estándares de exigencia académica al utilizar el error como insumo diagnóstico y ofrecer retroalimentación continua antes del cierre certificativo.",
+   "La medición sumativa y la evaluación formativa persiguen idénticos objetivos pedagógicos, diferenciándose únicamente en el momento del calendario escolar en que se aplican."
+  ],
+  "a": 2,
+  "e": "El texto sostiene que evaluar formativamente no significa abandonar el rigor, sino explicitar criterios, aprovechar el error como evidencia diagnóstica y retroalimentar durante el proceso antes de la certificación final. Descarte: (A) incurre en una generalización extrema no afirmada por el autor («único mecanismo» y «eliminación definitiva»); (B) contradice directamente el texto, que atribuye al promedio numérico superficialidad y no autonomía; (D) es falsa porque el autor contrapone ambos enfoques en sus efectos sobre el aprendizaje.",
+  "nuevo": 1,
+  "caso": "«Sobre la evaluación formativa y la cultura de la calificación» Durante décadas, la cultura escolar ha confundido la medición sumativa con el acto de evaluar. Cuando una institución educativa reduce la valoración del aprendizaje al promedio aritmético de calificaciones numéricas acumuladas al cierre de un período, desplaza la atención del estudiante desde la comprensión profunda hacia la obtención rápida de una nota aprobatoria. Lejos de promover la autonomía intelectual, este sistema incentiva estrategias superficiales: memorizar definiciones la víspera de un examen y olvidarlas cuarenta y ocho horas después. Por el contrario, la evaluación formativa concibe el error no como una falta sancionable ni como un veredicto definitivo sobre la capacidad del alumno, sino como una evidencia diagnóstica indispensable para ajustar la enseñanza. Sin embargo, adoptar un enfoque formativo no equivale a suprimir el rigor académico ni a renunciar a criterios exigentes de desempeño; significa, más bien, explicitar desde el inicio los estándares esperados, ofrecer retroalimentación descriptiva durante el proceso y brindar oportunidades estructuradas para que el estudiante revise, corrija y consolide sus saberes antes de emitir un juicio certificativo final."
+ },
+ {
+  "q": "En una reunión del Consejo Académico de una institución oficial, un docente objeta la propuesta de implementar rúbricas de retroalimentación formativa afirmando: «Si dejamos de calificar con nota numérica cada taller semanal, los estudiantes perderán todo hábito de estudio y terminarán promoviéndose sin dominar los contenidos mínimos». A la luz del texto, ¿qué error argumentativo comete el docente?",
+  "o": [
+   "Incurre en una apelación a la autoridad indebida al respaldar su postura en una tradición escolar que carece de sustento normativo vigente.",
+   "Formula una generalización apresurada al juzgar el comportamiento de toda la institución educativa a partir de un único grupo de estudiantes.",
+   "Presenta una petición de principio porque utiliza como premisa la misma conclusión que intenta demostrar sobre el rendimiento académico del grupo, según se desprende de la lectura completa.",
+   "Construye una falsa dicotomía y distorsiona el enfoque formativo al asumir que retroalimentar el proceso implica suprimir el rigor y aprobar sin exigencia."
+  ],
+  "a": 3,
+  "e": "El texto advierte explícitamente que «adoptar un enfoque formativo no equivale a suprimir el rigor académico ni a renunciar a criterios exigentes»; el docente plantea un falso dilema (nota semanal vs. ausencia total de rigor) y caricaturiza la evaluación formativa (falacia del hombre de paja). Descarte: (A) no hay cita de ninguna autoridad externa; (C) no hay circularidad lógica en su enunciado; (B) no parte de una muestra particular de estudiantes sino de una suposición general.",
+  "nuevo": 1,
+  "caso": "«Sobre la evaluación formativa y la cultura de la calificación» Durante décadas, la cultura escolar ha confundido la medición sumativa con el acto de evaluar. Cuando una institución educativa reduce la valoración del aprendizaje al promedio aritmético de calificaciones numéricas acumuladas al cierre de un período, desplaza la atención del estudiante desde la comprensión profunda hacia la obtención rápida de una nota aprobatoria. Lejos de promover la autonomía intelectual, este sistema incentiva estrategias superficiales: memorizar definiciones la víspera de un examen y olvidarlas cuarenta y ocho horas después. Por el contrario, la evaluación formativa concibe el error no como una falta sancionable ni como un veredicto definitivo sobre la capacidad del alumno, sino como una evidencia diagnóstica indispensable para ajustar la enseñanza. Sin embargo, adoptar un enfoque formativo no equivale a suprimir el rigor académico ni a renunciar a criterios exigentes de desempeño; significa, más bien, explicitar desde el inicio los estándares esperados, ofrecer retroalimentación descriptiva durante el proceso y brindar oportunidades estructuradas para que el estudiante revise, corrija y consolide sus saberes antes de emitir un juicio certificativo final."
+ },
+ {
+  "q": "En el texto, la expresión «Sin embargo» que introduce la quinta oración cumple la función discursiva de:",
+  "o": [
+   "Establecer una relación de causa y consecuencia directa entre la valoración diagnóstica del error y la supresión de los exámenes escritos tradicionales.",
+   "Enumerar ejemplos concretos de instrumentos evaluativos que permiten reemplazar los promedios aritméticos al finalizar cada período académico.",
+   "Introducir una aclaración restrictiva que previene una interpretación errónea o laxista sobre el significado pedagógico de la evaluación formativa.",
+   "Concluir la argumentación demostrando que la certificación final del aprendizaje carece de utilidad frente a la retroalimentación descriptiva."
+  ],
+  "a": 2,
+  "e": "El conector adversativo «Sin embargo» restringe el alcance de la oración previa sobre el valor positivo del error, aclarando que ello no implica abandonar el rigor ni los criterios exigentes. Descarte: (A) atribuye una relación causal inexistente; (B) el segmento siguiente define principios, no una lista de instrumentos; (D) el texto no niega la existencia de un juicio certificativo final, sino que lo ubica tras el proceso formativo.",
+  "nuevo": 1,
+  "caso": "«Sobre la evaluación formativa y la cultura de la calificación» Durante décadas, la cultura escolar ha confundido la medición sumativa con el acto de evaluar. Cuando una institución educativa reduce la valoración del aprendizaje al promedio aritmético de calificaciones numéricas acumuladas al cierre de un período, desplaza la atención del estudiante desde la comprensión profunda hacia la obtención rápida de una nota aprobatoria. Lejos de promover la autonomía intelectual, este sistema incentiva estrategias superficiales: memorizar definiciones la víspera de un examen y olvidarlas cuarenta y ocho horas después. Por el contrario, la evaluación formativa concibe el error no como una falta sancionable ni como un veredicto definitivo sobre la capacidad del alumno, sino como una evidencia diagnóstica indispensable para ajustar la enseñanza. Sin embargo, adoptar un enfoque formativo no equivale a suprimir el rigor académico ni a renunciar a criterios exigentes de desempeño; significa, más bien, explicitar desde el inicio los estándares esperados, ofrecer retroalimentación descriptiva durante el proceso y brindar oportunidades estructuradas para que el estudiante revise, corrija y consolide sus saberes antes de emitir un juicio certificativo final."
+ },
+ {
+  "q": "Según el texto, ¿cuál es una consecuencia directa de reducir la evaluación escolar al promedio numérico de notas acumuladas al final del período?",
+  "o": [
+   "El fortalecimiento de la capacidad del estudiante para autoevaluar sus propias dificultades conceptuales antes de presentar pruebas externas.",
+   "La imposibilidad administrativa de expedir informes académicos periódicos ajustados a la escala nacional establecida por el Ministerio de Educación.",
+   "La reorientación del esfuerzo estudiantil hacia la obtención inmediata de una calificación aprobatoria en detrimento de la comprensión duradera.",
+   "El incremento en la participación de las familias durante el diseño conjunto de los criterios de desempeño de cada área obligatoria."
+  ],
+  "a": 2,
+  "e": "La segunda oración afirma literalmente que esta práctica «desplaza la atención del estudiante desde la comprensión profunda hacia la obtención rápida de una nota aprobatoria». Descarte: (A), (B) y (D) introducen afirmaciones ajenas o contrarias al contenido explícito del párrafo.",
+  "nuevo": 1,
+  "caso": "«Sobre la evaluación formativa y la cultura de la calificación» Durante décadas, la cultura escolar ha confundido la medición sumativa con el acto de evaluar. Cuando una institución educativa reduce la valoración del aprendizaje al promedio aritmético de calificaciones numéricas acumuladas al cierre de un período, desplaza la atención del estudiante desde la comprensión profunda hacia la obtención rápida de una nota aprobatoria. Lejos de promover la autonomía intelectual, este sistema incentiva estrategias superficiales: memorizar definiciones la víspera de un examen y olvidarlas cuarenta y ocho horas después. Por el contrario, la evaluación formativa concibe el error no como una falta sancionable ni como un veredicto definitivo sobre la capacidad del alumno, sino como una evidencia diagnóstica indispensable para ajustar la enseñanza. Sin embargo, adoptar un enfoque formativo no equivale a suprimir el rigor académico ni a renunciar a criterios exigentes de desempeño; significa, más bien, explicitar desde el inicio los estándares esperados, ofrecer retroalimentación descriptiva durante el proceso y brindar oportunidades estructuradas para que el estudiante revise, corrija y consolide sus saberes antes de emitir un juicio certificativo final."
+ },
+ {
+  "q": "A partir de la circular institucional, se infiere válidamente que respecto a los estudiantes con discapacidad:",
+  "o": [
+   "La responsabilidad exclusiva de redactar y actualizar los ajustes razonables recae en el docente orientador antes de iniciar cada período académico.",
+   "La implementación generalizada del Diseño Universal para el Aprendizaje vuelve innecesaria la elaboración de cualquier Plan Individual de Ajustes Razonables.",
+   "Los objetivos de aprendizaje establecidos en el plan de estudios deben sustituirse por contenidos de grados inferiores para garantizar su promoción escolar.",
+   "La ausencia de un certificado clínico expedido por una entidad de salud no exime a los docentes de diseñar e implementar ajustes pedagógicos oportunos."
+  ],
+  "a": 3,
+  "e": "La última oración establece que no puede excluirse al estudiante por carecer de diagnóstico clínico previo, pues basta la valoración pedagógica institucional para iniciar los ajustes razonables. Descarte: (B) el PIAR se usa cuando persisten barreras tras aplicar el DUA; (C) el texto aclara que el PIAR «no constituye un currículo paralelo»; (A) la construcción es corresponsable entre docente de aula, orientador, familia y estudiante.",
+  "nuevo": 1,
+  "caso": "«Circular Institucional sobre Inclusión y Ajustes Razonables» «De conformidad con el Decreto 1421 de 2017, la atención educativa a los estudiantes con discapacidad en nuestra institución se fundamenta en el Diseño Universal para el Aprendizaje (DUA) como estrategia primaria de aula y en el Plan Individual de Ajustes Razonables (PIAR) como herramienta de apoyo específico cuando las barreras del entorno persisten. Se recuerda a los equipos docentes de todos los niveles que el PIAR no constituye un currículo paralelo ni una exención de los derechos de aprendizaje del grado, sino una ruta articulada de apoyos pedagógicos, comunicativos y evaluativos construida corresponsablemente entre el docente de aula, el docente orientador, la familia y el estudiante. En consecuencia, ningún estudiante con discapacidad podrá ser excluido de las actividades académicas, culturales o evaluativas del grupo bajo el argumento de carecer de un diagnóstico médico clínico previo, pues la valoración pedagógica institucional es suficiente para iniciar los ajustes razonables pertinentes»."
+ },
+ {
+  "q": "¿Cuál es la intención comunicativa principal de la circular transcrita en el texto?",
+  "o": [
+   "Unificar criterios pedagógicos y normativos en el cuerpo docente para evitar prácticas excluyentes y asegurar la aplicación oportuna del DUA y el PIAR.",
+   "Sancionar disciplinariamente a los docentes que han incumplido la entrega de informes trimestrales ante el Consejo Directivo de la institución.",
+   "Solicitar a los padres de familia que tramiten con urgencia diagnósticos neurológicos como requisito indispensable para formalizar la matrícula en SIMAT.",
+   "Proponer al Ministerio de Educación Nacional una reforma estructural de los Estándares Básicos de Competencias para poblaciones diversas."
+  ],
+  "a": 0,
+  "e": "El tono directivo-orientador busca recordar el alcance real del DUA y el PIAR y prevenir la exclusión escolar por falta de diagnóstico clínico. Descarte: (B) no impone sanciones disciplinarias; (C) contradice directamente el cierre del texto; (D) no se dirige al Ministerio ni propone reformas legales.",
+  "nuevo": 1,
+  "caso": "«Circular Institucional sobre Inclusión y Ajustes Razonables» «De conformidad con el Decreto 1421 de 2017, la atención educativa a los estudiantes con discapacidad en nuestra institución se fundamenta en el Diseño Universal para el Aprendizaje (DUA) como estrategia primaria de aula y en el Plan Individual de Ajustes Razonables (PIAR) como herramienta de apoyo específico cuando las barreras del entorno persisten. Se recuerda a los equipos docentes de todos los niveles que el PIAR no constituye un currículo paralelo ni una exención de los derechos de aprendizaje del grado, sino una ruta articulada de apoyos pedagógicos, comunicativos y evaluativos construida corresponsablemente entre el docente de aula, el docente orientador, la familia y el estudiante. En consecuencia, ningún estudiante con discapacidad podrá ser excluido de las actividades académicas, culturales o evaluativas del grupo bajo el argumento de carecer de un diagnóstico médico clínico previo, pues la valoración pedagógica institucional es suficiente para iniciar los ajustes razonables pertinentes»."
+ },
+ {
+  "q": "Según la estructura expositiva del texto, la relación funcional entre el Diseño Universal para el Aprendizaje (DUA) y el Plan Individual de Ajustes Razonables (PIAR) es de:",
+  "o": [
+   "Complementariedad escalonada, pues el DUA opera como base flexible para todo el grupo y el PIAR interviene cuando subsisten barreras específicas.",
+   "Oposición excluyente, dado que la aplicación de estrategias universales en el aula impide realizar adaptaciones individuales en las evaluaciones, de acuerdo con la postura que defiende el texto.",
+   "Subordinación administrativa, ya que el DUA únicamente puede aplicarse después de que el Consejo Académico haya aprobado los PIAR del curso.",
+   "Equivalencia terminológica, puesto que ambos conceptos designan el mismo formato de seguimiento trimestral diligenciado por la familia."
+  ],
+  "a": 0,
+  "e": "El texto define el DUA como «estrategia primaria de aula» y el PIAR como «herramienta de apoyo específico cuando las barreras del entorno persisten». Descarte: (B), (C) y (D) distorsionan la secuencia y complementariedad descritas en la primera oración.",
+  "nuevo": 1,
+  "caso": "«Circular Institucional sobre Inclusión y Ajustes Razonables» «De conformidad con el Decreto 1421 de 2017, la atención educativa a los estudiantes con discapacidad en nuestra institución se fundamenta en el Diseño Universal para el Aprendizaje (DUA) como estrategia primaria de aula y en el Plan Individual de Ajustes Razonables (PIAR) como herramienta de apoyo específico cuando las barreras del entorno persisten. Se recuerda a los equipos docentes de todos los niveles que el PIAR no constituye un currículo paralelo ni una exención de los derechos de aprendizaje del grado, sino una ruta articulada de apoyos pedagógicos, comunicativos y evaluativos construida corresponsablemente entre el docente de aula, el docente orientador, la familia y el estudiante. En consecuencia, ningún estudiante con discapacidad podrá ser excluido de las actividades académicas, culturales o evaluativas del grupo bajo el argumento de carecer de un diagnóstico médico clínico previo, pues la valoración pedagógica institucional es suficiente para iniciar los ajustes razonables pertinentes»."
+ },
+ {
+  "q": "De conformidad con el texto, ¿quiénes participan en la construcción corresponsable del Plan Individual de Ajustes Razonables (PIAR)?",
+  "o": [
+   "El rector de la institución, el personero estudiantil, el representante de los egresados y el médico tratante de la entidad promotora de salud.",
+   "El coordinador académico, el presidente del consejo de padres y el supervisor de educación de la secretaría certificada.",
+   "El docente de aula, el docente orientador, la familia del estudiante y el propio estudiante.",
+   "Únicamente los docentes titulares de las áreas de matemáticas, lenguaje y ciencias naturales del grado respectivo."
+  ],
+  "a": 2,
+  "e": "Aparece enunciado explícitamente en la segunda oración: «construida corresponsablemente entre el docente de aula, el docente orientador, la familia y el estudiante». Descarte: (A), (B) y (D) mencionan actores distintos de los señalados en el texto.",
+  "nuevo": 1,
+  "caso": "«Circular Institucional sobre Inclusión y Ajustes Razonables» «De conformidad con el Decreto 1421 de 2017, la atención educativa a los estudiantes con discapacidad en nuestra institución se fundamenta en el Diseño Universal para el Aprendizaje (DUA) como estrategia primaria de aula y en el Plan Individual de Ajustes Razonables (PIAR) como herramienta de apoyo específico cuando las barreras del entorno persisten. Se recuerda a los equipos docentes de todos los niveles que el PIAR no constituye un currículo paralelo ni una exención de los derechos de aprendizaje del grado, sino una ruta articulada de apoyos pedagógicos, comunicativos y evaluativos construida corresponsablemente entre el docente de aula, el docente orientador, la familia y el estudiante. En consecuencia, ningún estudiante con discapacidad podrá ser excluido de las actividades académicas, culturales o evaluativas del grupo bajo el argumento de carecer de un diagnóstico médico clínico previo, pues la valoración pedagógica institucional es suficiente para iniciar los ajustes razonables pertinentes»."
+ },
+ {
+  "q": "¿Por qué el autor del texto cuestiona la noción de que los estudiantes actuales son «nativos digitales» plenamente competentes?",
+  "o": [
+   "Porque la mayoría de las instituciones educativas carecen de conectividad estable para desarrollar proyectos pedagógicos mediados por tecnologías.",
+   "Porque los textos impresos tradicionales contienen mayor cantidad de información descontextualizada que las plataformas digitales de acceso abierto.",
+   "Porque la habilidad operativa para usar aplicaciones cotidianas no garantiza el desarrollo de criterios críticos para verificar fuentes y detectar sesgos informativos.",
+   "Porque el uso frecuente de dispositivos móviles reduce irreversiblemente la capacidad de concentración necesaria para comprender textos literarios extensos, si se atiende al sentido general del párrafo."
+  ],
+  "a": 2,
+  "e": "El texto contrasta la «destreza técnica para navegar en redes sociales» con la ausencia automática de «capacidad para evaluar la fiabilidad de una fuente, contrastar datos contradictorios o detectar noticias falsas». Descarte: (A) el texto parte del supuesto de «acceso masivo»; (B) afirma lo contrario respecto a los textos impresos; (D) introduce una afirmación sobre concentración ausente en el fragmento.",
+  "nuevo": 1,
+  "caso": "«Fragmento sobre Alfabetización Crítica y Cultura Digital» «El acceso masivo a dispositivos móviles e internet en las escuelas contemporáneas ha generado la ilusión de que los estudiantes pertenecen a una generación de \"nativos digitales\" espontáneamente competentes para gestionar la información. Sin embargo, diversas investigaciones en didáctica de la lectura demuestran que la destreza técnica para navegar en redes sociales o utilizar aplicaciones de mensajería no se traduce automáticamente en capacidad para evaluar la fiabilidad de una fuente, contrastar datos contradictorios o detectar noticias falsas. Mientras que la lectura impresa tradicional suele presentar textos editados, delimitados y con autoría verificable, la lectura en entornos digitales enfrenta al aprendiz a un flujo incesante de fragmentos descontextualizados, algoritmos que refuerzan sus propios sesgos y discursos persuasivos encubiertos. Por ello, lejos de disminuir la relevancia de la escuela, la era digital exige una alfabetización crítica más rigurosa que enseñe a interrogar el origen, la intención y la evidencia de cada mensaje»."
+ },
+ {
+  "q": "De acuerdo con la conclusión del texto, ¿qué papel debe asumir la escuela frente a la expansión de los entornos digitales de información?",
+  "o": [
+   "Fortalecer la formación en lectura crítica para que los estudiantes aprendan a analizar la procedencia, intencionalidad y sustento probatorio de los contenidos digitales.",
+   "Restringir el acceso a fuentes digitales dentro del aula y retornar exclusivamente al uso de enciclopedias y libros de texto impresos.",
+   "Sustituir las asignaturas tradicionales de humanidades por talleres instrumentales de programación y manejo básico de redes sociales.",
+   "Delegar en las plataformas algorítmicas la selección automática de los contenidos académicos según los intereses individuales de cada estudiante, tal como lo sostiene el autor del fragmento."
+  ],
+  "a": 0,
+  "e": "La última oración concluye que la era digital «exige una alfabetización crítica más rigurosa que enseñe a interrogar el origen, la intención y la evidencia de cada mensaje». Descarte: (B), (C) y (D) proponen medidas contrarias a la alfabetización crítica planteada por el autor.",
+  "nuevo": 1,
+  "caso": "«Fragmento sobre Alfabetización Crítica y Cultura Digital» «El acceso masivo a dispositivos móviles e internet en las escuelas contemporáneas ha generado la ilusión de que los estudiantes pertenecen a una generación de \"nativos digitales\" espontáneamente competentes para gestionar la información. Sin embargo, diversas investigaciones en didáctica de la lectura demuestran que la destreza técnica para navegar en redes sociales o utilizar aplicaciones de mensajería no se traduce automáticamente en capacidad para evaluar la fiabilidad de una fuente, contrastar datos contradictorios o detectar noticias falsas. Mientras que la lectura impresa tradicional suele presentar textos editados, delimitados y con autoría verificable, la lectura en entornos digitales enfrenta al aprendiz a un flujo incesante de fragmentos descontextualizados, algoritmos que refuerzan sus propios sesgos y discursos persuasivos encubiertos. Por ello, lejos de disminuir la relevancia de la escuela, la era digital exige una alfabetización crítica más rigurosa que enseñe a interrogar el origen, la intención y la evidencia de cada mensaje»."
+ },
+ {
+  "q": "Según el texto, una diferencia fundamental entre la lectura en soportes impresos tradicionales y la lectura en entornos digitales radica en que:",
+  "o": [
+   "Los textos impresos carecen de intencionalidad persuasiva, mientras que los textos digitales siempre persiguen fines comerciales explícitos.",
+   "Los documentos digitales garantizan mayor objetividad informativa gracias a la actualización permanente de sus contenidos por múltiples usuarios.",
+   "La lectura digital exige únicamente habilidades técnicas de navegación, mientras que la lectura impresa requiere conocimientos avanzados de programación, según se desprende de la lectura completa.",
+   "Los textos impresos suelen contar con edición y autoría identificable, mientras que los entornos digitales presentan fragmentos descontextualizados y sesgos algorítmicos."
+  ],
+  "a": 3,
+  "e": "Parafrasea con exactitud la tercera oración del texto («Mientras que la lectura impresa tradicional suele presentar textos editados, delimitados y con autoría verificable...»). Descarte: (A) usa absolutos falsos («carecen», «siempre»); (C) invierte absurdos; (B) contradice la advertencia sobre noticias falsas y sesgos.",
+  "nuevo": 1,
+  "caso": "«Fragmento sobre Alfabetización Crítica y Cultura Digital» «El acceso masivo a dispositivos móviles e internet en las escuelas contemporáneas ha generado la ilusión de que los estudiantes pertenecen a una generación de \"nativos digitales\" espontáneamente competentes para gestionar la información. Sin embargo, diversas investigaciones en didáctica de la lectura demuestran que la destreza técnica para navegar en redes sociales o utilizar aplicaciones de mensajería no se traduce automáticamente en capacidad para evaluar la fiabilidad de una fuente, contrastar datos contradictorios o detectar noticias falsas. Mientras que la lectura impresa tradicional suele presentar textos editados, delimitados y con autoría verificable, la lectura en entornos digitales enfrenta al aprendiz a un flujo incesante de fragmentos descontextualizados, algoritmos que refuerzan sus propios sesgos y discursos persuasivos encubiertos. Por ello, lejos de disminuir la relevancia de la escuela, la era digital exige una alfabetización crítica más rigurosa que enseñe a interrogar el origen, la intención y la evidencia de cada mensaje»."
+ },
+ {
+  "q": "En el contexto del texto, la expresión «algoritmos que refuerzan sus propios sesgos» hace referencia a mecanismos digitales que:",
+  "o": [
+   "Corrigen automáticamente los errores ortográficos y gramaticales de los estudiantes cuando redactan ensayos argumentativos en línea, de acuerdo con la postura que defiende el texto.",
+   "Seleccionan y muestran de manera reiterada contenidos afines a las creencias o búsquedas previas del usuario, limitando su exposición a perspectivas diversas.",
+   "Bloquean el acceso a páginas web que carecen de respaldo académico o institucional dentro de las redes escolares oficiales.",
+   "Evalúan objetivamente la veracidad científica de las noticias antes de permitir su difusión masiva en plataformas de mensajería."
+  ],
+  "a": 1,
+  "e": "En lectura digital, los algoritmos de recomendación crean cámaras de eco que confirman las predisposiciones del lector en lugar de confrontarlas con evidencia diversa. Descarte: (A), (C) y (D) atribuyen funciones de corrección o filtro académico que no corresponden al concepto descrito. Texto Discontinuo Base 4 (Para responder los ítems 13 al 15) — Resultados Institucionales de Promoción y Desempeño (Grado 5.°) Sede Estudiantes Desempeño Desempeño Desempeño Desempeño Educativa Matriculados Superior Alto Básico Bajo (No promovidos) Sede Central 120 24 (20 %) 48 (40 %) 36 (30 %) 12 (10 %) Urbana Sede Rural El 40 10 (25 %) 14 (35 %) 10 (25 %) 6 (15 %) Roble Sede Rural La 40 6 (15 %) 18 (45 %) 14 (35 %) 2 (5 %) Esperanza Total 200 40 (20 %) 80 (40 %) 60 (30 %) 20 (10 %) Institucional Grado 5.°",
+  "nuevo": 1,
+  "caso": "«Fragmento sobre Alfabetización Crítica y Cultura Digital» «El acceso masivo a dispositivos móviles e internet en las escuelas contemporáneas ha generado la ilusión de que los estudiantes pertenecen a una generación de \"nativos digitales\" espontáneamente competentes para gestionar la información. Sin embargo, diversas investigaciones en didáctica de la lectura demuestran que la destreza técnica para navegar en redes sociales o utilizar aplicaciones de mensajería no se traduce automáticamente en capacidad para evaluar la fiabilidad de una fuente, contrastar datos contradictorios o detectar noticias falsas. Mientras que la lectura impresa tradicional suele presentar textos editados, delimitados y con autoría verificable, la lectura en entornos digitales enfrenta al aprendiz a un flujo incesante de fragmentos descontextualizados, algoritmos que refuerzan sus propios sesgos y discursos persuasivos encubiertos. Por ello, lejos de disminuir la relevancia de la escuela, la era digital exige una alfabetización crítica más rigurosa que enseñe a interrogar el origen, la intención y la evidencia de cada mensaje»."
+ },
+ {
+  "q": "Al analizar la tabla de resultados del grado 5.°, ¿cuál de las siguientes afirmaciones describe con exactitud el comportamiento de las sedes educativas?",
+  "o": [
+   "La Sede Rural El Roble presenta simultáneamente el mayor porcentaje de estudiantes en Desempeño Superior y el mayor porcentaje de estudiantes en Desempeño Bajo dentro de su propia matrícula.",
+   "La Sede Central Urbana registra una tasa de no promoción superior al promedio institucional debido a que concentra la mayor cantidad absoluta de estudiantes reprobados, si se atiende al sentido general del párrafo.",
+   "Las dos sedes rurales en conjunto superan a la Sede Central Urbana en el número total de estudiantes clasificados en Desempeño Alto.",
+   "La Sede Rural La Esperanza obtuvo el menor índice de promoción institucional porque solo seis de sus estudiantes alcanzaron el nivel de Desempeño Superior."
+  ],
+  "a": 0,
+  "e": "En la Sede Rural El Roble, el Desempeño Superior alcanza el 25 % (frente a 20 % y 15 % de las otras sedes) y el Desempeño Bajo llega al 15 % (frente a 10 % y 5 %). Descarte: (B) su tasa es 10 %, igual al promedio institucional; (C) 14 + 18 = 32, inferior a los 48 de la Central; (D) su promoción fue del 95 % (solo 5 % en Bajo), la más alta del colegio.",
+  "nuevo": 1,
+  "caso": "«Resultados de promoción y desempeño, grado 5.°» Tabla por sede (estudiantes matriculados; superior; alto; básico; bajo, no promovidos). Sede Central Urbana: 120; 24 (20 %); 48 (40 %); 36 (30 %); 12 (10 %). Sede Rural El Roble: 40; 10 (25 %); 14 (35 %); 10 (25 %); 6 (15 %). Sede Rural La Esperanza: 40; 6 (15 %); 18 (45 %); 14 (35 %); 2 (5 %). Total institucional grado 5.°: 200; 40 (20 %); 80 (40 %); 60 (30 %); 20 (10 %)."
+ },
+ {
+  "q": "De acuerdo con los datos consolidados del grado 5.°, ¿qué proporción exacta del total de estudiantes de la institución alcanzó los dos niveles más altos de la escala nacional (Superior o Alto)?",
+  "o": [
+   "Tres quintas partes (60 %) del total de estudiantes matriculados en el grado quinto.",
+   "Exactamente la mitad de los estudiantes matriculados en las tres sedes educativas.",
+   "Dos terceras partes (66,6 %) de los estudiantes pertenecientes a las sedes rurales, tal como lo sostiene el autor del fragmento.",
+   "Cuatro quintas partes (80 %) del total de estudiantes promovidos al grado sexto."
+  ],
+  "a": 0,
+  "e": "En el total institucional (200 estudiantes), 40 obtuvieron Superior (20 %) y 80 obtuvieron Alto (40 %), sumando 120 estudiantes, equivalentes al 60 % = 120/200 = 3/5. Descarte: (B) sería 100 estudiantes; (C) en sedes rurales suman 48/80 = 60 %, no 66,6 %; (D) sobre 180 promovidos, 120/180 = 66,6 %, no 80 %.",
+  "nuevo": 1,
+  "caso": "«Resultados de promoción y desempeño, grado 5.°» Tabla por sede (estudiantes matriculados; superior; alto; básico; bajo, no promovidos). Sede Central Urbana: 120; 24 (20 %); 48 (40 %); 36 (30 %); 12 (10 %). Sede Rural El Roble: 40; 10 (25 %); 14 (35 %); 10 (25 %); 6 (15 %). Sede Rural La Esperanza: 40; 6 (15 %); 18 (45 %); 14 (35 %); 2 (5 %). Total institucional grado 5.°: 200; 40 (20 %); 80 (40 %); 60 (30 %); 20 (10 %)."
+ },
+ {
+  "q": "Si el Consejo Académico decide priorizar los planes de apoyo pedagógico en aquella sede donde la suma porcentual de estudiantes en niveles Básico y Bajo sea mayor, ¿qué sede deberá ocupar el primer lugar de intervención?",
+  "o": [
+   "La Sede Central Urbana, porque reúne 48 estudiantes entre los niveles Básico y Bajo, superando en cantidad absoluta a las demás sedes.",
+   "La Sede Rural El Roble, porque el 40 % de sus estudiantes se ubica en los niveles Básico y Bajo, empatando con la Sede Central Urbana y la Sede La Esperanza, según se desprende de la lectura completa.",
+   "Ninguna sede supera a las demás en porcentaje acumulado de Básico y Bajo, pues en las tres sedes la suma de ambos niveles equivale exactamente al 40 % de su matrícula.",
+   "La Sede Rural La Esperanza, porque su porcentaje acumulado en Desempeño Básico (35 %) supera al de todas las demás sedes educativas."
+  ],
+  "a": 2,
+  "e": "Al sumar Básico + Bajo por sede: Sede Central = 30 % + 10 % = 40 %; El Roble = 25 % + 15 % = 40 %; La Esperanza = 35 % + 5 % = 40 %. Las tres tienen idéntico porcentaje acumulado (40 %). Descarte: (A) usa frecuencia absoluta cuando el criterio explícito es «suma porcentual»; (B) nombra solo a una sede ocultando el triple empate; (D) ignora la suma con Desempeño Bajo.",
+  "nuevo": 1,
+  "caso": "«Resultados de promoción y desempeño, grado 5.°» Tabla por sede (estudiantes matriculados; superior; alto; básico; bajo, no promovidos). Sede Central Urbana: 120; 24 (20 %); 48 (40 %); 36 (30 %); 12 (10 %). Sede Rural El Roble: 40; 10 (25 %); 14 (35 %); 10 (25 %); 6 (15 %). Sede Rural La Esperanza: 40; 6 (15 %); 18 (45 %); 14 (35 %); 2 (5 %). Total institucional grado 5.°: 200; 40 (20 %); 80 (40 %); 60 (30 %); 20 (10 %)."
+ },
+ {
+  "q": "En el informe anual de autoevaluación institucional (Guía 34), el coordinador académico presenta los resultados históricos de aprobación en el área de Matemáticas de grado noveno: en el año 2025 aprobó el 60 % de los estudiantes evaluados, mientras que en el año 2026 aprobó el 75 % de los estudiantes evaluados. Al redactar la conclusión técnica del informe, ¿cuál afirmación expresa correctamente ambos indicadores de cambio?",
+  "o": [
+   "La tasa de aprobación aumentó en 15 puntos porcentuales, lo que equivale a un incremento relativo del 15 % respecto al resultado obtenido en 2025.",
+   "La tasa de aprobación aumentó en 15 puntos porcentuales, lo que equivale a un incremento relativo del 25 % respecto al resultado obtenido en 2025.",
+   "La tasa de aprobación aumentó en 25 puntos porcentuales, lo que equivale a un incremento relativo del 15 % respecto al resultado obtenido en 2025.",
+   "La tasa de aprobación aumentó en 20 puntos porcentuales, lo que equivale a un incremento relativo del 25 % respecto al resultado obtenido en 2025."
+  ],
+  "a": 1,
+  "e": "La diferencia absoluta entre porcentajes es 75 % − 60 % = 15 puntos porcentuales. La variación relativa respecto a la base inicial (60 %) es (75 − 60) / 60 = 15 / 60 = 1/4 = 0,25, es decir, un incremento relativo del 25 %. Descarte: (A) confunde puntos porcentuales con variación relativa; (C) invierte ambos valores; (D) calcula erróneamente 15/75 = 20 %.",
+  "nuevo": 1
+ },
+ {
+  "q": "Una institución educativa rural registró en enero de 2025 una matrícula inicial de 500 estudiantes en SIMAT. Durante el primer semestre de 2025 la matrícula creció un 10 % debido al traslado de familias a la vereda; sin embargo, en el segundo semestre disminuyó un 10 % por el cierre temporal de una obra vial cercana. ¿Cuál fue la matrícula final al cierre del año 2025 y qué variación neta presentó respecto a enero?",
+  "o": [
+   "500 estudiantes, manteniéndose exactamente igual a la matrícula inicial porque el aumento y la disminución porcentual fueron idénticos.",
+   "495 estudiantes, lo que representa una disminución neta del 1 % respecto a la matrícula registrada en enero de 2025.",
+   "505 estudiantes, lo que representa un incremento neto del 1 % respecto a la matrícula registrada en enero de 2025.",
+   "490 estudiantes, lo que representa una disminución neta del 2 % respecto a la matrícula registrada en enero de 2025."
+  ],
+  "a": 1,
+  "e": "Primer semestre: 500 + 10 % de 500 = 500 + 50 = 550 estudiantes. Segundo semestre: 550 − 10 % de 550 = 550 − 55 = 495 estudiantes. Respecto a 500, la pérdida de 5 estudiantes equivale a 5 / 500 = 0,01 = 1 % de disminución neta. Descarte: (A) cae en la trampa de sumar +10 % y −10 % sobre bases distintas; (C) y (D) aplican operaciones erróneas.",
+  "nuevo": 1
+ },
+ {
+  "q": "En un curso de grado séptimo conformado por 25 estudiantes, el docente de Ciencias Naturales calcula el promedio del primer examen escrito y obtiene una media aritmética de 3,80 (en escala de 1,0 a 5,0). Posteriormente advierte que a uno de los estudiantes se le digitó por error una calificación de 1,20 cuando su nota real en la hoja de respuestas era 3,70. Al corregir únicamente esa calificación, ¿cuál será el nuevo promedio exacto del curso?",
+  "o": [
+   "3,85, porque el incremento de 2,50 puntos en una sola calificación se distribuye proporcionalmente entre los cincuenta puntos posibles del grupo.",
+   "3,81, porque la corrección de una sola calificación individual afecta únicamente la centésima del promedio cuando el grupo supera los veinte alumnos.",
+   "4,05, porque la diferencia entre la calificación real y la digitada se suma directamente al promedio general obtenido inicialmente por el curso.",
+   "3,90, porque la suma total de calificaciones del curso aumenta en 2,50 puntos, lo que al dividirse entre los 25 estudiantes suma 0,10 al promedio."
+  ],
+  "a": 3,
+  "e": "La diferencia entre la nota real y la errónea es 3,70 − 1,20 = +2,50 puntos en la suma total del grupo. Al dividir ese incremento entre los 25 estudiantes: 2,50 / 25 = +0,10. Por tanto, el nuevo promedio es 3,80 + 0,10 = 3,90. Descarte: (A), (C) y (B) realizan repartos erróneos sin dividir la diferencia entre el número total de estudiantes (n = 25).",
+  "nuevo": 1
+ },
+ {
+  "q": "Siete estudiantes de grado quinto presentaron una prueba diagnóstica de comprensión lectora (calificada de 0 a 100 puntos) y obtuvieron los siguientes puntajes ordenados: 20, 74, 76, 78, 80, 82 y 84. El docente desea reportar en la reunión con padres de familia la medida de tendencia central que mejor represente el desempeño típico de la mayoría del grupo sin distorsionarse por el puntaje atípico bajo. ¿Cuál medida debe elegir y cuál es su valor?",
+  "o": [
+   "La media aritmética, cuyo valor exacto es 70,57 puntos, porque incorpora equitativamente la totalidad de los puntajes obtenidos por los siete estudiantes.",
+   "La mediana, cuyo valor exacto es 78 puntos, porque ocupa la posición central del conjunto ordenado y no se ve afectada por el valor extremo de 20 puntos.",
+   "El rango estadístico, cuyo valor exacto es 64 puntos, porque expresa la distancia real entre el estudiante con mayor desempeño y el de menor puntaje.",
+   "La moda, cuyo valor exacto es 79 puntos, porque corresponde al punto medio entre los puntajes obtenidos por los estudiantes que aprobaron la prueba."
+  ],
+  "a": 1,
+  "e": "Al haber 7 datos ordenados, la mediana es el dato en la posición (7 + 1)/2 = 4.ª posición, que corresponde a 78 puntos, reflejando fielmente al grupo (todos entre 74 y 84 salvo el dato atípico 20). Descarte: (A) la media (494/7 = 70,57) queda arrastrada por debajo de casi todo el grupo; (C) el rango mide dispersión, no tendencia central; (D) no hay moda (ningún dato se repite).",
+  "nuevo": 1
+ },
+ {
+  "q": "El Consejo Directivo de un establecimiento educativo aprobó destinar $12.000.000 del Fondo de Servicios Educativos (FSE) para dotación de material didáctico, distribuyéndolos de manera directamente proporcional al número de estudiantes matriculados en cada una de sus tres sedes: Sede A con 300 estudiantes, Sede B con 200 estudiantes y Sede C con 100 estudiantes. ¿Cuánto dinero corresponde asignar a la Sede B?",
+  "o": [
+   "$3.000.000, correspondientes a una cuarta parte del presupuesto total aprobado por el Consejo Directivo, si se aplican los valores que plantea la situación.",
+   "$4.000.000, correspondientes a una tercera parte del presupuesto total aprobado por el Consejo Directivo.",
+   "$5.000.000, correspondientes al promedio entre la asignación de la sede mayor y la sede menor.",
+   "$6.000.000, correspondientes a la mitad del presupuesto total por tratarse de la sede intermedia."
+  ],
+  "a": 1,
+  "e": "La matrícula total es 300 + 200 + 100 = 600 estudiantes. La proporción de la Sede B es 200 / 600 = 1/3. Al multiplicar 1/3 × $12.000.000 = $4.000.000 (Sede A recibe $6.000.000 y Sede C recibe $2.000.000). Descarte: (A), (C) y (D) no guardan proporcionalidad directa con los 600 estudiantes totales.",
+  "nuevo": 1
+ },
+ {
+  "q": "Para digitar y auditar las carpetas de matrícula nueva en la plataforma SIMAT antes del cierre de reporte departamental, 4 auxiliares administrativos tardan exactamente 15 horas trabajando al mismo ritmo. Si la rectoría asigna 2 auxiliares adicionales con idéntica capacidad de trabajo para agilizar el proceso, ¿en cuánto tiempo completarán la misma tarea los 6 auxiliares?",
+  "o": [
+   "22,5 horas, porque al aumentar en un cincuenta por ciento el personal asignado se incrementa proporcionalmente la capacidad operativa total.",
+   "12 horas, porque cada auxiliar adicional incorporado al equipo reduce en noventa minutos el tiempo total de ejecución del proceso.",
+   "10 horas, porque el trabajo total equivale a 60 horas-auxiliar, las cuales al repartirse entre 6 personas requieren diez horas cada una.",
+   "7,5 horas, porque duplicar parcialmente el equipo de trabajo reduce a la mitad el tiempo estimado inicialmente para la auditoría."
+  ],
+  "a": 2,
+  "e": "Es una relación de proporcionalidad inversa: el trabajo constante es 4 auxiliares × 15 horas = 60 horas-persona. Con 4 + 2 = 6 auxiliares, el tiempo requerido es 60 / 6 = 10 horas. Descarte: (A) aplica proporcionalidad directa absurda; (B) y (D) calculan reducciones arbitrarias.",
+  "nuevo": 1
+ },
+ {
+  "q": "En una institución educativa se postularon 6 docentes de distintas áreas para conformar el comité de revisión del Sistema Institucional de Evaluación de Estudiantes (SIEE). Si el Consejo Académico debe elegir entre ellos a un grupo de 3 docentes sin distinción de cargos ni jerarquías internas, ¿de cuántas maneras diferentes puede conformarse dicho comité?",
+  "o": [
+   "20 maneras diferentes, porque al no existir jerarquía entre los integrantes se calcula el número de combinaciones de 6 elementos tomados de 3 en 3.",
+   "120 maneras diferentes, porque cada uno de los seis docentes puede ocupar cualquiera de los tres puestos disponibles en orden sucesivo, con base en las cifras que reporta la institución.",
+   "18 maneras diferentes, porque se multiplica el número total de docentes postulados por los tres cupos disponibles en el comité.",
+   "36 maneras diferentes, porque cada docente postulado puede asociarse con cualquiera de los seis integrantes posibles de la lista."
+  ],
+  "a": 0,
+  "e": "Como no importa el orden («sin distinción de cargos ni jerarquías»), corresponde a una combinación: C(6,3) = (6 × 5 × 4) / (3 × 2 × 1) = 120 / 6 = 20 maneras. Descarte: (B) calcula permutaciones (120) asumiendo orden; (C) y (D) aplican multiplicaciones elementales incorrectas.",
+  "nuevo": 1
+ },
+ {
+  "q": "En una encuesta de bienestar escolar aplicada a 100 estudiantes de educación media, 60 pertenecen a grado décimo y 40 a grado undécimo. De los estudiantes de décimo, 15 manifiestan interés en participar en el semillero de robótica; de los estudiantes de undécimo, 25 manifiestan ese mismo interés. Si se selecciona al azar un estudiante entre quienes manifestaron interés en el semillero de robótica, ¿cuál es la probabilidad de que pertenezca a grado undécimo?",
+  "o": [
+   "25 %, porque de los cien estudiantes encuestados en educación media exactamente veinticinco cursan grado undécimo y eligieron robótica.",
+   "37,5 %, porque de los cuarenta estudiantes interesados en robótica únicamente quince pertenecen al grado inmediatamente inferior.",
+   "40 %, porque los estudiantes de grado undécimo representan cuarenta de los cien estudiantes encuestados en la muestra institucional.",
+   "62,5 %, porque de los 40 estudiantes interesados en el semillero de robótica en total, 25 pertenecen a grado undécimo (25 / 40)."
+  ],
+  "a": 3,
+  "e": "Es una probabilidad condicional restringida al grupo interesado en robótica: 15 (de 10.°) + 25 (de 11.°) = 40 estudiantes interesados. De ellos, 25 son de 11.°: 25 / 40 = 5 / 8 = 0,625 = 62,5 %. Descarte: (A) divide entre el total general (100) ignorando la condición; (C) es la proporción total de 11.°; (B) corresponde a la probabilidad de ser de 10.° dado el interés en robótica (15/40).",
+  "nuevo": 1
+ },
+ {
+  "q": "Una sede de básica primaria cuenta con un patio rectangular de 20 metros de largo por 15 metros de ancho. Para implementar una huerta escolar dentro del proyecto ambiental (PRAE), se destina una zona rectangular interior de 8 metros de largo por 5 metros de ancho y el resto del patio se recubre con adoquín antideslizante. Si cada metro cuadrado de adoquín instalado tiene un costo de $40.000, ¿cuál es el costo total del adoquinado?",
+  "o": [
+   "$12.000.000, correspondientes al recubrimiento completo de los trescientos metros cuadrados que conforman el área total del patio.",
+   "$8.800.000, correspondientes a los doscientos veinte metros cuadrados que quedan al restar dos veces el área de la huerta escolar.",
+   "$1.600.000, correspondientes exclusivamente al área de cuarenta metros cuadrados delimitada para la construcción de la huerta escolar, según los datos del enunciado.",
+   "$10.400.000, correspondientes a los 260 metros cuadrados que resultan de restar al área total del patio (300 m2) el área de la huerta (40 m2)."
+  ],
+  "a": 3,
+  "e": "Área total del patio = 20 m × 15 m = 300 m2. Área de la huerta = 8 m × 5 m = 40 m2. Área a adoquinar = 300 − 40 = 260 m2. Costo total = 260 × $40.000 = $10.400.000. Descarte: (A) no descuenta la huerta; (C) calcula el costo sobre la huerta; (B) resta un área errónea.",
+  "nuevo": 1
+ },
+ {
+  "q": "Para garantizar el suministro de agua potable en una sede rural durante la jornada única, se instala un tanque de almacenamiento en forma de prisma rectangular cuyas dimensiones interiores son 2 metros de largo, 1,5 metros de ancho y 1 metro de altura. Si el tanque se llena hasta el 80 % de su capacidad total, ¿cuántos litros de agua contiene?",
+  "o": [
+   "2.400 litros, porque el volumen total del tanque equivale a 3 metros cúbicos (3.000 litros) y su ochenta por ciento corresponde a 2.400 litros.",
+   "3.000 litros, porque el producto de sus tres dimensiones lineales equivale directamente a tres mil decímetros cúbicos de capacidad.",
+   "240 litros, porque cada metro cúbico de volumen interior equivale a cien litros de agua potable almacenada en el recipiente.",
+   "3.600 litros, porque al calcular el volumen ocupado se multiplica el área de la base por el ochenta por ciento de la altura en centímetros, de acuerdo con la información disponible en el caso."
+  ],
+  "a": 0,
+  "e": "Volumen total = 2 m × 1,5 m × 1 m = 3 m3. Como 1 m3 = 1.000 litros, la capacidad total es 3.000 litros. El 80 % de 3.000 litros = 0,80 × 3.000 = 2.400 litros. Descarte: (B) corresponde al 100 % sin aplicar el 80 %; (C) usa mal la conversión (1 m3 ≠ 100 L); (D) excede la capacidad física del tanque.",
+  "nuevo": 1
+ },
+ {
+  "q": "En el plano arquitectónico de una institución educativa dibujado a escala 1 : 200, el aula múltiple aparece representada como un rectángulo de 6 centímetros de largo por 4 centímetros de ancho. ¿Cuál es el área real del aula múltiple expresada en metros cuadrados?",
+  "o": [
+   "48 metros cuadrados, porque el área en el plano (24 cm2) se multiplica directamente por el factor de escala lineal de doscientos.",
+   "192 metros cuadrados, porque cada dimensión lineal medida en centímetros se multiplica por cuatrocientos antes de convertirse a metros.",
+   "24 metros cuadrados, porque cada centímetro medido en el plano arquitectónico equivale exactamente a un metro cuadrado en la realidad.",
+   "96 metros cuadrados, porque las dimensiones reales del aula son 12 metros de largo por 8 metros de ancho (12 m × 8 m = 96 m2)."
+  ],
+  "a": 3,
+  "e": "Escala 1 : 200 significa que 1 cm en el plano = 200 cm = 2 metros en la realidad. Largo real = 6 × 2 m = 12 m; ancho real = 4 × 2 m = 8 m. Área real = 12 m × 8 m = 96 m2. Descarte: (A) comete el error clásico de multiplicar el área por k (200) en lugar de k2 (40.000 cm2 = 4 m2); (C) y (B) aplican factores erróneos.",
+  "nuevo": 1
+ },
+ {
+  "q": "Para preparar una solución desinfectante segura en los laboratorios de ciencias naturales siguiendo la ficha técnica de bioseguridad, se debe mezclar hipoclorito comercial y agua en una razón de 1 : 24 (1 parte de hipoclorito por cada 24 partes de agua). Si el auxiliar de laboratorio necesita preparar exactamente 10 litros (10.000 mililitros) de mezcla lista para usar, ¿qué cantidad de hipoclorito comercial debe utilizar?",
+  "o": [
+   "400 mililitros, porque la mezcla total se divide en 25 partes iguales (1 + 24), correspondiendo una veinticincoava parte al hipoclorito.",
+   "416,6 mililitros, porque se divide el volumen total de diez mil mililitros directamente entre las veinticuatro partes de agua exigidas, si se aplican los valores que plantea la situación.",
+   "250 mililitros, porque cada litro de agua potable requiere exactamente veinticinco mililitros de hipoclorito comercial concentrado.",
+   "500 mililitros, porque una razón de uno a veinticuatro equivale exactamente al cinco por ciento del volumen total de la solución final."
+  ],
+  "a": 0,
+  "e": "La razón 1 : 24 implica 1 + 24 = 25 partes totales en la solución preparada. Una parte equivale a 10.000 mL / 25 = 400 mL de hipoclorito (y 9.600 mL de agua). Descarte: (B) divide entre 24 en lugar de 25; (C) y (D) calculan porcentajes incorrectos (2,5 % y 5 % en vez de 4 %).",
+  "nuevo": 1
+ },
+ {
+  "q": "Un docente de básica secundaria tiene una asignación académica de 22 horas semanales de clase dentro de sus 30 horas semanales de permanencia en el establecimiento educativo. Durante un período lectivo de 10 semanas completas, asistió a 4 jornadas de capacitación oficial convocadas por la Secretaría de Educación, cada una de las cuales ocupó 3 horas de su asignación académica. ¿Cuántas horas de clase dictó realmente en ese período?",
+  "o": [
+   "288 horas, porque de las 300 horas de permanencia institucional se restan únicamente las doce horas de las jornadas externas.",
+   "208 horas, porque de las 220 horas de clase programadas en las diez semanas se descuentan las 12 horas de las cuatro capacitaciones.",
+   "216 horas, porque de las doscientas veinte horas de asignación se descuenta una hora por cada una de las cuatro capacitaciones, con base en las cifras que reporta la institución.",
+   "200 horas, porque cada jornada de capacitación suspende cinco horas de clase y se descuentan veinte horas en total."
+  ],
+  "a": 1,
+  "e": "Horas de clase programadas en 10 semanas = 22 × 10 = 220. Horas ocupadas en capacitación = 4 × 3 = 12. Horas dictadas = 220 − 12 = 208. Descarte: (A) parte de las 300 horas de permanencia y no de la asignación académica; (C) y (D) aplican descuentos distintos a los del enunciado. Recuerda: en secundaria y media la asignación es de 22 horas; en preescolar y primaria es igual a la jornada escolar (Decreto 1075 de 2015, art. 2.4.3.2.1).",
+  "nuevo": 1
+ },
+ {
+  "q": "En el Concurso Docente 2026 para un cargo de Docente de Aula, las ponderaciones oficiales son: 55 % Prueba de Aptitudes y Competencias Básicas, 30 % Valoración de Antecedentes, 5 % Prueba Psicotécnica y 10 % Entrevista. Un aspirante obtiene 80,00 puntos en la prueba eliminatoria, 70,00 puntos en antecedentes, 90,00 puntos en la psicotécnica y 85,00 puntos en la entrevista. ¿Cuál es su puntaje total ponderado definitivo?",
+  "o": [
+   "81,25 puntos, resultantes de promediar aritméticamente las cuatro calificaciones obtenidas en las etapas evaluativas del proceso.",
+   "78,00 puntos, resultantes de sumar los aportes ponderados de cada prueba (44,00 + 21,00 + 4,50 + 8,50 = 78,00 puntos).",
+   "76,50 puntos, resultantes de aplicar las ponderaciones establecidas para los cargos de directivos docentes en el acuerdo de convocatoria.",
+   "80,00 puntos, resultantes de ponderar únicamente las tres pruebas clasificatorias sobre el puntaje mínimo de la prueba eliminatoria."
+  ],
+  "a": 1,
+  "e": "Aporte eliminatoria = 80 × 0,55 = 44,00; aporte antecedentes = 70 × 0,30 = 21,00; aporte psicotécnica = 90 × 0,05 = 4,50; aporte entrevista = 85 × 0,10 = 8,50. Suma total = 44,00 + 21,00 + 4,50 + 8,50 = 78,00 puntos. Descarte: (A) usa promedio simple (25 % cada una); (C) usa ponderaciones de directivos (25 % y 10 %); (D) es un cálculo arbitrario.",
+  "nuevo": 1
+ },
+ {
+  "q": "En una institución educativa con 480 estudiantes matriculados, el Programa de Alimentación Escolar (PAE) cubre actualmente al 75 % de la población estudiantil con complemento alimentario diario. Si para el segundo semestre se aprueba una ampliación de cobertura de 60 cupos adicionales sobre una matrícula que permanece estable en 480 estudiantes, ¿qué porcentaje total de estudiantes quedará cubierto por el PAE?",
+  "o": [
+   "85,0 %, porque los sesenta cupos adicionales equivalen exactamente al diez por ciento de la matrícula total de la institución educativa.",
+   "87,5 %, porque los 360 beneficiarios iniciales más los 60 cupos nuevos suman 420 estudiantes, equivalentes a siete octavos de 480.",
+   "90,0 %, porque cada grupo de cuarenta estudiantes representa el diez por ciento de la población escolar beneficiada por el programa.",
+   "82,5 %, porque los sesenta cupos adicionales incrementan en siete coma cinco puntos porcentuales la cobertura registrada inicialmente."
+  ],
+  "a": 1,
+  "e": "Cobertura inicial = 75 % de 480 = 0,75 × 480 = 360 estudiantes. Con 60 cupos nuevos: 360 + 60 = 420 estudiantes. Porcentaje final = 420 / 480 = 7 / 8 = 0,875 = 87,5 %. Descarte: (A) 60/480 = 12,5 %, no 10 %; (C) y (D) calculan porcentajes erróneos.",
+  "nuevo": 1
+ }
+]

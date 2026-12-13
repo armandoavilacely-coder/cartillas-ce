@@ -1,3 +1,15 @@
+## 2026-12-13 · Docentes: glosario de 78 conceptos y 30 preguntas de lectura crítica y razonamiento; br-pgn regenerada (cartilla.enc)
+- POR QUÉ: Ariel subió 6 PDF (volúmenes 1 a 5 y banco 1). La revisión (herramientas/agencia/docentes-revision-volumenes-2026-12-13.md) encontró errores, así que solo se usó lo verificado. Docentes no tenía glosario en el tronco común.
+- QUÉ:
+  1. Glosario: 78 conceptos en `conceptos` de los bloques base de d-doc (prueba 8, nor-1278 24, nor-conv 33, cc 4, lectura 9). Aparecen como tema «Conceptos y normas» al final de cada capítulo y alimentan el quiz del capítulo (glosItems). Cita literal solo cuando ya estaba verificada en la cartilla (normas.json, 351 citas) o tomada del Anexo técnico CNSC (numerales 1.2.6 y 2, nota 1); si no, solo la referencia. Corregido frente al PDF: asignación académica (preescolar y primaria = jornada escolar, 20 y 25 h; secundaria y media 22 h), Consejo Directivo, escuelas para padres.
+  2. Banco 1: 30 preguntas al final del bloque «lectura» (215 → 245): 3 casos de 4 preguntas con texto, 1 caso de 3 con tabla (en texto) y 15 de razonamiento. Correctas repartidas (A 8, B 8, C 7, D 7, semilla 2612); se alargó una incorrecta con una cola plausible donde la correcta era la más larga; letras de los descartes reasignadas. Corregidos: ítem 28 (asignación de 20 h en primaria → docente de secundaria con 22 h) y distractor D del ítem 24.
+  3. CE_NUEVOS: lectura, prueba, nor-conv, nor-1278 y cc → 2026-12-13.
+  4. br-pgn REGENERADA: no coincidía con s-pgn; la lección «minero-energético» publicada el 13 dic (commit c0631ee) NO llegaba a los clientes de Procuraduría. Las otras tres copias br-* coinciden con su fuente.
+  5. CE-PUB recalculado (49892782); el marcador anterior (49152616) estaba desfasado y el servidor leía el archivo completo.
+- CÓMO: /tmp/cce/gl/build_final.py (glos.py, banco.py, normas.json) sobre cartilla.enc HEAD. d-doc reserializado idéntico antes de agregar; fuera de d-doc, CE_NUEVOS, br-pgn y CE-PUB todo idéntico (comprobado). Chromium 400 px con primaria, química, rector y orientador: glosario visible, caso con tabla correcto, sin errores ni desbordes.
+- PARA LA OTRA IA: REGLA, tras editar s-* regenerar su br-* (base64 de brotli calidad 11) y recalcular CE-PUB. El tema «Conceptos y normas» quedó antes de «Fuentes y normas» en los capítulos base (el índice de «Fuentes» se corre uno).
+- FALTA (tanda 2): lecciones de entrevista y psicotécnica con el anexo (num. 2.2 y 6) y tabla real de antecedentes por cargo; luego 286 preguntas de 3 opciones, fuentes por área y PDF «ruta v5».
+
 ## 2026-12-13 · Ebook «Tus documentos también compiten» v2 (php.pak)
 **Qué:** ilustraciones 3D (degradados, brillos, vidrio), página de tabla de contenido con enlaces a cada página, «Volver al índice» en el pie y marcadores PDF; 18 páginas. descargar.php y _suscripcion.php ('sop') apuntan al nuevo PDF de Drive 1l3Mq3jMEELiSupKuzVObr-KxVcm-mEr7 (público con enlace). El anterior 1dI87g3bPD5Ced0u0pNrGMlHOdGurdUq3 queda en Drive sin usar.
 
