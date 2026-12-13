@@ -60,17 +60,17 @@ table.sm{font-size:10.4pt}table.sm td,table.sm th{padding:1.8mm 2.4mm}
 .cover .chips span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:1.8mm 4mm;font:600 10pt I}
 .cover .foot{position:absolute;left:18mm;right:18mm;bottom:16mm;display:flex;justify-content:space-between;align-items:flex-end}
 .cover .foot .u{font:700 17pt S}.cover .foot .u span{color:#2DD4BF}.cover .foot .d{font:600 9pt M;letter-spacing:.12em;color:#C9D4EA;text-transform:uppercase;text-align:right}
-.cover .stats{position:absolute;left:18mm;right:18mm;bottom:40mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.cover .stats div{border-top:1.5mm solid #F6C445;padding-top:3mm;font-size:11pt;color:#C9D4EA}.cover .stats b{display:block;font:700 30pt/1 PS;color:#fff;margin-bottom:1.5mm}
-.pic{position:absolute;top:24mm;right:17mm;width:19mm;height:19mm;border-radius:4mm;background:#EEF4FF;display:grid;place-items:center}.pic svg{width:15mm;height:15mm}
+.cover .stats{position:absolute;left:18mm;right:18mm;bottom:29mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.cover .stats div{border-top:1.5mm solid #F6C445;padding-top:3mm;font-size:11pt;color:#C9D4EA}.cover .stats b{display:block;font:700 30pt/1 PS;color:#fff;margin-bottom:1.5mm}
+.pic{position:absolute;top:22mm;right:17mm;width:22mm;height:22mm;border-radius:5mm;background:linear-gradient(145deg,rgba(111,168,255,.28),rgba(45,212,191,.14));border:1px solid rgba(42,111,196,.25);box-shadow:0 3mm 6mm rgba(11,27,63,.14),inset 0 1px 0 rgba(255,255,255,.9);display:grid;place-items:center}.pic svg{width:17mm;height:17mm}
 .pg:has(.pic) h1{max-width:calc(100% - 24mm)}
 .op{padding:0}.op-top{height:150mm;position:relative;padding:16mm 17mm 10mm;display:flex;align-items:center;justify-content:center}
 .op-num{position:absolute;top:12mm;left:17mm;font:600 10pt M;letter-spacing:.24em;text-transform:uppercase;color:#fff}
-.op-art{width:100%;background:#fff;border-radius:6mm;padding:7mm}
+.op-art{width:100%;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.6);box-shadow:0 6mm 14mm rgba(0,0,0,.3);border-radius:7mm;padding:7mm}
 .op-body{padding:10mm 17mm}.op-body h1{font-size:28pt}
 .op-list{background:#F6F8FC;border-radius:3mm;padding:4mm 6mm;margin-top:4mm}.op-list .lbl{color:#B5651D}
 .art{margin:2mm auto 3mm}
-.cover .cart{position:absolute;left:18mm;right:18mm;top:180mm;display:flex;justify-content:center}.cover .cart svg{width:88mm !important}
-.i4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.i4 div{display:flex;align-items:center;gap:4mm;background:#F6F8FC;border-radius:4mm;padding:4mm}.i4 b{font:700 14pt PS;color:#0B1B3F}
+.cover .cart{position:absolute;left:10mm;right:10mm;top:174mm;display:flex;justify-content:center}.cover .cart svg{width:118mm !important}
+.i4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.i4 div{display:flex;align-items:center;gap:4mm;background:linear-gradient(145deg,#FFFFFF,#EAF1FF);border:1px solid rgba(42,111,196,.18);box-shadow:0 2.5mm 5mm rgba(11,27,63,.12);border-radius:5mm;padding:4mm}.i4 b{font:700 14pt PS;color:#0B1B3F}
 .end{background:linear-gradient(150deg,#0B1B3F,#0A2A63);color:#fff}
 .end h1{color:#fff}.end .lead{color:#C9D4EA}
 .end .cta{background:#F6C445;color:#0B1B3F;border-radius:3mm;padding:5mm 6mm;font:700 15pt PS;margin:6mm 0}
@@ -93,6 +93,8 @@ def NO(src,txt): return '<div class="box norma"><span class="src">%s</span><q>%s
 def SI(txt): return '<div class="box simple"><span class="lbl">En palabras simples</span>%s</div>'%txt
 def EX(txt): return '<div class="box exam"><span class="lbl">Para la prueba</span>%s</div>'%txt
 exec(open('/home/claude/cartillas-ce/herramientas/ebook-soportes-docente/ill.py',encoding='utf-8').read())
+_icon_flat=icon
+exec(open('/home/claude/cartillas-ce/herramientas/ebook-soportes-docente/ill3d.py',encoding='utf-8').read())
 exec(open('/home/claude/cartillas-ce/herramientas/ebook-soportes-docente/content.py',encoding='utf-8').read())
 body=''.join(PAGES)
 import re as _re
