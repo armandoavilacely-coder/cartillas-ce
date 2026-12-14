@@ -1,3 +1,8 @@
+## 2026-12-13 (7) · Las 4 páginas de descarga de ebooks por nivel recuperan el precio de la cartilla (sitio.pak)
+- POR QUÉ: Ariel aclaró que en el sitio los precios se quedan; solo los ebooks en PDF van sin precio. (La franja de pago se iba a dejar sin precio y se deshizo antes de publicar.)
+- QUÉ: en guias/ebook-docentes-preescolar-primaria, ebook-docentes-secundaria-media, ebook-docente-orientador y ebook-directivos-docentes, «Consulta el valor vigente en la página de precios o escríbenos por WhatsApp.» vuelve a «Pago único desde $50.000 según el nivel de tu cargo.», igual que las demás páginas de ebook.
+- REGLA: precios en el sitio sí; en los PDF de ebooks no.
+
 ## 2026-12-13 (6) · Docentes: 4 ebooks gratis por nivel con página de descarga y las 4 guías por nivel ampliadas para Google (sitio.pak, php.pak)
 - POR QUÉ: Ariel pidió ebooks gratis por nivel (sin precios) y páginas con la misma información para aparecer mejor en buscadores. Se ampliaron las guías que ya estaban indexadas en vez de crear páginas que compitan.
 - QUÉ:
