@@ -1,3 +1,9 @@
+## 2026-12-13 (11) · Gastrobar POS: sin «Joplin Gastrobar» como nombre comercial por defecto (sitio.pak)
+- POR QUÉ: para vender el sistema a negocios externos; cada negocio nuevo debe poner su propio nombre. El nombre del producto se queda como GASTROBAR POS SYSTEM (Ariel descartó «JANIS GastroBarPos»).
+- QUÉ: en gastrobarpossystem/index.html, la configuración por defecto del emisor pasa de nombreComercial: "Joplin Gastrobar" a nombreComercial: "". Único cambio. Los negocios ya creados conservan el nombre que tienen guardado. Copia en herramientas/gastrobar-sin-joplin/index.html.
+- CÓMO: reemplazo exacto sobre el index.html publicado (el de la entrada 10); solo cambia ese archivo de los 1.470 del paquete; firma HMAC validada contra la anterior y la nueva. Probado en Chromium (escritorio y 390 px): crear administrador, ingresar, sin errores de JS.
+- FALTA: diagnóstico para vender a externos (permisos verificados en el servidor, facturación electrónica real con proveedor tecnológico, planes y cobro, dominio, términos de uso). Borrar api/sync.php.prev por cPanel.
+
 ## 2026-12-13 (10) · Gastrobar POS: módulo Estadísticas publicado en sitio.pak (firmado)
 - POR QUÉ: cierra el pendiente de la entrada (9). En el Gastrobar, Estadísticas > Ventas y > Pedidos decía «Módulo en construcción»; Ariel pidió publicarlo por git y no por cPanel.
 - QUÉ: dentro de sitio.pak solo se reemplazó gastrobarpossystem/index.html (660.266 → 673.380 bytes) por herramientas/gastrobar-estadisticas/index.html. Los otros 1.469 archivos del paquete quedan idénticos byte a byte (comparado archivo por archivo; 1.470 antes y después).
