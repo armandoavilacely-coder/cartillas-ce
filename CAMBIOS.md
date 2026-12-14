@@ -1,3 +1,8 @@
+## 2026-12-13 (17) · Gastrobar POS: buscador de productos en Compras (sitio.pak)
+- POR QUÉ: Ariel pidió una barra de búsqueda en «Agregar producto a la compra», porque la lista de productos es larga.
+- QUÉ (solo gastrobarpossystem/index.html): campo «Buscar producto» sobre la lista «Producto»; filtra mientras se escribe (sin tildes ni mayúsculas, varias palabras parciales), elige la primera coincidencia y llena el costo sugerido; muestra cuántos coinciden o «Ningún producto coincide»; Enter pasa a la cantidad; se limpia al agregar la línea y al usar «Comprar» desde Inventario.
+- CÓMO: herramientas/gastrobar-busca-compras/insertar_busca.py sobre el index publicado (entrada 16); envuelve pintarCompras para conservar la lista completa. Probado en Chromium 1366 y 390 px: «negra» → 2 productos, «cordilleras negr» → 1, costo sugerido y línea agregada, sin errores. Firma HMAC validada; 1 archivo cambia.
+
 ## 2026-12-13 (16) · Gastrobar POS: en computador, «Tomar pedido» y «Cuenta de la mesa» en pestañas separadas (sitio.pak)
 - POR QUÉ: Ariel pidió dividir la ventana de la mesa entre tomar pedido y la cuenta, de forma intuitiva (antes, en computador, menú, pedido y cuenta salían juntos en tres columnas).
 - QUÉ (solo gastrobarpossystem/index.html, pantallas de 1001 px o más):
