@@ -50,6 +50,28 @@ JS = r'''
     if (!(await correoLibreEnServidor(c))) return errorU("Ese correo ya está registrado en otro negocio. Usa otro correo.");
     const ev = new Event("submit", { cancelable: true }); ev.__revisado = true; $("formUsuario").dispatchEvent(ev);
   }, true);
+  /* Si el correo y la contraseña abren más de un negocio, se elige cuál */
+  function elegirNegocio(op) {
+    return new Promise((res) => {
+      const d = document.createElement("dialog"); d.className = "dlg-elegir-negocio";
+      d.style.cssText = "position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:16px;padding:22px;width:min(92vw,380px);box-shadow:0 20px 60px rgba(0,0,0,.35);font:inherit;color:#1c2230";
+      d.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.15rem">¿A qué negocio quieres entrar?</h3><p style="margin:0 0 16px;color:#5b6475;font-size:.95rem">Ese correo y esa contraseña sirven en más de un negocio.</p><div class="eln-lista" style="display:grid;gap:10px"></div><button type="button" class="eln-cancelar" style="margin-top:14px;width:100%;padding:11px;border:1px solid #cfd5df;border-radius:10px;background:#fff;font:inherit;cursor:pointer">Cancelar</button>';
+      for (const o of op) { const b = document.createElement("button"); b.type = "button"; b.className = "btn-primario"; b.style.cssText = "width:100%;padding:13px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer"; b.textContent = o.nombre || o.negocio; b.onclick = () => { d.close(); res(o.negocio); }; d.querySelector(".eln-lista").appendChild(b); }
+      d.querySelector(".eln-cancelar").onclick = () => { d.close(); res(null); };
+      d.addEventListener("close", () => { setTimeout(() => d.remove(), 0); res(null); });
+      document.body.appendChild(d); d.showModal();
+    });
+  }
+  const llamarAntes = llamarSync;
+  llamarSync = async function (cuerpo, cred) {
+    const r = await llamarAntes.apply(this, arguments);
+    if (cuerpo && cuerpo.a === "entrar" && !cuerpo.negocio && r && r.error === "negocio_requerido" && Array.isArray(r.opciones) && r.opciones.length) {
+      const n = await elegirNegocio(r.opciones); if (!n) return r;
+      const args = Array.from(arguments); args[0] = { ...cuerpo, negocio: n };
+      return llamarAntes.apply(this, args);
+    }
+    return r;
+  };
   /* Aviso de usuarios sin correo */
   function avisoSinCorreo() {
     const sin = usuarios.filter((u) => u.activo && !u.correo);

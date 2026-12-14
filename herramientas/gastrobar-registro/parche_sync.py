@@ -209,5 +209,38 @@ una("""    if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error
     """    if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);
     if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);   // un correo = un solo negocio""")
 
+
+# 14) Ingreso con correo en todos los negocios donde está ese correo, y subir sin bloquear correos que el negocio ya tenía
+una("""            if (!is_array($x) || ($x['usuario'] ?? '') !== $usr || empty($x['activo'])) continue;""",
+    """            if (!is_array($x) || empty($x['activo']) || (($x['usuario'] ?? '') !== $usr && strtolower(trim((string)($x['correo'] ?? ''))) !== $usr)) continue;""")
+una("""    if (count($hallados) > 1) salir(['ok' => false, 'error' => 'negocio_requerido'], 409);
+    return $hallados[0] ?? null;""",
+    """    $hallados = array_values(array_unique($hallados));
+    if (count($hallados) > 1) {                              // la contraseña ya coincidió: se ofrecen los negocios para elegir
+        $op = []; foreach ($hallados as $h) { $r = leer($dir . '/' . $h . '.json'); $c = $r['cuenta'] ?? []; $cfg = json_decode($r['datos']['gastrobar-pos-config'] ?? '{}', true);
+            $nom = !empty($c['nombre']) ? $c['nombre'] : (is_array($cfg) ? (string)($cfg['emisor']['nombreComercial'] ?? '') : '');
+            if (!empty($r['negocio'])) $op[] = ['negocio' => $r['negocio'], 'nombre' => $nom !== '' ? $nom : $r['negocio']]; }
+        salir(['ok' => false, 'error' => 'negocio_requerido', 'opciones' => $op], 409);
+    }
+    return $hallados[0] ?? null;""")
+una("""        $cm = json_decode(@file_get_contents($dir . '/correos.json'), true); $nid = is_array($cm) ? ($cm[$usr] ?? null) : null;
+        if (!$nid && strpos($usr, '@') === false) {""",
+    """        $cm = json_decode(@file_get_contents($dir . '/correos.json'), true); $nid = is_array($cm) ? ($cm[$usr] ?? null) : null;
+        if (strpos($usr, '@') !== false) $nid = negocio_por_usuario($dir, $usr, $pw, $fallo);   // correo: el negocio donde ese correo y esa contraseña coinciden
+        elseif (!$nid) {""")
+una("""if (is_array($x) && (($x['usuario'] ?? '') === $usr || (!empty($x['correo']) && $x['correo'] === $usr))) { $u = $x; break; }""",
+    """if (is_array($x) && (($x['usuario'] ?? '') === $usr || (!empty($x['correo']) && strtolower(trim($x['correo'])) === $usr))) { $u = $x; break; }""")
+una("""function correos_ajenos($dir, $id, $datos) {                // correos de estos usuarios que ya pertenecen a OTRO negocio
+    $u = json_decode($datos['gastrobar-pos-usuarios'] ?? '[]', true); $cm = json_decode(@file_get_contents($dir . '/correos.json'), true); $r = [];
+    if (is_array($u) && is_array($cm)) foreach ($u as $x) { $c = strtolower(trim((string)($x['correo'] ?? ''))); if ($c !== '' && isset($cm[$c]) && $cm[$c] !== $id) $r[] = $c; }""",
+    """function correos_ajenos($dir, $id, $datos, $antes = null) {   // correos NUEVOS de estos usuarios que ya pertenecen a OTRO negocio (los que el negocio ya tenía no bloquean)
+    $u = json_decode($datos['gastrobar-pos-usuarios'] ?? '[]', true); $cm = json_decode(@file_get_contents($dir . '/correos.json'), true); $r = [];
+    $ya = []; $ua = is_array($antes) ? json_decode($antes['gastrobar-pos-usuarios'] ?? '[]', true) : []; if (is_array($ua)) foreach ($ua as $x) if (is_array($x)) $ya[strtolower(trim((string)($x['correo'] ?? '')))] = 1;
+    if (is_array($u) && is_array($cm)) foreach ($u as $x) { $c = strtolower(trim((string)($x['correo'] ?? ''))); if ($c !== '' && empty($ya[$c]) && isset($cm[$c]) && $cm[$c] !== $id) $r[] = $c; }""")
+una("""    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);   // un correo = un solo negocio""",
+    """    if (correos_ajenos($dir, $id, $in['datos'], $reg['datos'] ?? [])) salir(['ok' => false, 'error' => 'correo_usado'], 409);   // un correo nuevo = un solo negocio""")
+
+una("""    if (count($I[$ip] ?? []) >= 20) {""", """    if (count($I[$ip] ?? []) >= 40) {""")   # el ingreso con correo también pasa por aquí
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

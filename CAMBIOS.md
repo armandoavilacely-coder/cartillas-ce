@@ -1,3 +1,11 @@
+## 2026-12-14 (25) · Gastrobar POS: entrar con un correo que está en dos negocios y sincronizar sin bloqueo por correos que el negocio ya tenía (php.pak y sitio.pak)
+- POR QUÉ: tras la entrada (24), Ariel no pudo entrar con el mesero y, al entrar con su correo, abría otro negocio. Su correo estaba en dos negocios: correos.json lo apuntaba al primero, y «subir» rechazaba (correo_usado) toda la sincronización de su negocio, así que el mesero nunca llegó al servidor.
+- QUÉ:
+  1. php.pak · sync.php (parche_sync.py bloque 14): «entrar» con correo busca en todos los negocios un usuario activo con ese correo y esa contraseña (negocio_por_usuario ahora compara también el correo; tope 40 intentos por IP cada 15 min); si coinciden varios responde negocio_requerido con opciones (negocio y nombre). correos_ajenos ignora los correos que el negocio ya tenía guardados: solo se rechaza un correo nuevo que pertenece a otro negocio. Comparación del correo sin mayúsculas.
+  2. sitio.pak · gastrobarpossystem/index.html (insertar_correo.py): si el servidor responde negocio_requerido con opciones, se muestra una ventana «¿A qué negocio quieres entrar?» y se vuelve a entrar con el negocio elegido.
+- CÓMO: probado con PHP local y Chromium: dos negocios con el mismo correo y contraseña; el mesero nuevo se sube al servidor; entra desde el celular (390 px); con el correo repetido aparece la ventana y entra al negocio elegido; sin errores de JS. Firmas HMAC validadas; solo cambian sync.php e index.html.
+- FALTA: dejar un solo negocio con ese correo (borrar los de prueba en el panel).
+
 ## 2026-12-13 (24) · Gastrobar POS: correo obligatorio y único para todos los usuarios; se entra con correo (php.pak y sitio.pak)
 - POR QUÉ: Ariel pidió exigir correo y contraseña a todos los usuarios para evitar usuarios duplicados; con usuarios sin correo, el ingreso tenía que adivinar el negocio.
 - QUÉ:
