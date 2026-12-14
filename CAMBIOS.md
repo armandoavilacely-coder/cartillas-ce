@@ -1,3 +1,9 @@
+## 2026-12-13 (10) · Gastrobar POS: módulo Estadísticas publicado en sitio.pak (firmado)
+- POR QUÉ: cierra el pendiente de la entrada (9). En el Gastrobar, Estadísticas > Ventas y > Pedidos decía «Módulo en construcción»; Ariel pidió publicarlo por git y no por cPanel.
+- QUÉ: dentro de sitio.pak solo se reemplazó gastrobarpossystem/index.html (660.266 → 673.380 bytes) por herramientas/gastrobar-estadisticas/index.html. Los otros 1.469 archivos del paquete quedan idénticos byte a byte (comparado archivo por archivo; 1.470 antes y después).
+- CÓMO: se confirmó que el index.html publicado es igual a index.anterior.html; zip reconstruido con los mismos nombres, fechas y compresión; firma CS1 + HMAC-SHA256 con la clave 'site'. Antes de firmar se validó la clave contra la firma del sitio.pak anterior (válida) y luego la firma nueva (válida).
+- FALTA: verificar en vivo cuando el cron lo instale. Borrar por cPanel gastrobarpossystem/api/sync.php.prev (copia vieja, accesible desde la web, no está en php.pak).
+
 ## 2026-12-13 (9) · Gastrobar POS: módulo Estadísticas (Ventas y Pedidos) listo, FALTA firmar y publicar el paquete
 - POR QUÉ: en gastrobarpossystem/index.html el menú Estadísticas > Ventas y > Pedidos decía «Módulo en construcción». Ariel pidió terminarlo y publicarlo por git, sin subir archivos a mano por cPanel.
 - QUÉ: herramientas/gastrobar-estadisticas/index.html es el index.html del Gastrobar con el módulo nuevo (vista-estadisticas, pestañas Ventas y Pedidos, períodos hoy/ayer/7/30/mes, descarga CSV). Permiso: reutiliza verDashboard. Solo cambia ese archivo; index.anterior.html es el que estaba publicado (660.266 bytes, el de sitio.pak) y parche-estadisticas.py es el parche exacto aplicado sobre él.
