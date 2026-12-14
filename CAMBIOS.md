@@ -1,3 +1,12 @@
+## 2026-12-13 (22) · Gastrobar POS: todo en el panel, clave desde el panel, y registro que suelta solo el negocio guardado en el navegador (php.pak y sitio.pak)
+- POR QUÉ: Ariel señaló que lo de /admin/?gastrobar=1 debía estar en el panel; y pidió que el registro funcione aunque el navegador ya tenga un negocio (todo queda en el hosting).
+- QUÉ:
+  1. php.pak · admin/index.php: /admin/?gastrobar=1 queda solo para crear o recuperar la clave del panel (se quitaron la lista de negocios y las acciones, que ya están en el panel).
+  2. php.pak · sync.php: acción panel_clave (cambiar la clave del panel con la actual; cierra las demás sesiones).
+  3. sitio.pak · guias/gastrobar-panel.html: botón «Cambiar clave».
+  4. sitio.pak · gastrobarpossystem/index.html: al abrir el registro en un navegador con negocio, primero sincroniza; si todo está en el hosting y el usuario principal tiene correo, suelta solo el negocio del navegador y recarga el registro limpio (sin copias ni preguntas; conserva ?plan=). Si faltan cambios por subir, avisa y ofrece copia; si el principal no tiene correo, no lo suelta y pide agregarlo o usar incógnito.
+- CÓMO: probado con PHP local y Chromium: soltar automático tras registrar «Bar Uno», bloqueo sin correo, clave creada en /admin, cambio con clave actual errada y correcta, ingreso con la nueva. Firmas HMAC validadas.
+
 ## 2026-12-13 (21) · Panel de Gastrobar movido a /guias/gastrobar-panel (sitio.pak y php.pak)
 - POR QUÉ: /gastrobarpossystem/panel daba 404: el actualizador del servidor solo instala sus rutas permitidas y saltó gastrobarpossystem/panel.html.
 - QUÉ: el panel pasa a guias/gastrobar-panel.html (ruta permitida; noindex, no está en el sitemap) con la API y las fuentes en rutas absolutas; se quita gastrobarpossystem/panel.html del paquete; admin/index.php enlaza a /guias/gastrobar-panel. Misma clave y mismas funciones.

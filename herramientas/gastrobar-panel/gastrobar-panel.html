@@ -33,10 +33,10 @@ textarea{min-height:70px;width:100%}
 header.top{background:var(--marino);color:#fff;position:sticky;top:0;z-index:10}
 header.top .env{display:flex;align-items:center;gap:16px;height:60px}
 header.top .marca b{color:#fff}header.top .marca small{color:#9FB3CF}
-nav.tabs{display:flex;gap:4px;margin-left:12px;overflow-x:auto}
+nav.tabs{display:flex;gap:4px;margin-left:12px;margin-right:auto;overflow-x:auto}
 nav.tabs button{background:transparent;border:0;color:#C9D6EA;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap}
 nav.tabs button.on{background:rgba(255,255,255,.14);color:#fff}
-.salir{margin-left:auto;color:#C9D6EA;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 12px;cursor:pointer}
+.salir{color:#C9D6EA;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 12px;cursor:pointer}
 .env{max-width:1240px;margin:0 auto;padding:0 18px}
 main{padding:22px 0 60px}
 .titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -104,7 +104,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#F7F9FC}
       <button data-tab="pagos">Pagos e ingresos</button>
       <button data-tab="seguimiento">Seguimiento comercial</button>
     </nav>
-    <button class="salir" id="salir">Salir</button>
+    <button class="salir" id="cambiarClave">Cambiar clave</button><button class="salir" id="salir" style="margin-left:8px">Salir</button>
   </div></header>
 
   <main class="env">
@@ -117,6 +117,15 @@ tr.click{cursor:pointer}tr.click:hover td{background:#F7F9FC}
 
 <div class="velo" id="velo" hidden><div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo"></div></div>
 <div class="aviso" id="aviso" role="status" hidden></div>
+<div class="velo" id="veloClave" hidden style="justify-content:center;align-items:center"><form class="caja" id="formClave" style="width:min(400px,92vw);display:flex;flex-direction:column;gap:10px">
+  <h2>Cambiar clave del panel</h2>
+  <label>Clave actual<br><input type="password" name="actual" required autocomplete="current-password" style="width:100%"></label>
+  <label>Clave nueva (12 o más caracteres)<br><input type="password" name="nueva" minlength="12" required autocomplete="new-password" style="width:100%"></label>
+  <label>Repite la clave nueva<br><input type="password" name="nueva2" minlength="12" required autocomplete="new-password" style="width:100%"></label>
+  <p class="error" id="errorClave"></p>
+  <div class="fila-acc"><button class="boton">Guardar</button><button type="button" class="boton sec" id="cancelarClave">Cancelar</button></div>
+  <p style="color:var(--gris);font-size:13px">Al cambiarla se cierran las demás sesiones del panel. Si la olvidas, se crea una nueva en /admin/?gastrobar=1.</p>
+</form></div>
 
 <script>
 "use strict";
@@ -372,6 +381,18 @@ async function abrirFicha(nid) {
     }));
   } catch (e) { $("ficha").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
 }
+
+/* ---------- Cambiar clave ---------- */
+$("cambiarClave").addEventListener("click", () => { $("formClave").reset(); $("errorClave").textContent = ""; $("veloClave").hidden = false; $("formClave").actual.focus(); });
+$("cancelarClave").addEventListener("click", () => ($("veloClave").hidden = true));
+$("formClave").addEventListener("submit", async (e) => {
+  e.preventDefault(); const f = e.target; $("errorClave").textContent = "";
+  if (f.nueva.value !== f.nueva2.value) return ($("errorClave").textContent = "Las dos claves nuevas no coinciden.");
+  try { const j = await api("panel_clave", { actual: f.actual.value, nueva: f.nueva.value });
+    if (!j.ok) return ($("errorClave").textContent = j.error === "clave_actual" ? "La clave actual no es correcta." : "La clave nueva debe tener 12 o más caracteres.");
+    $("veloClave").hidden = true; aviso("Clave del panel cambiada");
+  } catch (err) { $("errorClave").textContent = err.message; }
+});
 
 /* ---------- CSV ---------- */
 function csv(nombre, cab, filas) {

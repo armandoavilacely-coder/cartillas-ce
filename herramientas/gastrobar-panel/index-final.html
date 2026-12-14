@@ -11752,10 +11752,29 @@ try {                                                                // «Record
     const ya = hayAdministrador();
     $("regYaHay").hidden = !ya;
     $("regCampos").hidden = ya;
-    if (ya) { $("regYaHayNombre").textContent = nombreNegocioLocal(); return; }
+    if (ya) { $("regYaHayNombre").textContent = nombreNegocioLocal(); liberarSiSeguro(); return; }
     const plan = new URLSearchParams(location.search).get("plan");
     if (plan && PLANES[plan]) form.querySelector(`input[name="regPlan"][value="${plan}"]`).checked = true;
     irPaso(ficha ? 3 : 1);
+  }
+  /* Si el negocio guardado en este navegador ya está completo en el hosting y su usuario principal tiene correo,
+     se suelta solo (sin copias ni preguntas) y se abre el registro limpio. Si falta subir algo, se avisa. */
+  const limpiarNavegador = () => {
+    Object.keys(localStorage).forEach((k) => { if (k.startsWith("gastrobar-pos-") || k === CLAVE_CUENTA) localStorage.removeItem(k); });
+    try { localStorage.removeItem(CLAVE_SYNC); } catch {}
+    sessionStorage.clear();
+    history.replaceState(null, "", location.pathname + "?registro=1" + (new URLSearchParams(location.search).get("plan") ? "&plan=" + new URLSearchParams(location.search).get("plan") : "") + "#registro");
+    location.reload();
+  };
+  async function liberarSiSeguro() {
+    const conCorreo = usuarios.some((u) => u.esPrincipal && u.activo && u.correo);
+    $("regYaHayError").textContent = "";
+    if (!sync) { $("regYaHayError").textContent = "Los datos de este negocio no están en el hosting. Si continúas, se descarga una copia antes."; return; }
+    if (!conCorreo) { $("regYaHayError").textContent = "El usuario principal de este negocio no tiene correo: sin él no podrías volver a entrar desde otro navegador. Agrégale un correo en Configuración → Usuarios, o abre el registro en una ventana de incógnito."; $("regOtro").hidden = true; return; }
+    $("regOtro").hidden = false;
+    if (navigator.onLine) { try { await Promise.race([ciclosSync(false), new Promise((r) => setTimeout(r, 5000))]); } catch {} }
+    if (!sucioSync && !falloSync) { $("regYaHayError").textContent = ""; mostrarAviso("Abriendo el registro"); limpiarNavegador(); }
+    else $("regYaHayError").textContent = "Hay cambios de este negocio que aún no se subieron al hosting. Revisa la conexión o usa el botón: se descarga una copia antes.";
   }
   const volverAlIngreso = () => { form.hidden = true; mostrarAcceso(); };
   $("regVolver").addEventListener("click", (e) => { e.preventDefault(); volverAlIngreso(); });
@@ -11771,14 +11790,7 @@ try {                                                                // «Record
     if (!confirm(aviso)) return;
     try { descargarCopia("antes-de-crear-otro-negocio"); }
     catch { $("regYaHayError").textContent = "No se pudo descargar la copia. No se cambió nada."; return; }
-    setTimeout(() => {
-      try {
-        Object.keys(localStorage).forEach((k) => { if (k.startsWith("gastrobar-pos-") || k === CLAVE_CUENTA) localStorage.removeItem(k); });
-        try { localStorage.removeItem(CLAVE_SYNC); } catch {}
-        sessionStorage.clear();
-      } catch {}
-      history.replaceState(null, "", location.pathname + "?registro=1#registro"); location.reload();
-    }, 1200);
+    setTimeout(() => { try { limpiarNavegador(); } catch { location.reload(); } }, 1200);
   });
 
   /* Enlaces para llegar al registro: desde el ingreso y «Crear un negocio nuevo» */

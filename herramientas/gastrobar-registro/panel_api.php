@@ -30,6 +30,14 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
     if (!$sesOk) { usleep(300000); salir(['ok' => false, 'error' => 'sesion'], 401); }
     if ($a === 'panel_salir') { $P['sesiones'] = array_values(array_filter($P['sesiones'] ?? [], fn($s) => !hash_equals((string)$s['h'], hash('sha256', $tok)))); $guardarP(); salir(['ok' => true]); }
 
+    if ($a === 'panel_clave') {                           // cambiar la clave del panel: pide la actual; cierra las demás sesiones
+        $act = (string)($in['actual'] ?? ''); $nue = (string)($in['nueva'] ?? '');
+        if (!password_verify($act, $P['hash'])) { usleep(600000); salir(['ok' => false, 'error' => 'clave_actual'], 403); }
+        if (strlen($nue) < 12 || strlen($nue) > 200) salir(['ok' => false, 'error' => 'clave_corta'], 400);
+        $P['hash'] = password_hash($nue, PASSWORD_BCRYPT); $P['cambiada'] = gmdate('c');
+        $P['sesiones'] = array_values(array_filter($P['sesiones'] ?? [], fn($s) => hash_equals((string)$s['h'], hash('sha256', $tok))));
+        $guardarP(); salir(['ok' => true]);
+    }
     $PRECIOS = ['esencial' => 59900, 'pro' => 109900];
     $leerTodos = function () use ($dir) {
         $r = [];
