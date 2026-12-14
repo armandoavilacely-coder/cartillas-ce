@@ -1,3 +1,8 @@
+## 2026-12-13 (13) · Servidor: micrófono permitido solo en el Gastrobar (.htaccess, fuera del repositorio)
+- POR QUÉ: el dictado por voz no funcionaba; el .htaccess raíz manda Permissions-Policy con microphone=(), que bloquea el micrófono en todo el sitio.
+- QUÉ: Ariel agregó por cPanel en public_html/gastrobarpossystem/.htaccess la línea `Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=()"` (con always, para pesar igual que la raíz). La raíz sigue con microphone=(). Verificado en vivo: /gastrobarpossystem/ responde microphone=(self) y la página principal microphone=(). Ariel probó el dictado en el celular: funciona.
+- PARA LA OTRA IA: los .htaccess no viajan en sitio.pak; no quitar esa línea. Si se cambia la política de la raíz, mantener el micrófono bloqueado fuera del Gastrobar.
+
 ## 2026-12-13 (12) · Gastrobar POS: pedido por voz para meseros (sitio.pak)
 - POR QUÉ: Ariel pidió que el mesero pueda dictar desde el celular («mesa 5, 2 águilas, una póker, una costeña, una hamburguesa Monroe») y que el sistema lo anote en esa mesa, siempre con confirmación y con posibilidad de cambiarlo antes.
 - QUÉ (solo gastrobarpossystem/index.html):
