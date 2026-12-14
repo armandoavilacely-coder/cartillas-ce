@@ -1,0 +1,119 @@
+"""Parche exacto sobre gastrobarpossystem/api/sync.php (versión publicada en php.pak).
+Agrega: registro de negocios con aceptación obligatoria de términos y política (guardada como respaldo),
+cuenta con plan y prueba de 5 días, bloqueo al vencer, acción «cuenta» y límites del plan Esencial.
+Uso: python3 parche_sync.py entrada.php salida.php"""
+import sys
+
+src, dst = sys.argv[1:3]
+t = open(src, encoding="utf8").read()
+
+def una(viejo, nuevo):
+    global t
+    assert t.count(viejo) == 1, (viejo[:80], t.count(viejo))
+    t = t.replace(viejo, nuevo)
+
+# 1) Tope de negocios y constantes de planes
+una("const MAX_NEGOCIOS = 50;         // tope de negocios en este servidor (subelo cuando se venda)",
+    """const MAX_NEGOCIOS = 300;        // tope de negocios en este servidor
+const DIAS_PRUEBA = 5;           // prueba gratis de los negocios que se registran
+const PLANES = ['esencial' => ['usuarios' => 5, 'dispositivos' => 3], 'pro' => ['usuarios' => 0, 'dispositivos' => 0]];   // 0 = sin límite""")
+
+# 2) La versión liviana (.ver) guarda también el vencimiento, para que «estado» lo revise sin leer todo
+una("""    if (isset($reg['hash'])) @file_put_contents(dirname($f) . '/' . basename($f, '.json') . '.ver', json_encode(['version' => $reg['version'], 'fecha' => $reg['fecha'], 'hash' => $reg['hash'], 'tokens' => $reg['tokens'] ?? []]), LOCK_EX);""",
+    """    if (isset($reg['hash'])) @file_put_contents(dirname($f) . '/' . basename($f, '.json') . '.ver', json_encode(['version' => $reg['version'], 'fecha' => $reg['fecha'], 'hash' => $reg['hash'], 'tokens' => $reg['tokens'] ?? [], 'vence' => vence($reg)]), LOCK_EX);""")
+
+# 3) Funciones de cuenta: vencimiento, resumen y límites
+una("function indice($dir) {",
+    """/* ---------- Cuenta del negocio: plan, prueba y pago ---------- */
+function vence($reg) {                                    // 0 = sin vencimiento (negocios anteriores al registro)
+    $c = $reg['cuenta'] ?? null; if (!is_array($c)) return 0;
+    return max((int)($c['prueba_hasta'] ?? 0), (int)($c['pagado_hasta'] ?? 0));
+}
+function vencido($reg) { $v = vence($reg); return $v > 0 && time() > $v; }
+function resumen_cuenta($reg) {
+    $c = $reg['cuenta'] ?? null; if (!is_array($c)) return null;
+    $v = vence($reg); $pagado = (int)($c['pagado_hasta'] ?? 0) >= time();
+    return ['plan' => $c['plan'] ?? 'esencial', 'nombre' => $c['nombre'] ?? '', 'estado' => vencido($reg) ? 'vencido' : ($pagado ? 'activo' : 'prueba'),
+            'vence' => $v ? gmdate('c', $v) : null, 'dias' => $v ? max(0, (int)ceil(($v - time()) / 86400)) : null,
+            'usuarios' => PLANES[$c['plan'] ?? 'esencial']['usuarios'] ?? 0, 'dispositivos' => PLANES[$c['plan'] ?? 'esencial']['dispositivos'] ?? 0];
+}
+function tope_dispositivos($reg) { $c = $reg['cuenta'] ?? null; return is_array($c) ? (PLANES[$c['plan'] ?? 'esencial']['dispositivos'] ?? 0) : 0; }
+function usuarios_activos($datos) { $u = json_decode($datos['gastrobar-pos-usuarios'] ?? '[]', true); return is_array($u) ? count(array_filter($u, fn($x) => is_array($x) && !empty($x['activo']))) : 0; }
+function supera_usuarios($reg, $datos) { $c = $reg['cuenta'] ?? null; $max = is_array($c) ? (PLANES[$c['plan'] ?? 'esencial']['usuarios'] ?? 0) : 0; return $max > 0 && usuarios_activos($datos) > $max; }
+function nuevo_token(&$reg) {                             // un token por dispositivo; el plan Esencial guarda solo los últimos N (el más antiguo sale)
+    $token = bin2hex(random_bytes(32)); $n = tope_dispositivos($reg) ?: 30;
+    $reg['tokens'] = array_slice(array_merge($reg['tokens'] ?? [], [hash('sha256', 'gastrobar-sync' . $token)]), -$n);
+    return $token;
+}
+
+function indice($dir) {""")
+
+# 4) Ingreso con Google y con usuario: tokens según el plan y bloqueo al vencer
+una("""    if (!$u || empty($u['activo'])) $fallo();
+    $token = bin2hex(random_bytes(32)); $reg['tokens'] = array_slice(array_merge($reg['tokens'] ?? [], [hash('sha256', 'gastrobar-sync' . $token)]), -30);
+    guardar($dir . '/' . $nid . '.json', $reg);
+    salir(['ok' => true, 'id' => $nid, 'clave' => $token, 'version' => $reg['version']]);""",
+    """    if (!$u || empty($u['activo'])) $fallo();
+    if (vencido($reg)) salir(['ok' => false, 'error' => 'vencido', 'cuenta' => resumen_cuenta($reg)], 402);
+    $token = nuevo_token($reg);
+    guardar($dir . '/' . $nid . '.json', $reg);
+    salir(['ok' => true, 'id' => $nid, 'clave' => $token, 'version' => $reg['version'], 'cuenta' => resumen_cuenta($reg)]);""")
+una("""    $reg['bloqueo'] = [];
+    $token = bin2hex(random_bytes(32)); $reg['tokens'] = array_slice(array_merge($reg['tokens'] ?? [], [hash('sha256', 'gastrobar-sync' . $token)]), -30);   // un token por dispositivo (los 30 últimos)
+    guardar($dir . '/' . $nid . '.json', $reg);
+    salir(['ok' => true, 'id' => $nid, 'clave' => $token, 'version' => $reg['version']]);""",
+    """    $reg['bloqueo'] = [];
+    if (vencido($reg)) { guardar($dir . '/' . $nid . '.json', $reg); salir(['ok' => false, 'error' => 'vencido', 'cuenta' => resumen_cuenta($reg)], 402); }
+    $token = nuevo_token($reg);   // un token por dispositivo (según el plan)
+    guardar($dir . '/' . $nid . '.json', $reg);
+    salir(['ok' => true, 'id' => $nid, 'clave' => $token, 'version' => $reg['version'], 'cuenta' => resumen_cuenta($reg)]);""")
+
+# 5) Crear: con registro (aceptación obligatoria) o, sin registro, solo el primer negocio del servidor
+una("""    if (!preg_match('/^[a-z0-9-]{3,30}$/', $slug)) salir(['ok' => false, 'error' => 'nombre'], 400);
+    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);""",
+    """    if (!preg_match('/^[a-z0-9-]{3,30}$/', $slug)) salir(['ok' => false, 'error' => 'nombre'], 400);
+    $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;
+    if (is_array($rg)) {                                   // registro desde «Crea tu negocio»: términos y política son obligatorios
+        $plan = (string)($rg['plan'] ?? ''); $nom = trim(preg_replace('/\\s+/u', ' ', (string)($rg['nombre'] ?? '')));
+        $correo = strtolower(trim((string)($rg['correo'] ?? '')));
+        if (($rg['acepta_terminos'] ?? null) !== true || ($rg['acepta_privacidad'] ?? null) !== true) salir(['ok' => false, 'error' => 'aceptacion'], 400);
+        if (!isset(PLANES[$plan]) || mb_strlen($nom) < 3 || mb_strlen($nom) > 60 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) salir(['ok' => false, 'error' => 'registro'], 400);
+        $vt = substr((string)($rg['version_terminos'] ?? ''), 0, 20); $vp = substr((string)($rg['version_privacidad'] ?? ''), 0, 20);
+        if ($vt === '' || $vp === '') salir(['ok' => false, 'error' => 'aceptacion'], 400);
+        $ahora = time();
+        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'creado' => $ahora, 'prueba_hasta' => $ahora + DIAS_PRUEBA * 86400, 'pagado_hasta' => 0];
+        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'plan' => $plan,
+                   'terminos' => $vt, 'privacidad' => $vp, 'acepta_terminos' => true, 'acepta_privacidad' => true,
+                   'ip' => (string)($_SERVER['REMOTE_ADDR'] ?? ''), 'agente' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)];
+    } elseif (count(negocios($dir)) > 0) salir(['ok' => false, 'error' => 'registro_requerido'], 403);   // los negocios nuevos se crean desde el registro
+    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);""")
+una("""    $reg = ['hash' => $hash, 'negocio' => $slug, 'tokens' => [], 'version' => 1, 'fecha' => gmdate('c'), 'datos' => $in['datos']];
+    guardar($f, $reg);""",
+    """    $reg = ['hash' => $hash, 'negocio' => $slug, 'tokens' => [], 'version' => 1, 'fecha' => gmdate('c'), 'datos' => $in['datos']];
+    if ($cuenta) {
+        if (supera_usuarios(['cuenta' => $cuenta], $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios'], 409);
+        $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;
+        @file_put_contents($dir . '/aceptaciones.log', json_encode($acepta, JSON_UNESCAPED_UNICODE) . "\\n", FILE_APPEND | LOCK_EX);   // respaldo jurídico, fuera de la web
+    }
+    guardar($f, $reg);""")
+una("""recordar_google($dir, $in['datos']); salir(['ok' => true, 'version' => 1, 'fecha' => $reg['fecha']]);""",
+    """recordar_google($dir, $in['datos']); salir(['ok' => true, 'version' => 1, 'fecha' => $reg['fecha'], 'negocio' => $slug, 'cuenta' => resumen_cuenta($reg)]);""")
+
+# 6) Estado rápido: si venció, avisar
+una("""    if (is_array($v) && isset($v['hash']) && (hash_equals($v['hash'], $hash) || in_array($hash, $v['tokens'] ?? [], true))) salir(['ok' => true, 'version' => $v['version'], 'fecha' => $v['fecha']]);""",
+    """    if (is_array($v) && isset($v['hash']) && (hash_equals($v['hash'], $hash) || in_array($hash, $v['tokens'] ?? [], true))) {
+        if (!empty($v['vence']) && time() > (int)$v['vence']) salir(['ok' => false, 'error' => 'vencido'], 402);
+        salir(['ok' => true, 'version' => $v['version'], 'fecha' => $v['fecha']]);
+    }""")
+
+# 7) Después de autenticar: cuenta, bloqueo al vencer y límite de usuarios al subir
+una("""if ($a === 'estado') salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""",
+    """if ($a === 'cuenta') salir(['ok' => true, 'cuenta' => resumen_cuenta($reg), 'negocio' => $reg['negocio'] ?? '']);
+if (vencido($reg) && $a !== 'eliminar') salir(['ok' => false, 'error' => 'vencido', 'cuenta' => resumen_cuenta($reg)], 402);
+if ($a === 'estado') salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""")
+una("""    if ((int)($in['base'] ?? 0) !== (int)$reg['version']) salir(['ok' => false, 'conflicto' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']], 409);""",
+    """    if ((int)($in['base'] ?? 0) !== (int)$reg['version']) salir(['ok' => false, 'conflicto' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']], 409);
+    if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);""")
+
+open(dst, "w", encoding="utf8").write(t)
+print("ok", len(t))
