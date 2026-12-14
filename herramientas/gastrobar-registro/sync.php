@@ -486,6 +486,11 @@ $okAuth = $reg && (hash_equals($reg['hash'], $hash) || in_array($hash, $reg['tok
 if (!$okAuth) { usleep(400000); salir(['ok' => false, 'error' => 'acceso'], 403); }
 
 if ($a === 'cuenta') salir(['ok' => true, 'cuenta' => resumen_cuenta($reg), 'negocio' => $reg['negocio'] ?? '']);
+if ($a === 'correo_libre') {                              // ¿ese correo está libre (o es de este mismo negocio)?
+    $c = strtolower(trim((string)($in['correo'] ?? ''))); if (!filter_var($c, FILTER_VALIDATE_EMAIL)) salir(['ok' => false, 'error' => 'correo'], 400);
+    $cm = json_decode((string)@file_get_contents($dir . '/correos.json'), true); $de = is_array($cm) ? ($cm[$c] ?? null) : null;
+    salir(['ok' => true, 'libre' => !$de || $de === $id]);
+}
 if (vencido($reg) && $a !== 'eliminar') salir(['ok' => false, 'error' => 'vencido', 'cuenta' => resumen_cuenta($reg)], 402);
 if ($a === 'estado') salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);
 if ($a === 'eliminar') {                                  // borra el negocio completo (usuarios, ventas, todo) del servidor
@@ -501,6 +506,7 @@ if ($a === 'subir') {
     if (!validar($in['datos'] ?? null)) salir(['ok' => false, 'error' => 'datos'], 400);
     if ((int)($in['base'] ?? 0) !== (int)$reg['version']) salir(['ok' => false, 'conflicto' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']], 409);
     if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);
+    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);   // un correo = un solo negocio
     $reg['version']++; $reg['fecha'] = gmdate('c'); $reg['datos'] = $in['datos'];
     guardar($f, $reg); registrar_correos($dir, $id, $reg['datos']); recordar_google($dir, $reg['datos']); salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);
 }

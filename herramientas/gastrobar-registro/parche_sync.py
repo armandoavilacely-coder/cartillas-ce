@@ -197,5 +197,17 @@ function negocio_por_usuario($dir, $usr, $pw, $fallo) {
 
 function indice($dir) {""")
 
+# 13) Correo obligatorio y único entre negocios: consulta previa y rechazo al subir
+una("""if ($a === 'cuenta') salir(['ok' => true, 'cuenta' => resumen_cuenta($reg), 'negocio' => $reg['negocio'] ?? '']);""",
+    """if ($a === 'cuenta') salir(['ok' => true, 'cuenta' => resumen_cuenta($reg), 'negocio' => $reg['negocio'] ?? '']);
+if ($a === 'correo_libre') {                              // ¿ese correo está libre (o es de este mismo negocio)?
+    $c = strtolower(trim((string)($in['correo'] ?? ''))); if (!filter_var($c, FILTER_VALIDATE_EMAIL)) salir(['ok' => false, 'error' => 'correo'], 400);
+    $cm = json_decode((string)@file_get_contents($dir . '/correos.json'), true); $de = is_array($cm) ? ($cm[$c] ?? null) : null;
+    salir(['ok' => true, 'libre' => !$de || $de === $id]);
+}""")
+una("""    if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);""",
+    """    if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);
+    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'error' => 'correo_usado'], 409);   // un correo = un solo negocio""")
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

@@ -1282,8 +1282,8 @@ small,.tagc,.hp-tag,.chip,.ex,.qk,.eyebrow,.cp{font-size:13px!important}
       <form id="formIngreso" class="acceso-form" novalidate hidden>
         <h1>Ingresar</h1>
         <p class="ayuda" id="notaNegocioExistente" hidden>Tu negocio ya está en línea. Ingresa con tu usuario y contraseña y se trae todo a este dispositivo. <a href="#" id="verPrimerUso">Crear un negocio nuevo</a></p>
-        <label class="campo">Usuario o correo
-          <input type="text" id="ingresoUsuario" maxlength="80" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label class="campo">Correo
+          <input type="text" id="ingresoUsuario" maxlength="80" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="tu correo">
         </label>
         <label class="campo">Contraseña
               <span class="campo-clave">
@@ -2703,6 +2703,7 @@ small,.tagc,.hp-tag,.chip,.ex,.qk,.eyebrow,.cp{font-size:13px!important}
       <div class="barra-herramientas">
         <div>
           <h1>Usuarios y permisos</h1>
+          <p class="aviso-permiso" id="avisoSinCorreoUsuarios" hidden></p>
           <p class="ayuda">Solo el administrador principal crea usuarios, asigna permisos y restablece contraseñas. El administrador también vende como cualquier usuario.</p>
         </div>
         <div class="acciones">
@@ -2732,8 +2733,8 @@ small,.tagc,.hp-tag,.chip,.ex,.qk,.eyebrow,.cp{font-size:13px!important}
           <label class="campo">Usuario
             <input type="text" id="usrUsuario" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="4 a 20: minúsculas, números, punto o guion bajo">
           </label>
-          <label class="campo">Correo (opcional)
-            <input type="email" id="usrCorreo" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Para que entre también con su correo o con Google">
+          <label class="campo">Correo (obligatorio: con él entra al sistema)
+            <input type="email" id="usrCorreo" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="El correo de esta persona" required>
           </label>
           <div id="bloqueClaveUsuario" class="columna-apilada">
             <label class="campo">Contraseña temporal
@@ -12003,6 +12004,46 @@ try {                                                                // «Record
 (() => {
   const vm = $("vistasMesa"), cab = document.querySelector("#modalMesa .modal-cabecera"), cerrar = $("botonCerrarModal");
   if (vm && cab && cerrar && cerrar.parentElement === cab) cab.insertBefore(vm, cerrar);
+})();
+
+
+/* =========================================================
+   Correo obligatorio: cada usuario entra con su correo y su contraseña (sin usuarios duplicados).
+   - Crear o editar un usuario exige correo válido, que no esté en otro usuario de este negocio
+     ni en otro negocio del servidor (el servidor también lo rechaza al sincronizar).
+   - Aviso en Usuarios si quedan usuarios antiguos sin correo.
+   ========================================================= */
+(() => {
+  const errorU = (t) => { $("errorUsuario").textContent = t; mostrarAviso("Usuario no guardado, revisa"); };
+  async function correoLibreEnServidor(c) {
+    if (!sync || !navigator.onLine) return true;              // sin conexión: lo revisa el servidor al sincronizar
+    try { const r = await llamarSync({ a: "correo_libre", correo: c }); return !r.ok || r.libre !== false; } catch { return true; }
+  }
+  /* Antes de guardar: correo obligatorio y válido (crear y editar) */
+  $("formUsuario").addEventListener("submit", (e) => {
+    const c = $("usrCorreo").value.trim().toLowerCase();
+    if (!c) { e.preventDefault(); e.stopImmediatePropagation(); return errorU("El correo es obligatorio: cada usuario entra con su correo y su contraseña."); }
+    if (!correoUsuarioValido(c)) { e.preventDefault(); e.stopImmediatePropagation(); return errorU("El correo no parece válido."); }
+  }, true);
+  /* Crear o editar: el correo no puede pertenecer a otro negocio (se revisa antes de guardar) */
+  $("formUsuario").addEventListener("submit", async (e) => {
+    if (e.__revisado) return;
+    const c = $("usrCorreo").value.trim().toLowerCase();
+    if (!c || !correoUsuarioValido(c)) return;
+    if (usuarioEditando !== null) { const u = usuarioPorId(usuarioEditando); if (u && u.correo === c) return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!(await correoLibreEnServidor(c))) return errorU("Ese correo ya está registrado en otro negocio. Usa otro correo.");
+    const ev = new Event("submit", { cancelable: true }); ev.__revisado = true; $("formUsuario").dispatchEvent(ev);
+  }, true);
+  /* Aviso de usuarios sin correo */
+  function avisoSinCorreo() {
+    const sin = usuarios.filter((u) => u.activo && !u.correo);
+    const p = $("avisoSinCorreoUsuarios"); if (!p) return;
+    p.hidden = !sin.length;
+    p.textContent = sin.length ? `${sin.length === 1 ? "Este usuario no tiene" : "Estos usuarios no tienen"} correo: ${sin.map((u) => u.nombre || u.usuario).join(", ")}. Edítalos y agrega su correo para que puedan entrar desde cualquier dispositivo.` : "";
+  }
+  const pintarAnterior = pintarVistaUsuarios;
+  pintarVistaUsuarios = function () { const r = pintarAnterior.apply(this, arguments); try { avisoSinCorreo(); } catch {} return r; };
 })();
 
 </script>

@@ -1,3 +1,11 @@
+## 2026-12-13 (24) · Gastrobar POS: correo obligatorio y único para todos los usuarios; se entra con correo (php.pak y sitio.pak)
+- POR QUÉ: Ariel pidió exigir correo y contraseña a todos los usuarios para evitar usuarios duplicados; con usuarios sin correo, el ingreso tenía que adivinar el negocio.
+- QUÉ:
+  1. php.pak · gastrobarpossystem/api/sync.php: acción correo_libre (con sesión; dice si el correo está libre o ya es de este negocio, según gastrobar_datos/correos.json). En «subir», si algún usuario trae un correo que pertenece a otro negocio, responde correo_usado (409) y no guarda.
+  2. sitio.pak · gastrobarpossystem/index.html: en Usuarios el correo es obligatorio al crear y al editar («Correo (obligatorio: con él entra al sistema)»), se valida el formato y se consulta correo_libre antes de guardar; aviso con los usuarios activos que aún no tienen correo; la pantalla de ingreso pide «Correo».
+- CÓMO: herramientas/gastrobar-registro/ (parche_sync.py bloque 13, sync.php, insertar_correo.py, que se aplica después de insertar_cabecera.py sobre el index); herramientas/gastrobar-panel/index-final.html actualizado. Probado con PHP local y Chromium: sin correo → rechazado; correo de otro negocio → rechazado; correo nuevo → creado; el mesero entra desde el celular (390 px) con correo y contraseña temporal y se le pide cambiarla; sin errores de JS. Firmas HMAC validadas; solo cambian sync.php e index.html.
+- FALTA: los usuarios antiguos sin correo (p. ej. el admin de Ariel) deben agregarlo desde Usuarios.
+
 ## 2026-12-13 (23) · Gastrobar POS: entrar solo con usuario (sin correo) cuando hay varios negocios (php.pak)
 - POR QUÉ: Ariel creó un mesero sin correo y no pudo entrar desde un celular: con más de un negocio en el servidor, «entrar» sin correo ni nombre de negocio no sabía a qué negocio pertenecía el usuario.
 - QUÉ: sync.php, función negocio_por_usuario: si hay varios negocios y el usuario no tiene correo, busca los negocios donde ese usuario está activo y verifica la contraseña (máximo 12 verificaciones por intento); entra al único que coincide; si coinciden dos, responde negocio_requerido. Límite de 20 intentos por IP cada 15 minutos (gastrobar_datos/entrar_ip.json).
