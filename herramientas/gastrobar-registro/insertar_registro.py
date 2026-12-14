@@ -37,6 +37,9 @@ FORM = f'''<!-- Registro: negocio nuevo con prueba gratis -->
           <label class="campo">Correo
             <input type="email" id="regCorreo" maxlength="80" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Con él entras desde cualquier dispositivo">
           </label>
+          <label class="campo">Celular (WhatsApp)
+            <input type="tel" id="regTelefono" maxlength="16" autocomplete="tel" inputmode="numeric" placeholder="Ej: 3001234567">
+          </label>
           <label class="campo">Usuario
             <input type="text" id="regUsuario" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="4 a 20: minúsculas, números, punto o guion bajo">
           </label>

@@ -115,5 +115,21 @@ una("""    if ((int)($in['base'] ?? 0) !== (int)$reg['version']) salir(['ok' => 
     """    if ((int)($in['base'] ?? 0) !== (int)$reg['version']) salir(['ok' => false, 'conflicto' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']], 409);
     if (supera_usuarios($reg, $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios', 'cuenta' => resumen_cuenta($reg)], 409);""")
 
+
+# 8) Panel de administración (acciones panel_*), antes de la validación de credenciales de negocio
+PANEL = open(__import__('os').path.join(__import__('os').path.dirname(__file__) or '.', 'panel_api.php'), encoding='utf8').read()
+una("$a = $in['a'] ?? '';\n$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';",
+    "$a = $in['a'] ?? '';\n" + PANEL + "\n$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';")
+
+# 9) Celular del negocio en el registro (para el seguimiento comercial)
+una("""        $correo = strtolower(trim((string)($rg['correo'] ?? '')));""",
+    """        $correo = strtolower(trim((string)($rg['correo'] ?? '')));
+        $tel = preg_replace('/\\D/', '', (string)($rg['telefono'] ?? '')); if (strlen($tel) === 12 && substr($tel, 0, 2) === '57') $tel = substr($tel, 2);
+        if (!preg_match('/^3\\d{9}$/', $tel)) salir(['ok' => false, 'error' => 'telefono'], 400);""")
+una("""        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'creado' => $ahora,""",
+    """        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'creado' => $ahora,""")
+una("""        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'plan' => $plan,""",
+    """        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'plan' => $plan,""")
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

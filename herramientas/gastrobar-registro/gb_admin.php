@@ -31,7 +31,19 @@
         $fecha = fn($ts) => $ts ? date('d/m/Y H:i', (int)$ts) : '—';
         $gbMsg = ''; $gbErr = ''; $gbTemporal = null;
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $gbDir) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $gbDir && ($_POST['op'] ?? '') === 'panel_clave') {
+            /* Clave del panel aparte de Gastrobar POS System (/gastrobarpossystem/panel) */
+            $c1 = (string)($_POST['clave1'] ?? ''); $c2 = (string)($_POST['clave2'] ?? '');
+            if (!function_exists('ce_origen_ok') || !ce_origen_ok()) $gbErr = 'Solicitud rechazada (origen).';
+            elseif (strlen($c1) < 12) $gbErr = 'La clave del panel debe tener al menos 12 caracteres.';
+            elseif ($c1 !== $c2) $gbErr = 'Las dos claves no coinciden.';
+            else {
+                $pf = $gbDir . '/panel.json'; $P = is_file($pf) ? (json_decode((string)@file_get_contents($pf), true) ?: []) : [];
+                $P['hash'] = password_hash($c1, PASSWORD_BCRYPT); $P['sesiones'] = []; $P['intentos'] = []; $P['cambiada'] = gmdate('c');
+                file_put_contents($pf, json_encode($P), LOCK_EX);
+                $gbMsg = 'Clave del panel guardada. Se cerraron las sesiones abiertas del panel. Entra en /gastrobarpossystem/panel';
+            }
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $gbDir) {
             $id = (string)($_POST['id'] ?? ''); $op = (string)($_POST['op'] ?? '');
             if (!function_exists('ce_origen_ok') || !ce_origen_ok()) { $gbErr = 'Solicitud rechazada (origen).'; }
             elseif (!preg_match('/^[a-f0-9]{32}$/', $id) || !is_file($gbDir . '/' . $id . '.json')) { $gbErr = 'Negocio no encontrado.'; }
@@ -63,6 +75,19 @@
                         $asegurar(); $r['cuenta']['plan'] = $_POST['plan']; $cambia = true; $gbMsg = 'Plan cambiado a ' . $gbPlanes[$_POST['plan']] . '.';
                     } elseif ($op === 'suspender') {
                         $asegurar(); $r['cuenta']['pagado_hasta'] = 0; $r['cuenta']['prueba_hasta'] = $ahora - 1; $cambia = true; $gbMsg = 'Acceso suspendido. Los datos se conservan.';
+                    } elseif ($op === 'eliminar') {
+                        if (trim((string)($_POST['confirmar'] ?? '')) !== (string)($r['negocio'] ?? '')) { $gbErr = 'Para eliminar escribe exactamente el nombre del negocio: ' . ($r['negocio'] ?? ''); }
+                        else {
+                            $pap = $gbDir . '/papelera'; if (!is_dir($pap)) @mkdir($pap, 0750, true);
+                            @file_put_contents($pap . '/.htaccess', "Require all denied\nDeny from all\n");
+                            $sello = date('Ymd-His');
+                            $idx = json_decode((string)@file_get_contents($gbDir . '/indice.json'), true); if (is_array($idx)) { foreach ($idx as $k => $v) if ($v === $id) unset($idx[$k]); file_put_contents($gbDir . '/indice.json', json_encode($idx), LOCK_EX); }
+                            $cm = json_decode((string)@file_get_contents($gbDir . '/correos.json'), true); if (is_array($cm)) { foreach ($cm as $k => $v) if ($v === $id) unset($cm[$k]); file_put_contents($gbDir . '/correos.json', json_encode($cm), LOCK_EX); }
+                            @rename($f, $pap . '/' . $id . '-' . $sello . '.json'); @unlink($gbDir . '/' . $id . '.ver');
+                            @file_put_contents($gbDir . '/' . $id . '.borrado', gmdate('c'));
+                            @file_put_contents($pap . '/eliminados.log', json_encode(['fecha' => gmdate('c'), 'id' => $id, 'negocio' => $r['negocio'] ?? '', 'ip' => (string)($_SERVER['REMOTE_ADDR'] ?? '')]) . "\n", FILE_APPEND | LOCK_EX);
+                            $gbMsg = 'Negocio «' . ($r['negocio'] ?? '') . '» eliminado. Quedó una copia en la papelera del servidor (gastrobar_datos/papelera).';
+                        }
                     } elseif ($op === 'sesiones') {
                         $r['tokens'] = []; $cambia = true; $gbMsg = 'Se cerraron las sesiones de todos los dispositivos. Cada uno debe volver a entrar con su usuario.';
                     } elseif ($op === 'desbloquear' || $op === 'clave') {
@@ -138,6 +163,12 @@ details summary{cursor:pointer;font-weight:600;margin-top:10px}
 <?php if (!$gbDir): ?><div class="aviso mal">No se encontró la carpeta de datos del Gastrobar en el servidor.</div><?php endif; ?>
 <?php if ($gbErr): ?><div class="aviso mal"><?= $h($gbErr) ?></div><?php endif; ?>
 <?php if ($gbMsg): ?><div class="aviso ok"><?= $h($gbMsg) ?><?php if ($gbTemporal): ?><br><span class="temp"><?= $h($gbTemporal) ?></span><?php endif; ?></div><?php endif; ?>
+<?php $gbPanelListo = $gbDir && is_file($gbDir . '/panel.json') && !empty((json_decode((string)@file_get_contents($gbDir . '/panel.json'), true) ?: [])['hash']); ?>
+<section class="n" style="border-color:#1F6FEB">
+  <h2>Panel de Gastrobar POS System <span class="chip <?= $gbPanelListo ? 'c-activo' : 'c-prueba' ?>"><?= $gbPanelListo ? 'Con clave' : 'Sin clave' ?></span></h2>
+  <div class="meta">El panel completo (resumen, negocios, pagos y seguimiento) está en <a href="/gastrobarpossystem/panel" target="_blank" rel="noopener">/gastrobarpossystem/panel</a> y tiene su propia clave. Aquí la creas o la cambias; al cambiarla se cierran las sesiones abiertas del panel.</div>
+  <form method="post" class="acciones" autocomplete="off"><input type="hidden" name="op" value="panel_clave"><input type="password" name="clave1" placeholder="Clave nueva del panel (12 o más)" minlength="12" required autocomplete="new-password"><input type="password" name="clave2" placeholder="Repite la clave" minlength="12" required autocomplete="new-password"><button class="p"><?= $gbPanelListo ? 'Cambiar clave' : 'Crear clave' ?></button></form>
+</section>
 <form class="buscar" method="get"><input type="hidden" name="gastrobar" value="1"><input type="search" name="q" value="<?= $h($_GET['q'] ?? '') ?>" placeholder="Buscar por negocio, correo o usuario"><button>Buscar</button></form>
 <?php foreach ($filas as $x): $r = $x['r']; $c = $x['c']; $cls = !is_array($c) ? 'c-anterior' : ($x['estado'] === 'Vencido' ? 'c-vencido' : ($x['estado'] === 'En prueba' ? 'c-prueba' : 'c-activo')); ?>
 <section class="n">
@@ -152,6 +183,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:10px}
     <form method="post"><input type="hidden" name="id" value="<?= $x['id'] ?>"><input type="hidden" name="op" value="copia"><button>Descargar copia</button></form>
     <form method="post" onsubmit="return confirm('¿Cerrar la sesión de todos los dispositivos de este negocio?')"><input type="hidden" name="id" value="<?= $x['id'] ?>"><input type="hidden" name="op" value="sesiones"><button>Cerrar sesiones</button></form>
     <?php if (is_array($c)): ?><form method="post" onsubmit="return confirm('¿Suspender el acceso de este negocio? Los datos se conservan.')"><input type="hidden" name="id" value="<?= $x['id'] ?>"><input type="hidden" name="op" value="suspender"><button class="r">Suspender</button></form><?php endif; ?>
+    <form method="post" onsubmit="var v=prompt('Para eliminar este negocio escribe su nombre exacto: <?= $h($r['negocio'] ?? '') ?>');if(!v)return false;this.confirmar.value=v;return true;"><input type="hidden" name="id" value="<?= $x['id'] ?>"><input type="hidden" name="op" value="eliminar"><input type="hidden" name="confirmar" value=""><button class="r">Eliminar negocio</button></form>
   </div>
   <details><summary>Usuarios (<?= count($x['us']) ?>): rescatar a quien olvidó su contraseña o quedó bloqueado</summary>
   <table><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr>

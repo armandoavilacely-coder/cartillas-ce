@@ -7,7 +7,7 @@
 (() => {
   const form = $("formRegistro");
   if (!form) return;
-  const VERSION_TERMINOS = "2026-12-13", VERSION_PRIVACIDAD = "2026-12-13";
+  const VERSION_TERMINOS = "2026-12-13", VERSION_PRIVACIDAD = "2026-12-14";
   const WA = "573166982472";
   const CLAVE_CUENTA = "gbpos-cuenta";                 // fuera de las claves que se sincronizan
   const PLANES = { esencial: { nombre: "Esencial", usuarios: 5 }, pro: { nombre: "Pro", usuarios: 0 } };
@@ -63,12 +63,14 @@
     const plan = form.querySelector('input[name="regPlan"]:checked')?.value;
     const nombre = $("regNombre").value.trim();
     const correo = $("regCorreo").value.trim().toLowerCase();
+    let telefono = $("regTelefono").value.replace(/\D/g, ""); if (telefono.length === 12 && telefono.startsWith("57")) telefono = telefono.slice(2);
     const usuario = $("regUsuario").value.trim().toLowerCase();
     const clave = $("regClave").value;
     if (negocio.length < 3 || negocio.length > 60) return err("Escribe el nombre de tu negocio (3 a 60 caracteres).");
     if (!PLANES[plan]) return err("Elige un plan.");
     if (!nombre) return err("Falta tu nombre.");
     if (!correoUsuarioValido(correo)) return err("Revisa tu correo: lo usarás para entrar desde cualquier dispositivo.");
+    if (!/^3\d{9}$/.test(telefono)) return err("Escribe tu celular de 10 dígitos (empieza por 3).");
     if (!usuarioValido(usuario)) return err("Usuario: de 4 a 20 minúsculas, números, punto o guion bajo.");
     if (!claveValida(clave, usuario, nombre)) return err("La contraseña no cumple las reglas.");
     if (clave !== $("regClave2").value) return err("Las contraseñas no coinciden.");
@@ -83,7 +85,7 @@
         await crearUsuario({ nombre, usuario, clave, correo, esPrincipal: true, debeCambiar: false });
         try { config.emisor.nombreComercial = negocio; guardar(CLAVE_CONFIG, config); } catch {}
         registrarEvento("Negocio registrado", negocio);
-        const registro = { nombre: negocio, plan, correo, acepta_terminos: true, acepta_privacidad: true, version_terminos: VERSION_TERMINOS, version_privacidad: VERSION_PRIVACIDAD };
+        const registro = { nombre: negocio, plan, correo, telefono, acepta_terminos: true, acepta_privacidad: true, version_terminos: VERSION_TERMINOS, version_privacidad: VERSION_PRIVACIDAD };
         let r = null, slug = "";
         for (let intento = 0; intento < 3; intento++) {
           slug = slugDe(negocio);
@@ -97,7 +99,7 @@
           if (r.error !== "nombre_usado" && r.error !== "existe") break;
         }
         if (!r || !r.ok) {
-          const m = { correo_usado: "Ese correo ya está registrado en otro negocio. Usa otro o entra con él.", aceptacion: "Debes aceptar los términos y la política.", tope: "Por ahora no hay cupos para negocios nuevos. Escríbenos por WhatsApp.", registro: "Revisa los datos del registro." };
+          const m = { correo_usado: "Ese correo ya está registrado en otro negocio. Usa otro o entra con él.", aceptacion: "Debes aceptar los términos y la política.", tope: "Por ahora no hay cupos para negocios nuevos. Escríbenos por WhatsApp.", registro: "Revisa los datos del registro.", telefono: "Escribe tu celular de 10 dígitos (empieza por 3)." };
           throw new Error(m[r && r.error] || (r ? mensajeSync(r) : "No se pudo crear el negocio."));
         }
       });
