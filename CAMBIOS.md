@@ -1,3 +1,9 @@
+## 2026-12-13 (8) · wompi.php (solo servidor): DIAN ya no acepta pedidos nuevos por ninguna vía
+- POR QUÉ: pendiente del 12-dic (DIAN terminó). La página de pago ya no ofrecía DIAN, pero acceso/wompi.php seguía creando el pedido si alguien armaba el pago a mano con concurso=dian, y chat.php y whatsapp.php también llaman a wp_crear.
+- QUÉ: al inicio de wp_crear(), si el concurso es 'dian' devuelve error 'cerrado' (HTTP 410) con el mensaje «El concurso DIAN terminó y ya no vendemos su cartilla interactiva. Tenemos Procuraduría, Docentes, CAR y ESE 2…». No se crea ningún pedido. Los pedidos DIAN ya creados que Wompi apruebe se siguen procesando en wp_procesar (nadie que pagó se queda sin código). Precios, otros concursos, webhook y consulta a Wompi sin cambios.
+- CÓMO: parche sobre la versión del 7-dic (con wp_consultar); php -l sin errores. Ariel lo subió por cPanel el 13-dic. Verificado en vivo: ?activo=1 → activo:true; POST crear con concurso=dian → 410 'cerrado'.
+- PARA LA OTRA IA: wompi.php no está en php.pak; vive solo en el servidor. No reintroducir 'dian' en flujos de pago.
+
 ## 2026-12-13 (7) · Las 4 páginas de descarga de ebooks por nivel recuperan el precio de la cartilla (sitio.pak)
 - POR QUÉ: Ariel aclaró que en el sitio los precios se quedan; solo los ebooks en PDF van sin precio. (La franja de pago se iba a dejar sin precio y se deshizo antes de publicar.)
 - QUÉ: en guias/ebook-docentes-preescolar-primaria, ebook-docentes-secundaria-media, ebook-docente-orientador y ebook-directivos-docentes, «Consulta el valor vigente en la página de precios o escríbenos por WhatsApp.» vuelve a «Pago único desde $50.000 según el nivel de tu cargo.», igual que las demás páginas de ebook.
