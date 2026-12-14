@@ -165,5 +165,37 @@ una("""        $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;""",
     """        $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;
         $vf = $dir . '/verificaciones.json'; $VV = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : []; unset($VV['c'][hash('sha256', $cuenta['correo'])]); file_put_contents($vf, json_encode($VV), LOCK_EX);   // la ficha es de un solo uso""")
 
+# 12) Ingreso solo con usuario (sin correo) cuando hay varios negocios: se busca el negocio por usuario y contraseña
+una("""        if (!$nid && strpos($usr, '@') === false) { $todos = negocios($dir); if (count($todos) === 1) $nid = basename($todos[0], '.json'); }   // un solo negocio en el servidor: basta el usuario""",
+    """        if (!$nid && strpos($usr, '@') === false) {
+            $todos = negocios($dir);
+            if (count($todos) === 1) $nid = basename($todos[0], '.json');   // un solo negocio en el servidor: basta el usuario
+            else $nid = negocio_por_usuario($dir, $usr, $pw, $fallo);      // varios: el negocio donde ese usuario y esa contraseña coinciden
+        }""")
+una("function indice($dir) {", """/* Busca el negocio de un usuario sin correo: solo negocios donde existe ese usuario activo y donde la contraseña coincide.
+   Límite por IP (20 intentos en 15 min) porque cada verificación es costosa. Si coincide en más de un negocio, se pide el nombre del negocio. */
+function negocio_por_usuario($dir, $usr, $pw, $fallo) {
+    $ipf = $dir . '/entrar_ip.json'; $lk = @fopen($dir . '/entrar_ip.lock', 'c'); if ($lk) flock($lk, LOCK_EX);
+    $I = json_decode((string)@file_get_contents($ipf), true); if (!is_array($I)) $I = [];
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? ''); $ahora = time();
+    foreach ($I as $k => $l) { $I[$k] = array_values(array_filter((array)$l, fn($t) => $t > $ahora - 900)); if (!$I[$k]) unset($I[$k]); }
+    if (count($I[$ip] ?? []) >= 20) { file_put_contents($ipf, json_encode($I), LOCK_EX); salir(['ok' => false, 'error' => 'bloqueado'], 429); }
+    $I[$ip][] = $ahora; file_put_contents($ipf, json_encode($I), LOCK_EX); if ($lk) { flock($lk, LOCK_UN); fclose($lk); }
+    $hallados = []; $revisados = 0;
+    foreach (negocios($dir) as $f) {
+        $reg = leer($f); if (!$reg) continue;
+        $us = json_decode($reg['datos']['gastrobar-pos-usuarios'] ?? '[]', true); if (!is_array($us)) continue;
+        foreach ($us as $x) {
+            if (!is_array($x) || ($x['usuario'] ?? '') !== $usr || empty($x['activo'])) continue;
+            if (++$revisados > 12) break 2;                       // tope de verificaciones por intento
+            if (clave_ok($x, $pw)) $hallados[] = basename($f, '.json');
+        }
+    }
+    if (count($hallados) > 1) salir(['ok' => false, 'error' => 'negocio_requerido'], 409);
+    return $hallados[0] ?? null;
+}
+
+function indice($dir) {""")
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

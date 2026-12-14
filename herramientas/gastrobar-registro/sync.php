@@ -323,6 +323,29 @@ function enviar_correo_gb($to, $asunto, $html, $txt) {
     try { $r = ce_enviar($ce, $to, $asunto, $html, $txt, ['X-Nombre-Remitente' => 'Gastrobar POS System']); return !empty($r[0]); } catch (Throwable $e) { return false; }
 }
 
+/* Busca el negocio de un usuario sin correo: solo negocios donde existe ese usuario activo y donde la contraseña coincide.
+   Límite por IP (20 intentos en 15 min) porque cada verificación es costosa. Si coincide en más de un negocio, se pide el nombre del negocio. */
+function negocio_por_usuario($dir, $usr, $pw, $fallo) {
+    $ipf = $dir . '/entrar_ip.json'; $lk = @fopen($dir . '/entrar_ip.lock', 'c'); if ($lk) flock($lk, LOCK_EX);
+    $I = json_decode((string)@file_get_contents($ipf), true); if (!is_array($I)) $I = [];
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? ''); $ahora = time();
+    foreach ($I as $k => $l) { $I[$k] = array_values(array_filter((array)$l, fn($t) => $t > $ahora - 900)); if (!$I[$k]) unset($I[$k]); }
+    if (count($I[$ip] ?? []) >= 20) { file_put_contents($ipf, json_encode($I), LOCK_EX); salir(['ok' => false, 'error' => 'bloqueado'], 429); }
+    $I[$ip][] = $ahora; file_put_contents($ipf, json_encode($I), LOCK_EX); if ($lk) { flock($lk, LOCK_UN); fclose($lk); }
+    $hallados = []; $revisados = 0;
+    foreach (negocios($dir) as $f) {
+        $reg = leer($f); if (!$reg) continue;
+        $us = json_decode($reg['datos']['gastrobar-pos-usuarios'] ?? '[]', true); if (!is_array($us)) continue;
+        foreach ($us as $x) {
+            if (!is_array($x) || ($x['usuario'] ?? '') !== $usr || empty($x['activo'])) continue;
+            if (++$revisados > 12) break 2;                       // tope de verificaciones por intento
+            if (clave_ok($x, $pw)) $hallados[] = basename($f, '.json');
+        }
+    }
+    if (count($hallados) > 1) salir(['ok' => false, 'error' => 'negocio_requerido'], 409);
+    return $hallados[0] ?? null;
+}
+
 function indice($dir) { $j = json_decode(@file_get_contents($dir . '/indice.json'), true); return is_array($j) ? $j : []; }
 function registrar_correos($dir, $id, $datos) {            // correo -> negocio (el primero que lo registra se queda con él)
     $u = json_decode($datos['gastrobar-pos-usuarios'] ?? '[]', true); if (!is_array($u)) return;
@@ -387,7 +410,11 @@ if ($a === 'entrar') {
     if ($slug !== '') { $idx = indice($dir); $nid = $idx[$slug] ?? null; }
     else {
         $cm = json_decode(@file_get_contents($dir . '/correos.json'), true); $nid = is_array($cm) ? ($cm[$usr] ?? null) : null;
-        if (!$nid && strpos($usr, '@') === false) { $todos = negocios($dir); if (count($todos) === 1) $nid = basename($todos[0], '.json'); }   // un solo negocio en el servidor: basta el usuario
+        if (!$nid && strpos($usr, '@') === false) {
+            $todos = negocios($dir);
+            if (count($todos) === 1) $nid = basename($todos[0], '.json');   // un solo negocio en el servidor: basta el usuario
+            else $nid = negocio_por_usuario($dir, $usr, $pw, $fallo);      // varios: el negocio donde ese usuario y esa contraseña coinciden
+        }
     }   // sin nombre de negocio: se busca por el correo
     if (!$nid || !preg_match('/^[a-f0-9]{32}$/', $nid) || !is_file($dir . '/' . $nid . '.json')) $fallo();
     $fp = @fopen($dir . '/' . $nid . '.lock', 'c'); if ($fp) flock($fp, LOCK_EX);

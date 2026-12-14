@@ -1,3 +1,8 @@
+## 2026-12-13 (23) · Gastrobar POS: entrar solo con usuario (sin correo) cuando hay varios negocios (php.pak)
+- POR QUÉ: Ariel creó un mesero sin correo y no pudo entrar desde un celular: con más de un negocio en el servidor, «entrar» sin correo ni nombre de negocio no sabía a qué negocio pertenecía el usuario.
+- QUÉ: sync.php, función negocio_por_usuario: si hay varios negocios y el usuario no tiene correo, busca los negocios donde ese usuario está activo y verifica la contraseña (máximo 12 verificaciones por intento); entra al único que coincide; si coinciden dos, responde negocio_requerido. Límite de 20 intentos por IP cada 15 minutos (gastrobar_datos/entrar_ip.json).
+- CÓMO: probado con PHP local: dos negocios con «mesero1» y contraseñas distintas entran cada uno a su negocio; contraseña errada → ingreso. Firma HMAC validada; solo cambia sync.php.
+
 ## 2026-12-13 (22) · Gastrobar POS: todo en el panel, clave desde el panel, y registro que suelta solo el negocio guardado en el navegador (php.pak y sitio.pak)
 - POR QUÉ: Ariel señaló que lo de /admin/?gastrobar=1 debía estar en el panel; y pidió que el registro funcione aunque el navegador ya tenga un negocio (todo queda en el hosting).
 - QUÉ:
