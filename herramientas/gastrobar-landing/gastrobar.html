@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastrobar POS System · Software POS para bares, restaurantes y gastrobares</title>
+<meta name="description" content="Sistema POS en la nube para bares, restaurantes y gastrobares en Colombia: plano del salón, comandas, caja, inventario, clientes y estadísticas. Prueba 5 días gratis.">
+<link rel="canonical" href="https://www.concursosdelestado.com/gastrobar">
+<meta property="og:title" content="Gastrobar POS System · Software POS para tu bar o restaurante">
+<meta property="og:description" content="Mesas, comandas, caja, inventario y estadísticas en un solo sistema. Prueba 5 días gratis.">
+<meta property="og:image" content="https://www.concursosdelestado.com/gbpos/salon.webp">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/gbpos/logo.png">
+<link rel="stylesheet" href="/gastrobarpossystem/fuentes/fuentes.css">
+<style>
+:root{--marino:#0B2545;--negro:#0F1B2D;--acc:#1F6FEB;--acc-osc:#1859C4;--acc-suave:#E6EFFD;--verde:#0B8A5F;--verde-suave:#E3F6EE;--gris:#566175;--linea:#DDE3EC;--fondo:#F4F6F9;--ambar:#9A6700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--negro);background:#fff;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.env{max-width:1160px;margin:0 auto;padding:0 24px}
+/* Encabezado */
+.enc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.enc .env{display:flex;align-items:center;gap:24px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:40px;height:40px;border-radius:10px}
+.marca b{font-family:Archivo,sans-serif;font-weight:800;font-size:21px;line-height:1}
+.marca b span{color:var(--acc)}
+.marca small{display:block;font-size:10px;letter-spacing:.32em;color:var(--gris);font-weight:600;margin-top:3px}
+.nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav a{text-decoration:none;font-weight:500;color:var(--gris);font-size:15px}
+.nav a:hover{color:var(--negro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid transparent;cursor:pointer}
+.btn-p{background:var(--acc);color:#fff}
+.btn-p:hover{background:var(--acc-osc)}
+.btn-s{background:#fff;color:var(--negro);border-color:var(--linea)}
+.btn-s:hover{border-color:var(--negro)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:15px;color:#fff}
+.menu-m{display:none}
+/* Portada */
+.hero{background:radial-gradient(1200px 520px at 80% -10%,#DCE8FD 0,transparent 60%),linear-gradient(180deg,#F7F9FC,#fff);padding:72px 0 40px;overflow:hidden}
+.hero .env{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.etq{display:inline-block;background:var(--acc-suave);color:var(--acc-osc);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.l{font-size:19px;color:var(--gris);max-width:520px;margin-bottom:28px}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.nota{font-size:14px;color:var(--gris);margin-top:14px}
+.esc{position:relative;perspective:1600px}
+.esc .pc{width:100%;border-radius:14px;box-shadow:0 2px 0 #fff inset,0 40px 80px -20px rgba(11,37,69,.45),0 12px 30px rgba(11,37,69,.18);transform:rotateY(-14deg) rotateX(6deg);transform-origin:left center;border:1px solid #cfd8e6}
+.esc .tel{position:absolute;width:21%;right:-1%;bottom:-10%;border-radius:22px;border:6px solid #0F1B2D;box-shadow:0 30px 60px -12px rgba(11,37,69,.55);transform:rotateY(-10deg)}
+/* Franja */
+.franja{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:#fff}
+.franja .env{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;padding-bottom:22px}
+.franja div{font-size:14px;color:var(--gris)}
+.franja b{display:block;color:var(--negro);font-size:15px}
+/* Secciones */
+section{padding:84px 0}
+.tit{max-width:720px;margin:0 auto 48px;text-align:center}
+.tit h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+.tit p{color:var(--gris);font-size:18px}
+.gris{background:var(--fondo)}
+.funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.f{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:24px}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(145deg,#3B86F5,#1859C4);box-shadow:0 8px 16px -6px rgba(31,111,235,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px;margin-bottom:6px}
+.f p{color:var(--gris);font-size:15.5px}
+/* Vitrina */
+.vit{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.vit+.vit{margin-top:80px}
+.vit img{width:100%;border-radius:14px;border:1px solid #cfd8e6;box-shadow:0 30px 60px -24px rgba(11,37,69,.4)}
+.vit.inv{grid-template-columns:1fr 1.3fr}
+.vit.inv .txt{order:2}
+.vit h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.vit p{color:var(--gris);margin-bottom:14px}
+.vit ul{list-style:none}
+.vit li{padding-left:28px;position:relative;margin:8px 0}
+.vit li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--verde-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230B8A5F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.vit img.movil-img{max-width:300px;width:100%;margin:0 auto}
+/* Próximamente */
+.prox{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prox .f{border-style:dashed}
+.prox .ico{background:linear-gradient(145deg,#7C8BA3,#566175);box-shadow:0 8px 16px -6px rgba(86,97,117,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--ambar);background:#FFF4D6;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+/* Precios */
+.planes{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:24px;justify-content:center}
+.plan{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+.plan.dest{border:2px solid var(--acc);box-shadow:0 30px 60px -30px rgba(31,111,235,.5);position:relative}
+.plan.dest::before{content:"Más elegido";position:absolute;top:-13px;left:32px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:22px}
+.plan .para{color:var(--gris);font-size:15px;margin:4px 0 18px}
+.precio{font-family:Archivo,sans-serif;font-weight:800;font-size:44px;line-height:1}
+.precio small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--gris)}
+.plan ul{list-style:none;margin:22px 0 26px;flex:1}
+.plan li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #EEF1F6;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border-radius:50%;background:var(--verde-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230B8A5F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .btn{width:100%}
+.letra{text-align:center;color:var(--gris);font-size:14px;margin-top:22px}
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.paso{padding:26px;border-radius:14px;background:#fff;border:1px solid var(--linea)}
+.paso::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--marino);color:#fff;font-weight:700;margin-bottom:14px;font-family:Archivo,sans-serif}
+.paso h3{font-size:18px;margin-bottom:6px}
+.paso p{color:var(--gris);font-size:15.5px}
+/* Preguntas */
+.faq{max-width:800px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:17px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--gris);margin-top:10px}
+/* Cierre */
+.cierre{background:linear-gradient(135deg,#0B2545,#123A6B);color:#fff;text-align:center;border-radius:22px;padding:56px 24px}
+.cierre h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:12px}
+.cierre p{color:#C9D6EA;margin-bottom:26px}
+.cierre .btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.pie{border-top:1px solid var(--linea);padding:36px 0;color:var(--gris);font-size:14px}
+.pie .env{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+.pie nav{display:flex;gap:20px;flex-wrap:wrap}
+.pie a{text-decoration:none}
+.pie a:hover{color:var(--negro)}
+@media (max-width:960px){
+ .hero .env,.vit,.vit.inv{grid-template-columns:1fr}
+ .vit.inv .txt{order:0}
+ .funcs,.prox,.pasos{grid-template-columns:1fr 1fr}
+ .franja .env{grid-template-columns:1fr 1fr}
+ .esc{margin-bottom:40px}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .nav a:not(.btn){display:none}
+ .funcs,.prox,.pasos,.planes{grid-template-columns:1fr}
+ section{padding:60px 0}
+ .hero{padding-top:44px}
+ .esc .pc{transform:none}
+ .esc .tel{display:none}
+ .marca small{letter-spacing:.2em}
+}
+</style>
+</head>
+<body>
+<header class="enc">
+ <div class="env">
+  <a class="marca" href="/gastrobar" aria-label="Gastrobar POS System, inicio">
+   <img src="/gbpos/logo.png" alt="" width="40" height="40">
+   <span><b>Gastro<span>bar</span></b><small>POS SYSTEM</small></span>
+  </a>
+  <nav class="nav" aria-label="Principal">
+   <a href="#funciones">Funciones</a>
+   <a href="#precios">Precios</a>
+   <a href="#preguntas">Preguntas</a>
+   <a href="/gastrobarpossystem/">Ingresar</a>
+   <a class="btn btn-p" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas%20de%20Gastrobar%20POS%20System">Prueba gratis</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="env">
+  <div>
+   <span class="etq">Software POS en la nube para Colombia</span>
+   <h1>Tu bar o restaurante, <em>en orden</em> desde la primera mesa</h1>
+   <p class="l">Mesas, pedidos por voz, comandas, caja, inventario y estadísticas en un solo sistema. Funciona en el computador, la tableta y el celular, sin instalar nada.</p>
+   <div class="acc">
+    <a class="btn btn-p" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas%20de%20Gastrobar%20POS%20System">Prueba 5 días gratis</a>
+    <a class="btn btn-s" href="#precios">Ver precios</a>
+   </div>
+   <p class="nota">Pide tu prueba por WhatsApp y te la activamos. Sin tarjeta, pago mes a mes y sin permanencia.</p>
+  </div>
+  <div class="esc">
+   <img class="pc" src="/gbpos/salon.webp" width="1600" height="1000" alt="Plano del salón de Gastrobar POS System con mesas libres, ocupadas y el valor de cada cuenta">
+   <img class="tel" src="/gbpos/movil.webp" width="780" height="1688" alt="Gastrobar POS System en un celular">
+  </div>
+ </div>
+</section>
+
+<div class="franja">
+ <div class="env">
+  <div><b>En la nube</b>Computador, tableta y celular</div>
+  <div><b>Varios dispositivos</b>Caja, meseros y cocina al tiempo</div>
+  <div><b>Hecho para Colombia</b>Propina voluntaria e impuestos</div>
+  <div><b>Datos protegidos</b>Ley 1581 de 2012</div>
+ </div>
+</div>
+
+<section id="funciones">
+ <div class="env">
+  <div class="tit">
+   <h2>Todo lo que tu operación necesita, hoy</h2>
+   <p>Estas funciones ya están disponibles en el sistema. Lo que viene en camino lo verás más abajo, marcado como próximamente.</p>
+  </div>
+  <div class="funcs">
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Pedidos por voz</h3><p>El mesero dicta «mesa 5, dos cervezas, una hamburguesa sin cebolla», revisa lo que entendió el sistema, corrige si hace falta y confirma.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></div><h3>Plano del salón</h3><p>Mesas por zonas (salón, terraza, barra) con su estado, el tiempo que llevan abiertas y el valor de cada cuenta.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg></div><h3>Pedidos y cuentas</h3><p>Toma el pedido, súmalo a la cuenta, mueve pedidos entre mesas, aplica descuentos, cortesías y créditos.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Pantalla de comandas</h3><p>Cocina y barra ven cada pedido como pendiente, en preparación o listo, filtrado por estación.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></div><h3>Caja y cuadre</h3><p>Cobro por medio de pago, propina voluntaria según la Ley 1935 de 2018 y cuadre de caja por turno.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div><h3>Inventario</h3><p>Cada pedido descuenta del inventario y te avisa cuando un producto queda con existencias bajas.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 9h-13z"/><circle cx="9" cy="20" r="1.4"/><circle cx="16" cy="20" r="1.4"/><path d="M8 7l2-4M16 7l-2-4"/></svg></div><h3>Compras y gastos</h3><p>Registra compras a proveedores y gastos por tipo para saber cuánto deja realmente el negocio.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11l1.5 1.5L21 10"/></svg></div><h3>Clientes y puntos</h3><p>Base de clientes con puntos acumulables, créditos por cobrar y promociones configurables.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Usuarios y permisos</h3><p>Cada persona con su usuario y solo los permisos de su rol: administrador, cajero, mesero o cocina.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Estadísticas</h3><p>Ventas y pedidos por hoy, ayer, 7 o 30 días y el mes, con lo más vendido y descarga en Excel (CSV).</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>Varios dispositivos</h3><p>La caja, los celulares de los meseros y la pantalla de cocina trabajan sobre los mismos datos.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div><h3>Copias de seguridad</h3><p>Descarga una copia completa de tu información cuando quieras y restáurala si la necesitas.</p></div>
+   <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="15" r="3"/><path d="M10 17V5l11-2v12"/></svg></div><h3>Música para tu local</h3><p>Cabina de música con pantalla para el público, controlada con los mismos usuarios del sistema.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="gris">
+ <div class="env">
+  <div class="vit">
+   <img src="/gbpos/cuenta.webp" width="1600" height="1000" loading="lazy" alt="Pantalla de una mesa con el pedido, la cuenta, la propina voluntaria y los medios de pago">
+   <div class="txt">
+    <h3>Toma el pedido y cobra en la misma pantalla</h3>
+    <p>Al tocar una mesa ves los productos a un lado y la cuenta al otro. El pedido llega a la pantalla de comandas y sale del inventario cuando lo confirmas.</p>
+    <ul>
+     <li>Búsqueda de productos y filtros por categoría</li>
+     <li>Notas para cocina y número de comensales</li>
+     <li>Descuentos, cortesías, consumo interno y venta a crédito</li>
+     <li>Propina voluntaria que el cliente puede cambiar o no pagar</li>
+    </ul>
+   </div>
+  </div>
+  <div class="vit inv">
+   <div class="txt">
+    <h3>Tus meseros toman pedidos desde el celular</h3>
+    <p>El sistema se adapta a la pantalla del celular, así que cada mesero puede atender desde su propio teléfono mientras la caja y la cocina ven lo mismo.</p>
+    <ul>
+     <li>Pedido por voz: dicta la mesa y los productos, revisa y confirma</li>
+     <li>Sin aplicaciones que instalar: se abre en el navegador</li>
+     <li>Cada mesero entra con su usuario y su contraseña</li>
+     <li>La sesión se cierra sola tras 15 minutos sin uso</li>
+    </ul>
+   </div>
+   <img class="movil-img" src="/gbpos/movil.webp" width="780" height="1688" loading="lazy" alt="Plano del salón en la pantalla de un celular">
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="env">
+  <div class="tit">
+   <h2>En camino</h2>
+   <p>Estas funciones están en desarrollo. Hoy no están disponibles; te avisaremos cuando lo estén.</p>
+  </div>
+  <div class="prox">
+   <div class="f"><span class="chip">Próximamente</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div><h3>Facturación electrónica DIAN</h3><p>Factura electrónica y documento equivalente electrónico POS a través de un proveedor tecnológico autorizado.</p></div>
+   <div class="f"><span class="chip">Próximamente</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M4 13h9l2-6h3"/></svg></div><h3>Domicilios</h3><p>Pedidos que llegan desde plataformas de domicilios y control de ventas por domicilio.</p></div>
+   <div class="f"><span class="chip">Próximamente</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><h3>Dividir la cuenta</h3><p>Repartir una cuenta entre varios comensales, cada uno con su propio pago.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="precios" class="gris">
+ <div class="env">
+  <div class="tit">
+   <h2>Precios claros, mes a mes</h2>
+   <p>Los dos planes incluyen 5 días de prueba gratis. Al terminar la prueba eliges tu plan para seguir usando el sistema.</p>
+  </div>
+  <div class="planes">
+   <div class="plan">
+    <h3>Esencial</h3>
+    <p class="para">Para el local que empieza a organizarse.</p>
+    <div class="precio">$59.900 <small>/ mes</small></div>
+    <ul>
+     <li>Hasta 5 usuarios</li>
+     <li>Hasta 3 dispositivos a la vez</li>
+     <li>Mesas y zonas sin límite</li>
+     <li>Pedidos, caja, inventario, compras y gastos</li>
+     <li>Pantalla de comandas</li>
+     <li>Clientes, puntos, créditos y promociones</li>
+     <li>Estadísticas y copias de seguridad</li>
+     <li>Soporte por WhatsApp</li>
+    </ul>
+    <a class="btn btn-s" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas%20de%20Gastrobar%20POS%20System%20(plan%20Esencial)">Empezar prueba gratis</a>
+   </div>
+   <div class="plan dest">
+    <h3>Pro</h3>
+    <p class="para">Para el negocio con equipo completo y alto movimiento.</p>
+    <div class="precio">$109.900 <small>/ mes</small></div>
+    <ul>
+     <li>Usuarios sin límite</li>
+     <li>Dispositivos sin límite</li>
+     <li>Todo lo del plan Esencial</li>
+     <li>Cabina de música con pantalla para el público</li>
+     <li>Soporte prioritario por WhatsApp</li>
+     <li>Acompañamiento para cargar tu carta y tus mesas</li>
+    </ul>
+    <a class="btn btn-p" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas%20de%20Gastrobar%20POS%20System%20(plan%20Pro)">Empezar prueba gratis</a>
+   </div>
+  </div>
+  <p class="letra">Precios en pesos colombianos. Pago mensual, sin contrato de permanencia; puedes cancelar cuando quieras.</p>
+ </div>
+</section>
+
+<section>
+ <div class="env">
+  <div class="tit"><h2>Empieza hoy en tres pasos</h2></div>
+  <div class="pasos">
+   <div class="paso"><h3>Pide tu prueba</h3><p>Escríbenos por WhatsApp con el nombre de tu negocio y te activamos la prueba gratis de 5 días.</p></div>
+   <div class="paso"><h3>Configura tu local</h3><p>Crea el administrador, tus zonas, mesas y la carta con precios. Después crea a tu equipo con sus permisos.</p></div>
+   <div class="paso"><h3>Empieza a vender</h3><p>Abre el sistema en la caja, en los celulares y en la pantalla de cocina, y atiende tu primera mesa.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" class="gris">
+ <div class="env">
+  <div class="tit"><h2>Preguntas frecuentes</h2></div>
+  <div class="faq">
+   <details><summary>¿Tengo que instalar algo?</summary><p>No. Gastrobar POS System funciona en el navegador del computador, la tableta o el celular. Solo necesitas conexión a internet.</p></details>
+   <details><summary>¿Emite factura electrónica ante la DIAN?</summary><p>Todavía no. La facturación electrónica y el documento equivalente electrónico POS están en desarrollo. Si tu negocio ya está obligado a facturar electrónicamente, por ahora debes hacerlo con tu proveedor actual.</p></details>
+   <details><summary>¿Qué pasa cuando terminan los 5 días de prueba?</summary><p>Eliges el plan Esencial o el plan Pro y pagas el primer mes. Si decides no continuar, puedes descargar una copia completa de tu información antes de irte.</p></details>
+   <details><summary>¿Puedo cambiar de plan o cancelar?</summary><p>Sí. El pago es mes a mes, sin permanencia. Puedes pasar de un plan a otro o cancelar cuando quieras.</p></details>
+   <details><summary>¿Cuántas personas pueden usarlo al tiempo?</summary><p>En el plan Esencial, hasta 5 usuarios y 3 dispositivos a la vez. En el plan Pro, sin límite. Cada persona entra con su propio usuario y solo ve lo que su rol le permite.</p></details>
+   <details><summary>¿Quién puede ver la información de mi negocio?</summary><p>Solo las personas a las que tú les crees un usuario. La información de cada negocio se guarda por separado y las contraseñas se almacenan cifradas. </p></details>
+   <details><summary>¿Puedo sacar mi información?</summary><p>Sí. Desde el sistema descargas una copia completa cuando quieras, y las estadísticas se exportan en formato CSV para abrirlas en Excel.</p></details>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="env">
+  <div class="cierre">
+   <h2>Prueba Gastrobar POS System en tu local</h2>
+   <p>5 días gratis, sin tarjeta y sin permanencia.</p>
+   <div class="acc" style="justify-content:center">
+    <a class="btn btn-p" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20la%20prueba%20gratis%20de%205%20d%C3%ADas%20de%20Gastrobar%20POS%20System">Pedir mi prueba gratis</a>
+    <a class="btn btn-s" href="https://wa.me/573166982472?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Gastrobar%20POS%20System">Hablar por WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="pie">
+ <div class="env">
+  <span>© 2026 Gastrobar POS System</span>
+  <nav aria-label="Legal">
+   <a href="/gastrobarpossystem/">Ingresar al sistema</a>
+   <a href="https://wa.me/573166982472">WhatsApp 316 698 2472</a>
+  </nav>
+ </div>
+</footer>
+</body>
+</html>
