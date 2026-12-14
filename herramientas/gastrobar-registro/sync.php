@@ -79,26 +79,17 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
         return $r;
     };
     $usuariosDe = function ($reg) { $u = json_decode($reg['datos']['gastrobar-pos-usuarios'] ?? '[]', true); return is_array($u) ? $u : []; };
-    $ventas = function ($reg, $dias) {
-        $fs = json_decode($reg['datos']['gastrobar-pos-facturas'] ?? '[]', true); $desde = time() - $dias * 86400; $n = 0; $t = 0; $porDia = [];
-        if (is_array($fs)) foreach ($fs as $f) {
-            if (!is_array($f) || empty($f['fecha'])) continue; $ts = strtotime($f['fecha']); if ($ts === false || $ts < $desde) continue;
-            if (!empty($f['anulada']) || !empty($f['anulado'])) continue;
-            $v = (float)($f['total'] ?? 0); $n++; $t += $v; $d = date('Y-m-d', $ts); $porDia[$d] = ($porDia[$d] ?? 0) + $v;
-        }
-        ksort($porDia); return ['n' => $n, 'total' => round($t), 'por_dia' => $porDia];
-    };
-    $ficha = function ($nid, $reg) use ($usuariosDe, $ventas) {
+    $ficha = function ($nid, $reg) use ($usuariosDe) {
         $c = $reg['cuenta'] ?? null; $rc = resumen_cuenta($reg); $us = $usuariosDe($reg);
         $cfg = json_decode($reg['datos']['gastrobar-pos-config'] ?? '{}', true);
         $nombre = is_array($c) && !empty($c['nombre']) ? $c['nombre'] : (is_array($cfg) ? (string)($cfg['emisor']['nombreComercial'] ?? '') : '');
-        $v30 = $ventas($reg, 30); $prin = null; foreach ($us as $u) if (!empty($u['esPrincipal'])) { $prin = $u; break; }
+        $prin = null; foreach ($us as $u) if (!empty($u['esPrincipal'])) { $prin = $u; break; }
         return ['id' => $nid, 'negocio' => $reg['negocio'] ?? '', 'nombre' => $nombre, 'contacto' => (string)($prin['nombre'] ?? ''), 'correo' => is_array($c) && !empty($c['correo']) ? $c['correo'] : (string)($prin['correo'] ?? ''),
                 'telefono' => is_array($c) ? ($c['telefono'] ?? '') : '', 'plan' => $rc['plan'] ?? null,
                 'estado' => $rc ? $rc['estado'] : 'anterior', 'vence' => $rc['vence'] ?? null, 'dias' => $rc['dias'] ?? null,
                 'creado' => is_array($c) && !empty($c['creado']) ? gmdate('c', (int)$c['creado']) : null, 'ultima_sync' => $reg['fecha'] ?? null,
                 'usuarios' => count(array_filter($us, fn($u) => !empty($u['activo']))), 'dispositivos' => count($reg['tokens'] ?? []),
-                'ventas_30' => $v30['total'], 'ventas_30_n' => $v30['n'], 'pagado_total' => array_sum(array_map(fn($p) => (int)($p['monto'] ?? 0), is_array($c) ? ($c['pagos'] ?? []) : []))];
+                'tipo_documento' => is_array($c) ? ($c['tipo_documento'] ?? '') : '', 'documento' => is_array($c) ? ($c['documento'] ?? '') : '', 'correo_verificado' => is_array($c) ? ($c['correo_verificado'] ?? '') : '', 'pagado_total' => array_sum(array_map(fn($p) => (int)($p['monto'] ?? 0), is_array($c) ? ($c['pagos'] ?? []) : []))];
     };
 
     if ($a === 'panel_resumen' || $a === 'panel_negocios' || $a === 'panel_seguimiento' || $a === 'panel_pagos') {
@@ -156,8 +147,8 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
               'bloqueado' => !empty($u['bloqueadoHasta']) && ($u['bloqueadoHasta'] / 1000) > time(), 'permisos' => is_array($u['permisos'] ?? null) ? count($u['permisos']) : 0], $usuariosDe($reg));
         $n = fn($k) => count((array)json_decode($reg['datos'][$k] ?? '[]', true));
         salir(['ok' => true, 'ficha' => $ficha($nid, $reg), 'cuenta' => $reg['cuenta'] ?? null, 'aceptacion' => $reg['aceptacion'] ?? null,
-               'usuarios' => $us, 'ventas' => $ventas($reg, 30), 'ventas_total' => $ventas($reg, 3650)['total'],
-               'conteos' => ['productos' => $n('gastrobar-pos-productos'), 'mesas' => $n('gastrobar-pos-mesas'), 'clientes' => $n('gastrobar-pos-clientes'), 'documentos' => $n('gastrobar-pos-facturas')],
+               'usuarios' => $us,
+               'conteos' => ['productos' => $n('gastrobar-pos-productos'), 'mesas' => $n('gastrobar-pos-mesas')],
                'notas' => array_reverse($reg['notas_admin'] ?? []), 'bitacora' => array_reverse(array_slice($reg['bitacora_admin'] ?? [], -30)), 'version' => $reg['version'] ?? 0]);
     }
     if ($a === 'panel_copia') salir(['ok' => true, 'copia' => ['negocio' => $reg['negocio'] ?? '', 'fecha' => $reg['fecha'] ?? '', 'version' => $reg['version'] ?? 0, 'datos' => $reg['datos'] ?? []]]);
@@ -216,6 +207,58 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
     salir(['ok' => false, 'error' => 'accion'], 400);
 }
 
+/* =====================================================================
+   REGISTRO: verificación del correo con código (acciones reg_codigo y reg_validar)
+   El código de 6 dígitos vence en 15 minutos y permite 5 intentos. Al validarlo se entrega
+   una «ficha» de un solo uso (30 minutos) que «crear» exige junto con el mismo correo.
+   ===================================================================== */
+if ($a === 'reg_codigo' || $a === 'reg_validar') {
+    $dir = carpeta(); $vf = $dir . '/verificaciones.json';
+    $lk = @fopen($dir . '/verificaciones.lock', 'c'); if ($lk) flock($lk, LOCK_EX);
+    $V = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : [];
+    $ahora = time(); $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    foreach ($V['c'] ?? [] as $k => $x) if (($x['exp'] ?? 0) < $ahora - 3600) unset($V['c'][$k]);           // limpieza
+    foreach ($V['ip'] ?? [] as $k => $l) { $V['ip'][$k] = array_values(array_filter($l, fn($t) => $t > $ahora - 3600)); if (!$V['ip'][$k]) unset($V['ip'][$k]); }
+    $guardarV = function () use (&$V, $vf) { file_put_contents($vf, json_encode($V), LOCK_EX); };
+    $correo = strtolower(trim((string)($in['correo'] ?? '')));
+    if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 80) salir(['ok' => false, 'error' => 'correo'], 400);
+    $kc = hash('sha256', $correo);
+
+    if ($a === 'reg_codigo') {
+        if (count($V['ip'][$ip] ?? []) >= 6) { $guardarV(); salir(['ok' => false, 'error' => 'muchos'], 429); }
+        $prev = $V['c'][$kc] ?? null;
+        if ($prev && ($prev['enviado'] ?? 0) > $ahora - 60) salir(['ok' => false, 'error' => 'espera', 'segundos' => 60 - ($ahora - (int)$prev['enviado'])], 429);
+        $cm = json_decode((string)@file_get_contents($dir . '/correos.json'), true);
+        if (is_array($cm) && isset($cm[$correo])) salir(['ok' => false, 'error' => 'correo_usado'], 409);
+        $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $nombre = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($in['nombre'] ?? ''))), 0, 60);
+        $V['c'][$kc] = ['h' => hash('sha256', $codigo . '|' . $correo), 'exp' => $ahora + 900, 'intentos' => 0, 'enviado' => $ahora];
+        $V['ip'][$ip][] = $ahora; $guardarV();
+        $html = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#0F1B2D">'
+              . '<h2 style="color:#0B2545">Verifica tu correo</h2>'
+              . '<p>Hola' . ($nombre !== '' ? ', estás creando la cuenta de <b>' . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . '</b> en Gastrobar POS System' : '') . '.</p>'
+              . '<p>Tu código de verificación es:</p>'
+              . '<p style="font-size:32px;font-weight:bold;letter-spacing:6px;background:#E6EFFD;color:#1859C4;padding:14px 18px;border-radius:10px;text-align:center">' . $codigo . '</p>'
+              . '<p>Escríbelo en la pantalla de registro. Vence en 15 minutos.</p>'
+              . '<p style="color:#566175;font-size:13px">Si no fuiste tú, ignora este correo: sin el código no se crea ninguna cuenta.</p>'
+              . '<p style="color:#566175;font-size:13px">Gastrobar POS System · AVILA SYSTEM S.A.S.</p></div>';
+        $txt = "Tu código de verificación de Gastrobar POS System es: $codigo\nVence en 15 minutos. Si no fuiste tú, ignora este correo.";
+        $enviado = enviar_correo_gb($correo, 'Tu código de verificación: ' . $codigo, $html, $txt);
+        if (!$enviado) { unset($V['c'][$kc]); $guardarV(); salir(['ok' => false, 'error' => 'envio'], 502); }
+        salir(['ok' => true, 'vence' => 900]);
+    }
+    // reg_validar
+    $x = $V['c'][$kc] ?? null;
+    if (!$x || ($x['exp'] ?? 0) < $ahora) salir(['ok' => false, 'error' => 'codigo_vencido'], 400);
+    if (($x['intentos'] ?? 0) >= 5) salir(['ok' => false, 'error' => 'codigo_intentos'], 429);
+    $codigo = preg_replace('/\D/', '', (string)($in['codigo'] ?? ''));
+    if (!hash_equals((string)$x['h'], hash('sha256', $codigo . '|' . $correo))) { $V['c'][$kc]['intentos'] = ($x['intentos'] ?? 0) + 1; $guardarV(); usleep(400000); salir(['ok' => false, 'error' => 'codigo', 'quedan' => 5 - $V['c'][$kc]['intentos']], 400); }
+    $ficha = bin2hex(random_bytes(24));
+    $V['c'][$kc] = ['ficha' => hash('sha256', $ficha), 'exp' => $ahora + 1800, 'verificado' => gmdate('c'), 'intentos' => 0];
+    $guardarV();
+    salir(['ok' => true, 'ficha' => $ficha]);
+}
+
 $id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';
 if (in_array($a, ['entrar', 'entrar_google', 'google_config', 'hay_negocio'], true)) $id = str_repeat('0', 32);                       // el ingreso usa nombre de negocio, no id
 if (in_array($a, ['entrar', 'entrar_google', 'google_config', 'hay_negocio'], true)) $clave = str_repeat('0', 64);
@@ -258,6 +301,18 @@ function nuevo_token(&$reg) {                             // un token por dispos
     $token = bin2hex(random_bytes(32)); $n = tope_dispositivos($reg) ?: 30;
     $reg['tokens'] = array_slice(array_merge($reg['tokens'] ?? [], [hash('sha256', 'gastrobar-sync' . $token)]), -$n);
     return $token;
+}
+
+/* Envío de correo del registro: usa el mismo buzón SMTP del sitio (envios@), con el nombre Gastrobar POS System */
+function enviar_correo_gb($to, $asunto, $html, $txt) {
+    $log = getenv('GASTROBAR_MAIL_LOG');
+    if ($log) { @file_put_contents($log, json_encode(['to' => $to, 'asunto' => $asunto, 'txt' => $txt], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX); return true; }
+    $dr = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
+    $lib = ($dr !== '' ? $dr : dirname(__DIR__, 2)) . '/_correo.php'; if (!is_file($lib)) return false;
+    require_once $lib; if (!function_exists('ce_enviar')) return false;
+    $ce = getenv('CE_DATA_DIR') ?: (($dr !== '' ? dirname($dr) : dirname(__DIR__, 3)) . '/ce_data');
+    if (!is_file($ce . '/smtp.json') && is_file($dr . '/ce_data/smtp.json')) $ce = $dr . '/ce_data';
+    try { $r = ce_enviar($ce, $to, $asunto, $html, $txt, ['X-Nombre-Remitente' => 'Gastrobar POS System']); return !empty($r[0]); } catch (Throwable $e) { return false; }
 }
 
 function indice($dir) { $j = json_decode(@file_get_contents($dir . '/indice.json'), true); return is_array($j) ? $j : []; }
@@ -353,11 +408,17 @@ if ($a === 'crear') {
         if (!preg_match('/^3\d{9}$/', $tel)) salir(['ok' => false, 'error' => 'telefono'], 400);
         if (($rg['acepta_terminos'] ?? null) !== true || ($rg['acepta_privacidad'] ?? null) !== true) salir(['ok' => false, 'error' => 'aceptacion'], 400);
         if (!isset(PLANES[$plan]) || mb_strlen($nom) < 3 || mb_strlen($nom) > 60 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) salir(['ok' => false, 'error' => 'registro'], 400);
+        $tdoc = (string)($rg['tipo_documento'] ?? ''); $ndoc = preg_replace('/[^0-9-]/', '', (string)($rg['documento'] ?? ''));
+        if (!in_array($tdoc, ['NIT', 'CC', 'CE'], true) || !preg_match('/^\d{5,12}(-\d)?$/', $ndoc)) salir(['ok' => false, 'error' => 'documento'], 400);
+        $vf = $dir . '/verificaciones.json'; $lkv = @fopen($dir . '/verificaciones.lock', 'c'); if ($lkv) flock($lkv, LOCK_EX);
+        $VV = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : []; $kc = hash('sha256', $correo); $xv = $VV['c'][$kc] ?? null;
+        if (!$xv || empty($xv['ficha']) || ($xv['exp'] ?? 0) < time() || !hash_equals((string)$xv['ficha'], hash('sha256', (string)($rg['ficha'] ?? '')))) salir(['ok' => false, 'error' => 'sin_verificar'], 403);
+        $verificado = (string)($xv['verificado'] ?? '');
         $vt = substr((string)($rg['version_terminos'] ?? ''), 0, 20); $vp = substr((string)($rg['version_privacidad'] ?? ''), 0, 20);
         if ($vt === '' || $vp === '') salir(['ok' => false, 'error' => 'aceptacion'], 400);
         $ahora = time();
-        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'creado' => $ahora, 'prueba_hasta' => $ahora + DIAS_PRUEBA * 86400, 'pagado_hasta' => 0];
-        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'plan' => $plan,
+        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'correo_verificado' => $verificado, 'tipo_documento' => $tdoc, 'documento' => $ndoc, 'telefono' => $tel, 'creado' => $ahora, 'prueba_hasta' => $ahora + DIAS_PRUEBA * 86400, 'pagado_hasta' => 0];
+        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'correo_verificado' => $verificado, 'tipo_documento' => $tdoc, 'documento' => $ndoc, 'telefono' => $tel, 'plan' => $plan,
                    'terminos' => $vt, 'privacidad' => $vp, 'acepta_terminos' => true, 'acepta_privacidad' => true,
                    'ip' => (string)($_SERVER['REMOTE_ADDR'] ?? ''), 'agente' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)];
     } elseif (count(negocios($dir)) > 0) salir(['ok' => false, 'error' => 'registro_requerido'], 403);   // los negocios nuevos se crean desde el registro
@@ -370,6 +431,7 @@ if ($a === 'crear') {
     if ($cuenta) {
         if (supera_usuarios(['cuenta' => $cuenta], $in['datos'])) salir(['ok' => false, 'error' => 'limite_usuarios'], 409);
         $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;
+        $vf = $dir . '/verificaciones.json'; $VV = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : []; unset($VV['c'][hash('sha256', $cuenta['correo'])]); file_put_contents($vf, json_encode($VV), LOCK_EX);   // la ficha es de un solo uso
         @file_put_contents($dir . '/aceptaciones.log', json_encode($acepta, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);   // respaldo jurídico, fuera de la web
     }
     guardar($f, $reg); $idx[$slug] = $id; file_put_contents($dir . '/indice.json', json_encode($idx), LOCK_EX); registrar_correos($dir, $id, $in['datos']); recordar_google($dir, $in['datos']); salir(['ok' => true, 'version' => 1, 'fecha' => $reg['fecha'], 'negocio' => $slug, 'cuenta' => resumen_cuenta($reg)]);

@@ -207,20 +207,20 @@ async function verNegocios() {
     $("v-negocios").innerHTML = `
       <div class="titulo"><div><h1>Negocios</h1><p>${r.negocios.length} en total. Toca uno para ver su ficha.</p></div><button class="boton sec" id="csvNeg">Exportar a Excel (CSV)</button></div>
       <div class="filtros">
-        <input type="search" id="fTexto" placeholder="Buscar por negocio, contacto, correo o celular">
+        <input type="search" id="fTexto" placeholder="Buscar por negocio, contacto, correo, celular o documento">
         <select id="fEstado"><option value="">Todos los estados</option><option value="prueba">En prueba</option><option value="activo">Activos</option><option value="vencido">Vencidos</option><option value="anterior">Sin plan</option></select>
         <select id="fPlan"><option value="">Todos los planes</option><option value="esencial">Esencial</option><option value="pro">Pro</option></select>
       </div>
-      <div class="caja tabla-cont"><table><thead><tr><th>Negocio</th><th>Estado</th><th>Plan</th><th>Vence</th><th class="num">Usuarios</th><th class="num">Ventas 30 días</th><th>Registro</th></tr></thead><tbody id="tNeg"></tbody></table></div>`;
+      <div class="caja tabla-cont"><table><thead><tr><th>Negocio</th><th>Estado</th><th>Plan</th><th>Vence</th><th class="num">Usuarios</th><th>Documento</th><th>Registro</th></tr></thead><tbody id="tNeg"></tbody></table></div>`;
     const pintar = () => {
       const q = $("fTexto").value.toLowerCase().trim(), e = $("fEstado").value, p = $("fPlan").value;
-      const lista = cacheNegocios.filter((f) => (!e || f.estado === e) && (!p || f.plan === p) && (!q || [f.nombre, f.negocio, f.contacto, f.correo, f.telefono].join(" ").toLowerCase().includes(q)));
-      $("tNeg").innerHTML = lista.length ? lista.map((f) => `<tr class="click" data-nid="${f.id}"><td><b>${esc(f.nombre || "(sin nombre)")}</b><br><small style="color:var(--gris)">${esc(f.contacto)} · ${esc(f.correo || f.negocio)}</small></td><td>${chip(f.estado)}</td><td>${esc(PLAN[f.plan] || "—")}</td><td>${f.vence ? esc(fecha(f.vence)) + (f.dias !== null && f.estado !== "vencido" ? ` <small style="color:var(--gris)">(${f.dias} d)</small>` : "") : "—"}</td><td class="num">${f.usuarios}</td><td class="num">${pesos(f.ventas_30)}</td><td>${esc(fecha(f.creado))}</td></tr>`).join("") : `<tr><td colspan="7" class="vacio">No hay negocios con ese filtro.</td></tr>`;
+      const lista = cacheNegocios.filter((f) => (!e || f.estado === e) && (!p || f.plan === p) && (!q || [f.nombre, f.negocio, f.contacto, f.correo, f.telefono, f.documento].join(" ").toLowerCase().includes(q)));
+      $("tNeg").innerHTML = lista.length ? lista.map((f) => `<tr class="click" data-nid="${f.id}"><td><b>${esc(f.nombre || "(sin nombre)")}</b><br><small style="color:var(--gris)">${esc(f.contacto)} · ${esc(f.correo || f.negocio)}</small></td><td>${chip(f.estado)}</td><td>${esc(PLAN[f.plan] || "—")}</td><td>${f.vence ? esc(fecha(f.vence)) + (f.dias !== null && f.estado !== "vencido" ? ` <small style="color:var(--gris)">(${f.dias} d)</small>` : "") : "—"}</td><td class="num">${f.usuarios}</td><td>${esc(f.tipo_documento)} ${esc(f.documento)}</td><td>${esc(fecha(f.creado))}</td></tr>`).join("") : `<tr><td colspan="7" class="vacio">No hay negocios con ese filtro.</td></tr>`;
       enlazarFilas($("tNeg"));
     };
     ["fTexto", "fEstado", "fPlan"].forEach((id) => $(id).addEventListener("input", pintar));
-    $("csvNeg").addEventListener("click", () => csv("negocios-gastrobar.csv", ["Negocio", "Identificador", "Contacto", "Correo", "Celular", "Estado", "Plan", "Vence", "Usuarios", "Dispositivos", "Ventas 30 días", "Pagado total", "Registro"],
-      cacheNegocios.map((f) => [f.nombre, f.negocio, f.contacto, f.correo, f.telefono, ESTADO[f.estado], PLAN[f.plan] || "", f.vence ? fecha(f.vence) : "", f.usuarios, f.dispositivos, f.ventas_30, f.pagado_total, f.creado ? fecha(f.creado) : ""])));
+    $("csvNeg").addEventListener("click", () => csv("negocios-gastrobar.csv", ["Negocio", "Identificador", "Tipo documento", "Documento", "Contacto", "Correo", "Celular", "Estado", "Plan", "Vence", "Usuarios", "Dispositivos", "Pagado total", "Registro"],
+      cacheNegocios.map((f) => [f.nombre, f.negocio, f.tipo_documento, f.documento, f.contacto, f.correo, f.telefono, ESTADO[f.estado], PLAN[f.plan] || "", f.vence ? fecha(f.vence) : "", f.usuarios, f.dispositivos, f.pagado_total, f.creado ? fecha(f.creado) : ""])));
     pintar();
   } catch (e) { $("v-negocios").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
 }
@@ -304,13 +304,12 @@ async function abrirFicha(nid) {
           <div><span>Última sincronización</span><b>${esc(fechaHora(f.ultima_sync))}</b></div>
           <div><span>Usuarios activos</span><b>${f.usuarios}${f.plan === "esencial" ? " / 5" : ""}</b></div>
           <div><span>Dispositivos con sesión</span><b>${f.dispositivos}${f.plan === "esencial" ? " / 3" : ""}</b></div>
-          <div><span>Ventas 30 días</span><b>${pesos(r.ventas.total)}</b><small style="color:var(--gris)"> ${r.ventas.n} documentos</small></div>
-          <div><span>Ventas históricas</span><b>${pesos(r.ventas_total)}</b></div>
+          <div><span>Documento</span><b>${esc(f.tipo_documento || "—")} ${esc(f.documento)}</b></div>
+          <div><span>Correo verificado</span><b>${f.correo_verificado ? esc(fechaHora(f.correo_verificado)) : "—"}</b></div>
           <div><span>Carta y mesas</span><b>${r.conteos.productos} productos · ${r.conteos.mesas} mesas</b></div>
           <div><span>Pagado en total</span><b>${pesos(f.pagado_total)}</b></div>
         </div>
 
-        ${r.ventas.n ? `<div class="caja" style="margin-top:14px"><h2>Ventas por día (30 días)</h2>${barras(r.ventas.por_dia, pesos)}</div>` : ""}
 
         ${conCuenta ? `<div class="caja" style="margin-top:14px"><h2>Plan y pagos</h2>
           <form class="fila-acc" id="fPago">

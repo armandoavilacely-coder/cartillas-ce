@@ -131,5 +131,39 @@ una("""        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo
 una("""        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'plan' => $plan,""",
     """        $acepta = ['fecha' => gmdate('c', $ahora), 'negocio' => $slug, 'id' => $id, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'plan' => $plan,""")
 
+# 10) Verificación del correo por código (reg_codigo / reg_validar) y función de envío
+VERIF = open(__import__('os').path.join(__import__('os').path.dirname(__file__) or '.', 'verificacion_api.php'), encoding='utf8').read()
+una("\n$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';", VERIF + "\n$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';")
+una("function indice($dir) {", """/* Envío de correo del registro: usa el mismo buzón SMTP del sitio (envios@), con el nombre Gastrobar POS System */
+function enviar_correo_gb($to, $asunto, $html, $txt) {
+    $log = getenv('GASTROBAR_MAIL_LOG');
+    if ($log) { @file_put_contents($log, json_encode(['to' => $to, 'asunto' => $asunto, 'txt' => $txt], JSON_UNESCAPED_UNICODE) . "\\n", FILE_APPEND | LOCK_EX); return true; }
+    $dr = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/');
+    $lib = ($dr !== '' ? $dr : dirname(__DIR__, 2)) . '/_correo.php'; if (!is_file($lib)) return false;
+    require_once $lib; if (!function_exists('ce_enviar')) return false;
+    $ce = getenv('CE_DATA_DIR') ?: (($dr !== '' ? dirname($dr) : dirname(__DIR__, 3)) . '/ce_data');
+    if (!is_file($ce . '/smtp.json') && is_file($dr . '/ce_data/smtp.json')) $ce = $dr . '/ce_data';
+    try { $r = ce_enviar($ce, $to, $asunto, $html, $txt, ['X-Nombre-Remitente' => 'Gastrobar POS System']); return !empty($r[0]); } catch (Throwable $e) { return false; }
+}
+
+function indice($dir) {""")
+
+# 11) Crear exige correo verificado (ficha) y documento (NIT o cédula)
+una("""        $vt = substr((string)($rg['version_terminos'] ?? ''), 0, 20); $vp = substr((string)($rg['version_privacidad'] ?? ''), 0, 20);""",
+    """        $tdoc = (string)($rg['tipo_documento'] ?? ''); $ndoc = preg_replace('/[^0-9-]/', '', (string)($rg['documento'] ?? ''));
+        if (!in_array($tdoc, ['NIT', 'CC', 'CE'], true) || !preg_match('/^\\d{5,12}(-\\d)?$/', $ndoc)) salir(['ok' => false, 'error' => 'documento'], 400);
+        $vf = $dir . '/verificaciones.json'; $lkv = @fopen($dir . '/verificaciones.lock', 'c'); if ($lkv) flock($lkv, LOCK_EX);
+        $VV = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : []; $kc = hash('sha256', $correo); $xv = $VV['c'][$kc] ?? null;
+        if (!$xv || empty($xv['ficha']) || ($xv['exp'] ?? 0) < time() || !hash_equals((string)$xv['ficha'], hash('sha256', (string)($rg['ficha'] ?? '')))) salir(['ok' => false, 'error' => 'sin_verificar'], 403);
+        $verificado = (string)($xv['verificado'] ?? '');
+        $vt = substr((string)($rg['version_terminos'] ?? ''), 0, 20); $vp = substr((string)($rg['version_privacidad'] ?? ''), 0, 20);""")
+una("""        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'creado' => $ahora,""",
+    """        $cuenta = ['plan' => $plan, 'nombre' => $nom, 'correo' => $correo, 'correo_verificado' => $verificado, 'tipo_documento' => $tdoc, 'documento' => $ndoc, 'telefono' => $tel, 'creado' => $ahora,""")
+una("""'nombre' => $nom, 'correo' => $correo, 'telefono' => $tel, 'plan' => $plan,""",
+    """'nombre' => $nom, 'correo' => $correo, 'correo_verificado' => $verificado, 'tipo_documento' => $tdoc, 'documento' => $ndoc, 'telefono' => $tel, 'plan' => $plan,""")
+una("""        $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;""",
+    """        $reg['cuenta'] = $cuenta; $reg['aceptacion'] = $acepta;
+        $vf = $dir . '/verificaciones.json'; $VV = is_file($vf) ? (json_decode((string)@file_get_contents($vf), true) ?: []) : []; unset($VV['c'][hash('sha256', $cuenta['correo'])]); file_put_contents($vf, json_encode($VV), LOCK_EX);   // la ficha es de un solo uso""")
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

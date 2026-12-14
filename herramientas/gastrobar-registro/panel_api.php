@@ -37,26 +37,17 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
         return $r;
     };
     $usuariosDe = function ($reg) { $u = json_decode($reg['datos']['gastrobar-pos-usuarios'] ?? '[]', true); return is_array($u) ? $u : []; };
-    $ventas = function ($reg, $dias) {
-        $fs = json_decode($reg['datos']['gastrobar-pos-facturas'] ?? '[]', true); $desde = time() - $dias * 86400; $n = 0; $t = 0; $porDia = [];
-        if (is_array($fs)) foreach ($fs as $f) {
-            if (!is_array($f) || empty($f['fecha'])) continue; $ts = strtotime($f['fecha']); if ($ts === false || $ts < $desde) continue;
-            if (!empty($f['anulada']) || !empty($f['anulado'])) continue;
-            $v = (float)($f['total'] ?? 0); $n++; $t += $v; $d = date('Y-m-d', $ts); $porDia[$d] = ($porDia[$d] ?? 0) + $v;
-        }
-        ksort($porDia); return ['n' => $n, 'total' => round($t), 'por_dia' => $porDia];
-    };
-    $ficha = function ($nid, $reg) use ($usuariosDe, $ventas) {
+    $ficha = function ($nid, $reg) use ($usuariosDe) {
         $c = $reg['cuenta'] ?? null; $rc = resumen_cuenta($reg); $us = $usuariosDe($reg);
         $cfg = json_decode($reg['datos']['gastrobar-pos-config'] ?? '{}', true);
         $nombre = is_array($c) && !empty($c['nombre']) ? $c['nombre'] : (is_array($cfg) ? (string)($cfg['emisor']['nombreComercial'] ?? '') : '');
-        $v30 = $ventas($reg, 30); $prin = null; foreach ($us as $u) if (!empty($u['esPrincipal'])) { $prin = $u; break; }
+        $prin = null; foreach ($us as $u) if (!empty($u['esPrincipal'])) { $prin = $u; break; }
         return ['id' => $nid, 'negocio' => $reg['negocio'] ?? '', 'nombre' => $nombre, 'contacto' => (string)($prin['nombre'] ?? ''), 'correo' => is_array($c) && !empty($c['correo']) ? $c['correo'] : (string)($prin['correo'] ?? ''),
                 'telefono' => is_array($c) ? ($c['telefono'] ?? '') : '', 'plan' => $rc['plan'] ?? null,
                 'estado' => $rc ? $rc['estado'] : 'anterior', 'vence' => $rc['vence'] ?? null, 'dias' => $rc['dias'] ?? null,
                 'creado' => is_array($c) && !empty($c['creado']) ? gmdate('c', (int)$c['creado']) : null, 'ultima_sync' => $reg['fecha'] ?? null,
                 'usuarios' => count(array_filter($us, fn($u) => !empty($u['activo']))), 'dispositivos' => count($reg['tokens'] ?? []),
-                'ventas_30' => $v30['total'], 'ventas_30_n' => $v30['n'], 'pagado_total' => array_sum(array_map(fn($p) => (int)($p['monto'] ?? 0), is_array($c) ? ($c['pagos'] ?? []) : []))];
+                'tipo_documento' => is_array($c) ? ($c['tipo_documento'] ?? '') : '', 'documento' => is_array($c) ? ($c['documento'] ?? '') : '', 'correo_verificado' => is_array($c) ? ($c['correo_verificado'] ?? '') : '', 'pagado_total' => array_sum(array_map(fn($p) => (int)($p['monto'] ?? 0), is_array($c) ? ($c['pagos'] ?? []) : []))];
     };
 
     if ($a === 'panel_resumen' || $a === 'panel_negocios' || $a === 'panel_seguimiento' || $a === 'panel_pagos') {
@@ -114,8 +105,8 @@ if (is_string($a) && strpos($a, 'panel_') === 0) {
               'bloqueado' => !empty($u['bloqueadoHasta']) && ($u['bloqueadoHasta'] / 1000) > time(), 'permisos' => is_array($u['permisos'] ?? null) ? count($u['permisos']) : 0], $usuariosDe($reg));
         $n = fn($k) => count((array)json_decode($reg['datos'][$k] ?? '[]', true));
         salir(['ok' => true, 'ficha' => $ficha($nid, $reg), 'cuenta' => $reg['cuenta'] ?? null, 'aceptacion' => $reg['aceptacion'] ?? null,
-               'usuarios' => $us, 'ventas' => $ventas($reg, 30), 'ventas_total' => $ventas($reg, 3650)['total'],
-               'conteos' => ['productos' => $n('gastrobar-pos-productos'), 'mesas' => $n('gastrobar-pos-mesas'), 'clientes' => $n('gastrobar-pos-clientes'), 'documentos' => $n('gastrobar-pos-facturas')],
+               'usuarios' => $us,
+               'conteos' => ['productos' => $n('gastrobar-pos-productos'), 'mesas' => $n('gastrobar-pos-mesas')],
                'notas' => array_reverse($reg['notas_admin'] ?? []), 'bitacora' => array_reverse(array_slice($reg['bitacora_admin'] ?? [], -30)), 'version' => $reg['version'] ?? 0]);
     }
     if ($a === 'panel_copia') salir(['ok' => true, 'copia' => ['negocio' => $reg['negocio'] ?? '', 'fecha' => $reg['fecha'] ?? '', 'version' => $reg['version'] ?? 0, 'datos' => $reg['datos'] ?? []]]);

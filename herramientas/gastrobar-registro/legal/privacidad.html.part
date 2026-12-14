@@ -1,5 +1,5 @@
 <h1>Política de tratamiento de datos personales de Gastrobar POS System</h1>
-<p class="vig">Versión 2026-12-14. Vigente desde el 14 de diciembre de 2026.</p>
+<p class="vig">Versión 2026-12-14.2. Vigente desde el 14 de diciembre de 2026.</p>
 
 <p>Esta política se expide en cumplimiento de la Ley 1581 de 2012 y del Decreto 1074 de 2015 (que compila el Decreto 1377 de 2013), y explica cómo se tratan los datos personales en Gastrobar POS System.</p>
 
@@ -12,7 +12,7 @@
 
 <h2>1. Qué datos se recogen</h2>
 <ul>
-<li><b>Del registro:</b> nombre del negocio, nombre, correo, celular y usuario del administrador principal, plan elegido, y el registro de aceptación de los términos y de esta política (fecha, versión, dirección IP y navegador).</li>
+<li><b>Del registro:</b> nombre del negocio, tipo y número de documento (NIT o cédula), nombre, correo electrónico, número de WhatsApp y usuario del administrador principal, y la constancia de verificación del correo, plan elegido, y el registro de aceptación de los términos y de esta política (fecha, versión, dirección IP y navegador).</li>
 <li><b>De los usuarios del negocio:</b> nombre, usuario, correo si se entrega, permisos y la contraseña guardada cifrada (nunca en texto legible).</li>
 <li><b>Del uso del sistema:</b> la información de operación del negocio (productos, mesas, pedidos, ventas, inventario, compras, gastos) y registros técnicos de sincronización y de sesiones de los dispositivos.</li>
 <li><b>De los clientes del negocio</b>, cuando el negocio decide registrarlos: nombre, identificación, teléfono, correo, dirección, puntos y créditos.</li>
@@ -20,7 +20,7 @@
 
 <h2>2. Para qué se usan</h2>
 <ul>
-<li>Crear y administrar la cuenta del negocio, permitir el ingreso de sus usuarios y sincronizar la información entre sus dispositivos.</li>
+<li>Verificar que el correo pertenece a quien registra el negocio, crear y administrar la cuenta, permitir el ingreso de sus usuarios y sincronizar la información entre sus dispositivos.</li>
 <li>Controlar la prueba gratis, el plan contratado, los pagos y los límites de cada plan.</li>
 <li>Prestar soporte, rescatar cuentas bloqueadas o con contraseña olvidada y atender peticiones, quejas y reclamos.</li>
 <li>Enviar avisos sobre el servicio por correo o WhatsApp (fin de la prueba, vencimientos, pagos, cambios de precio, de términos o de esta política).</li>
