@@ -21,6 +21,28 @@ una('''          <h1>Usuarios y permisos</h1>''',
     '''          <h1>Usuarios y permisos</h1>
           <p class="aviso-permiso" id="avisoSinCorreoUsuarios" hidden></p>''')
 
+# Los negocios solo se crean con el registro (5 días gratis) o la compra: un dispositivo nuevo siempre pide entrar
+una("""  if (h && h.existe) { $("notaNegocioExistente").hidden = false; mostrarPaso("formIngreso"); }
+  else { $("notaNegocioExistente").hidden = true; mostrarPaso("formPrimerUso"); }
+}
+$("verPrimerUso").addEventListener("click", (e) => { e.preventDefault(); mostrarPaso("formPrimerUso"); });""",
+"""  $("notaNegocioExistente").hidden = false; mostrarPaso("formIngreso");   // nunca se crea un administrador suelto: el negocio nace en «Crea tu cuenta con 5 días gratis» o al comprar
+}
+$("verPrimerUso").addEventListener("click", (e) => { e.preventDefault(); location.hash = "registro"; });""")
+una("""  const h = await Promise.race([hayNegocioServidor(), new Promise((r) => setTimeout(() => r(null), 2500))]);
+  $("notaNegocioExistente").hidden = false;""", """  $("notaNegocioExistente").hidden = false;""")
+una("""<p class="ayuda" id="notaNegocioExistente" hidden>Tu negocio ya está en línea. Ingresa con tu usuario y contraseña y se trae todo a este dispositivo. <a href="#" id="verPrimerUso">Crear un negocio nuevo</a></p>""",
+    """<p class="ayuda" id="notaNegocioExistente" hidden>Entra con tu correo y tu contraseña y se trae todo tu negocio a este dispositivo. ¿Aún no tienes cuenta? <a href="#registro" id="verPrimerUso">Crea tu negocio con 5 días gratis</a></p>""")
+una("""    if ((r.productos > 0 || r.ventas > 0 || hayAdministrador()) && puede("gestionarUsuarios") && (r.productos > 0 || r.ventas > 0)) { if (await crearNegocioAuto()) mostrarAviso("Sincronización en línea activada"); }
+    return;""", """    return;   // ya no se crean negocios automáticamente desde un dispositivo""")
+
+# Entrar a /gastrobarpossystem/ sin negocio en este dispositivo lleva a la página de venta; «Ingresar» y «Crear negocio» de esa página sí abren el sistema
+una("""  <script>if(!/\\/$|\\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>""",
+    """  <script>if(!/\\/$|\\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+  <script>(function(){try{var q=location.search,h=location.hash,ls=localStorage,u=[];try{u=JSON.parse(ls.getItem("gastrobar-pos-usuarios")||"[]")}catch(e){}
+    var conNegocio=(Array.isArray(u)&&u.length)||ls.getItem("gastrobar-pos-sync");
+    if(!conNegocio&&!/[?&](entrar|registro|plan)=/.test(q)&&!/registro/.test(h))location.replace("/guias/gastrobar-pos-system");}catch(e){}})();</script>""")
+
 JS = r'''
 /* =========================================================
    Correo obligatorio: cada usuario entra con su correo y su contraseña (sin usuarios duplicados).

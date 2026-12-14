@@ -444,6 +444,7 @@ if ($a === 'crear') {
     if ($slug === '') $slug = 'n-' . substr($id, 0, 10);
     if (!preg_match('/^[a-z0-9-]{3,30}$/', $slug)) salir(['ok' => false, 'error' => 'nombre'], 400);
     $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;
+    if (!is_array($rg)) salir(['ok' => false, 'error' => 'registro_requerido'], 403);
     if (is_array($rg)) {                                   // registro desde «Crea tu negocio»: términos y política son obligatorios
         $plan = (string)($rg['plan'] ?? ''); $nom = trim(preg_replace('/\s+/u', ' ', (string)($rg['nombre'] ?? '')));
         $correo = strtolower(trim((string)($rg['correo'] ?? '')));

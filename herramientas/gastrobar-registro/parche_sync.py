@@ -242,5 +242,11 @@ una("""    if (correos_ajenos($dir, $id, $in['datos'])) salir(['ok' => false, 'e
 
 una("""    if (count($I[$ip] ?? []) >= 20) {""", """    if (count($I[$ip] ?? []) >= 40) {""")   # el ingreso con correo también pasa por aquí
 
+
+# 15) Un negocio solo nace con el registro (5 días gratis) o la compra: «crear» sin registro se rechaza
+una("""    $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;""",
+    """    $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;
+    if (!is_array($rg)) salir(['ok' => false, 'error' => 'registro_requerido'], 403);""")
+
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

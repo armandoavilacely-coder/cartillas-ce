@@ -1,3 +1,12 @@
+## 2026-12-14 (26) · Gastrobar POS: los negocios solo nacen con la prueba de 5 días o la compra, y /gastrobarpossystem abre la landing (php.pak y sitio.pak)
+- POR QUÉ: Ariel eliminó los negocios de prueba en el panel y, en el celular, el sistema le pidió «Crea el administrador principal» (creaba un negocio suelto). Pidió que un negocio solo se cree con la prueba de 5 días o al comprar, y que www.concursosdelestado.com/gastrobarpossystem lleve primero a la landing; desde ella «Ingresar» o «Crear negocio» entran al sistema.
+- QUÉ:
+  1. php.pak · sync.php (parche_sync.py bloque 15): «crear» sin datos de registro responde registro_requerido (403).
+  2. sitio.pak · gastrobarpossystem/index.html (insertar_correo.py): un dispositivo nuevo siempre muestra «Ingresar» (correo y contraseña) con el enlace «Crea tu negocio con 5 días gratis»; ya no se muestra «Crea el administrador principal» ni se crea el negocio automáticamente (crearNegocioAuto ya no se llama). Si el dispositivo no tiene negocio (sin usuarios ni sincronización) y la dirección no trae ?entrar=, ?registro=, ?plan= ni #registro, redirige a /guias/gastrobar-pos-system. Un dispositivo con negocio entra directo.
+  3. sitio.pak · guias/gastrobar-pos-system.html (herramientas/gastrobar-landing/): los dos botones «Ingresar» apuntan a /gastrobarpossystem/?entrar=1.
+- CÓMO: probado con PHP local y Chromium 390 px: sin negocio → landing; ?entrar=1 → Ingresar; registro de «Bar Uno»; después la misma dirección entra directo; un celular nuevo entra con el correo y trae el negocio; sin errores de JS. Firmas HMAC validadas; cambian sync.php, index.html y la landing.
+- NOTA: al eliminar un negocio en el panel, sus dispositivos se reinician (queda copia en gastrobar_datos/papelera).
+
 ## 2026-12-14 (25) · Gastrobar POS: entrar con un correo que está en dos negocios y sincronizar sin bloqueo por correos que el negocio ya tenía (php.pak y sitio.pak)
 - POR QUÉ: tras la entrada (24), Ariel no pudo entrar con el mesero y, al entrar con su correo, abría otro negocio. Su correo estaba en dos negocios: correos.json lo apuntaba al primero, y «subir» rechazaba (correo_usado) toda la sincronización de su negocio, así que el mesero nunca llegó al servidor.
 - QUÉ:
