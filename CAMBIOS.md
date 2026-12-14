@@ -1,3 +1,14 @@
+## 2026-12-13 (12) · Gastrobar POS: pedido por voz para meseros (sitio.pak)
+- POR QUÉ: Ariel pidió que el mesero pueda dictar desde el celular («mesa 5, 2 águilas, una póker, una costeña, una hamburguesa Monroe») y que el sistema lo anote en esa mesa, siempre con confirmación y con posibilidad de cambiarlo antes.
+- QUÉ (solo gastrobarpossystem/index.html):
+  1. Botón «Dictar pedido» en el plano del salón (en celular, botón flotante) y otro dentro de cada mesa, junto a «Hacer pedido». Solo con permiso tomarPedidos.
+  2. Reconocimiento de voz del navegador (SpeechRecognition, es-CO; Chrome Android y Safari iPhone, requiere internet y permiso de micrófono). Si no hay micrófono, se puede escribir el pedido.
+  3. Interpretación local, sin costo: mesa («mesa 5», «mesa cinco», «barra 2»), cantidades en número o palabra (un, una, unas, dos…), separadores (coma, «y»), productos de la carta por coincidencia aproximada (tildes, plurales, errores de una letra) y notas («sin cebolla», «con poco hielo») que van a la nota para cocina.
+  4. Ventana «Revisa y corrige el pedido»: cambiar mesa, producto, cantidad, quitar o agregar a mano y editar la nota; marca en amarillo lo dudoso o lo que supera el inventario; no deja seguir con productos sin elegir.
+  5. «Revisar y confirmar» abre la mesa con los productos en el carrito y la confirmación de siempre; solo al confirmar se anota, va a comandas y sale del inventario (mismo código de antes).
+- CÓMO: herramientas/gastrobar-voz/insertar.py aplica reemplazos exactos sobre el index.html publicado (entrada 11) e inserta voz.js al final del último script. Firma HMAC validada (anterior y nueva); 1 de 1.470 archivos cambia. Probado en Chromium con dictado simulado, 390 px y escritorio: «mesa 5, dos águilas…» quedó en Mesa 5 con la cantidad editada y la nota en comandas; «unas alitas con salsa aparte», mesa inexistente y producto ambiguo (Águila / Águila Light) se marcan para revisar. Sin errores de JS.
+- FALTA: probar el micrófono real en celulares (Android y iPhone) en el local. Opcional después: palabras alternativas por producto (p. ej. «monroe» → Hamburguesa Monroe) configurables en Productos. Mencionar en la política de datos que el dictado usa el reconocimiento de voz de Google o Apple.
+
 ## 2026-12-13 (11) · Gastrobar POS: sin «Joplin Gastrobar» como nombre comercial por defecto (sitio.pak)
 - POR QUÉ: para vender el sistema a negocios externos; cada negocio nuevo debe poner su propio nombre. El nombre del producto se queda como GASTROBAR POS SYSTEM (Ariel descartó «JANIS GastroBarPos»).
 - QUÉ: en gastrobarpossystem/index.html, la configuración por defecto del emisor pasa de nombreComercial: "Joplin Gastrobar" a nombreComercial: "". Único cambio. Los negocios ya creados conservan el nombre que tienen guardado. Copia en herramientas/gastrobar-sin-joplin/index.html.
