@@ -1,3 +1,12 @@
+## 2026-12-13 (16) · Gastrobar POS: en computador, «Tomar pedido» y «Cuenta de la mesa» en pestañas separadas (sitio.pak)
+- POR QUÉ: Ariel pidió dividir la ventana de la mesa entre tomar pedido y la cuenta, de forma intuitiva (antes, en computador, menú, pedido y cuenta salían juntos en tres columnas).
+- QUÉ (solo gastrobarpossystem/index.html, pantallas de 1001 px o más):
+  1. Dos pestañas grandes bajo el encabezado de la mesa: «Tomar pedido» (carta + pedido nuevo, con aviso naranja «N sin confirmar») y «Cuenta de la mesa» (consumo, descuentos, propina y cobro, centrada; muestra el total a pagar y cuántas líneas tiene).
+  2. Al abrir: mesa libre → Tomar pedido; mesa con consumo o de crédito → Cuenta. Quien solo pide ve Tomar pedido; quien solo cobra ve la Cuenta.
+  3. Al confirmar un pedido pasa sola a la Cuenta; en la Cuenta, botón «+ Agregar productos» vuelve a la carta.
+  4. Celular sin cambios (sigue Menú / Pedido / Cuenta).
+- CÓMO: herramientas/gastrobar-vistas-mesa/insertar_vistas.py sobre el index publicado (entrada 12); envuelve abrirMesa como ya hacía el código móvil; la lógica de pedidos y cobro no cambia. Probado en Chromium 1440 y 390 px: flujo libre → pedido → confirmar → cuenta → agregar → reabrir ocupada → cuenta, sin errores. Firma HMAC validada; 1 de 1.475 archivos cambia.
+
 ## 2026-12-13 (15) · Página de venta del Gastrobar movida a /guias/gastrobar-pos-system (sitio.pak)
 - POR QUÉ: la entrada (14) no quedó en vivo: el actualizador del servidor solo instala rutas de su lista fija y saltó gastrobar.html y gbpos/*.webp (en vivo daban 404), mientras sitemap.xml sí se actualizó y apuntaba a una página inexistente.
 - QUÉ: la página pasa a guias/gastrobar-pos-system.html (ruta permitida) y las imágenes a og-gastrobar-logo/salon/cuenta/movil.png en la raíz (patrón og-*.png permitido; PNG de 256 colores, 33 a 102 KB). Se quitan del paquete gastrobar.html y gbpos/. sitemap.xml apunta a /guias/gastrobar-pos-system. Mismo contenido de la entrada (14).
