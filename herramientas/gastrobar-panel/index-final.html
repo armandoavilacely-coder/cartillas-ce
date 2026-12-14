@@ -1159,7 +1159,27 @@ small,.tagc,.hp-tag,.chip,.ex,.qk,.eyebrow,.cp{font-size:13px!important}
 #ceCk .r{margin-top:8px;gap:8px;flex-wrap:nowrap}
 #ceCk button{flex:1 1 0;padding:0 8px;font-size:14px;min-height:44px}
 }
-</style></head>
+</style><style>
+@media (max-width: 640px) {
+  .aviso-cuenta { flex-wrap: nowrap; gap: 8px; padding: 6px 8px 6px 12px; margin: 0 0 8px; font-size: .78rem; line-height: 1.25; border-radius: 10px; }
+  .aviso-cuenta span { min-width: 0; }
+  .aviso-cuenta .boton { flex: none; min-height: 30px; padding: 0 10px; font-size: .78rem; border-radius: 8px; }
+  .aviso-cuenta .enlace { flex: none; font-size: 1.05rem; padding: 0 2px; }
+  #vista-vender .barra-herramientas { margin-bottom: 2px; }
+  #vista-vender .barra-herramientas h1 { font-size: 1.3rem; }
+  #vista-vender .barra-herramientas .ayuda { display: none; }
+  #vista-vender #resumenMesas { font-size: .86rem; line-height: 1.35; margin: 0 0 6px; color: var(--gris-texto); }
+  #vista-vender .leyenda { font-size: .74rem; margin: 0 0 10px; flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 10px; }
+  #vista-vender .leyenda::-webkit-scrollbar { display: none; }
+  #vista-vender .leyenda .punto { width: 10px; height: 10px; flex: none; }
+  #vista-vender .zona-cabecera { padding: 8px 12px; }
+  #vista-vender .plano-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 6px; padding: 18px 6px 104px; }
+  #vista-vender .plano-rejilla .mesa-circulo { width: 97px; height: 97px; }
+  #vista-vender .plano-rejilla .mesa-nombre { font-size: .92rem; }
+  #vista-vender .plano-rejilla .mesa-estado { font-size: .77rem; }
+}
+</style>
+</head>
 <body class="sin-sesion">
 
   <!-- ===================== PANTALLA DE ACCESO ===================== -->

@@ -43,6 +43,29 @@ una("""  <script>if(!/\\/$|\\.html$/.test(location.pathname))location.replace(lo
     var conNegocio=(Array.isArray(u)&&u.length)||ls.getItem("gastrobar-pos-sync");
     if(!conNegocio&&!/[?&](entrar|registro|plan)=/.test(q)&&!/registro/.test(h))location.replace("/guias/gastrobar-pos-system");}catch(e){}})();</script>""")
 
+# Celular: el plano del salón gana espacio (encabezado, resumen y leyenda compactos; el botón Dictar no tapa la última fila)
+una("""</head>""", """<style>
+@media (max-width: 640px) {
+  .aviso-cuenta { flex-wrap: nowrap; gap: 8px; padding: 6px 8px 6px 12px; margin: 0 0 8px; font-size: .78rem; line-height: 1.25; border-radius: 10px; }
+  .aviso-cuenta span { min-width: 0; }
+  .aviso-cuenta .boton { flex: none; min-height: 30px; padding: 0 10px; font-size: .78rem; border-radius: 8px; }
+  .aviso-cuenta .enlace { flex: none; font-size: 1.05rem; padding: 0 2px; }
+  #vista-vender .barra-herramientas { margin-bottom: 2px; }
+  #vista-vender .barra-herramientas h1 { font-size: 1.3rem; }
+  #vista-vender .barra-herramientas .ayuda { display: none; }
+  #vista-vender #resumenMesas { font-size: .86rem; line-height: 1.35; margin: 0 0 6px; color: var(--gris-texto); }
+  #vista-vender .leyenda { font-size: .74rem; margin: 0 0 10px; flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px 10px; }
+  #vista-vender .leyenda::-webkit-scrollbar { display: none; }
+  #vista-vender .leyenda .punto { width: 10px; height: 10px; flex: none; }
+  #vista-vender .zona-cabecera { padding: 8px 12px; }
+  #vista-vender .plano-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 6px; padding: 18px 6px 104px; }
+  #vista-vender .plano-rejilla .mesa-circulo { width: 97px; height: 97px; }
+  #vista-vender .plano-rejilla .mesa-nombre { font-size: .92rem; }
+  #vista-vender .plano-rejilla .mesa-estado { font-size: .77rem; }
+}
+</style>
+</head>""")
+
 JS = r'''
 /* =========================================================
    Correo obligatorio: cada usuario entra con su correo y su contraseña (sin usuarios duplicados).

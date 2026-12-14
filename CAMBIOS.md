@@ -1,3 +1,8 @@
+## 2026-12-14 (27) · Gastrobar POS: plano de mesas con más espacio en el celular (sitio.pak)
+- POR QUÉ: Ariel pidió más espacio para las mesas en el celular: el encabezado, el resumen, la leyenda y el letrero de la prueba gratis ocupaban media pantalla, y «Dictar pedido» tapaba la última fila.
+- QUÉ: gastrobarpossystem/index.html (insertar_correo.py), solo para pantallas de hasta 640 px: letrero de prueba gratis en una franja delgada (texto, «Activar mi plan» y × en una fila); sin la frase «Toca una mesa…»; título, resumen y leyenda más pequeños (leyenda en una línea, desliza si no cabe); mesas 3 por fila con más separación, círculo de 80 a 97 px (+10 % y otro +10 %, pedido por Ariel) y textos en la misma proporción; espacio abajo para que «Dictar pedido» no tape mesas. En computador no cambia nada.
+- CÓMO: maqueta en Chromium 390 px con 9 mesas aprobada por Ariel; sin errores de JS. Firma HMAC validada; solo cambia gastrobarpossystem/index.html.
+
 ## 2026-12-14 (26) · Gastrobar POS: los negocios solo nacen con la prueba de 5 días o la compra, y /gastrobarpossystem abre la landing (php.pak y sitio.pak)
 - POR QUÉ: Ariel eliminó los negocios de prueba en el panel y, en el celular, el sistema le pidió «Crea el administrador principal» (creaba un negocio suelto). Pidió que un negocio solo se cree con la prueba de 5 días o al comprar, y que www.concursosdelestado.com/gastrobarpossystem lleve primero a la landing; desde ella «Ingresar» o «Crear negocio» entran al sistema.
 - QUÉ:
