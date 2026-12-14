@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Panel · Gastrobar POS System</title>
+<link rel="stylesheet" href="/gastrobarpossystem/fuentes/fuentes.css">
+<link rel="canonical" href="https://www.concursosdelestado.com/guias/gastrobar-panel">
+<style>
+:root{--marino:#0B2545;--negro:#0F1B2D;--gris:#566175;--linea:#DDE3EC;--fondo:#F4F6F9;--acc:#1F6FEB;--acc-osc:#1859C4;--acc-suave:#E6EFFD;--verde:#0B8A5F;--verde-suave:#E3F6EE;--rojo:#D1344A;--rojo-suave:#FCE8EB;--ambar:#9A6700;--ambar-suave:#FFF4D6;--blanco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--negro);background:var(--fondo);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.2}
+button,input,select,textarea{font:inherit}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.boton:hover{background:var(--acc-osc)}
+.boton.sec{background:#fff;color:var(--negro);border-color:var(--linea)}.boton.sec:hover{border-color:var(--negro)}
+.boton.peligro{background:#fff;color:var(--rojo);border-color:#E9B3BC}
+.boton.wa{background:#1FA855}.boton.wa:hover{background:#178a45}
+.boton.chico{min-height:32px;padding:0 10px;font-size:13px}
+input,select,textarea{border:1px solid #C9D2E0;border-radius:8px;padding:8px 10px;background:#fff;min-height:40px}
+textarea{min-height:70px;width:100%}
+/* Acceso */
+.acceso{min-height:100vh;display:grid;place-items:center;padding:16px}
+[hidden]{display:none!important}
+.acceso form{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:28px;width:min(400px,100%);display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -24px rgba(11,37,69,.35)}
+.marca{display:flex;align-items:center;gap:10px}.marca b{font-family:Archivo,sans-serif;font-weight:800;font-size:20px}.marca b span{color:var(--acc)}.marca small{display:block;font-size:10px;letter-spacing:.3em;color:var(--gris);font-weight:600}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(145deg,#3B86F5,#1859C4);display:grid;place-items:center;color:#fff;font-weight:800;font-family:Archivo,sans-serif}
+.error{color:var(--rojo);font-weight:600;min-height:1.2em}
+/* App */
+header.top{background:var(--marino);color:#fff;position:sticky;top:0;z-index:10}
+header.top .env{display:flex;align-items:center;gap:16px;height:60px}
+header.top .marca b{color:#fff}header.top .marca small{color:#9FB3CF}
+nav.tabs{display:flex;gap:4px;margin-left:12px;overflow-x:auto}
+nav.tabs button{background:transparent;border:0;color:#C9D6EA;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:rgba(255,255,255,.14);color:#fff}
+.salir{margin-left:auto;color:#C9D6EA;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 12px;cursor:pointer}
+.env{max-width:1240px;margin:0 auto;padding:0 18px}
+main{padding:22px 0 60px}
+.titulo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.titulo h1{font-size:24px}.titulo p{color:var(--gris)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.kpi span{color:var(--gris);font-size:13px;font-weight:600}.kpi b{display:block;font-family:Archivo,sans-serif;font-size:28px;line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums}.kpi small{color:var(--gris)}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;margin-bottom:16px}
+.caja h2{font-size:17px;margin-bottom:10px}
+.dos{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.barras{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.barras i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.barras i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--negro);color:#fff;font-size:11px;font-style:normal;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.eje{display:flex;justify-content:space-between;color:var(--gris);font-size:12px;margin-top:4px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+th{color:var(--gris);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:#F7F9FC}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.e-prueba{background:var(--ambar-suave);color:#7A5200}.e-activo{background:var(--verde-suave);color:#0B6B4A}.e-vencido{background:var(--rojo-suave);color:#9B1C2E}.e-anterior{background:var(--acc-suave);color:var(--acc-osc)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filtros input{flex:1;min-width:200px}
+.tabla-cont{overflow-x:auto}
+.vacio{color:var(--gris);padding:18px 4px;text-align:center}
+.grupo{margin-bottom:18px}.grupo h2{display:flex;align-items:center;gap:8px}.grupo h2 .n{background:var(--fondo);border-radius:999px;padding:0 9px;font-size:13px}
+.tarjeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border:1px solid var(--linea);border-radius:12px;margin-bottom:8px;background:#fff}
+.tarjeta .info{flex:1;min-width:220px}.tarjeta .info b{display:block}.tarjeta .info small{color:var(--gris)}
+/* Ficha */
+.velo{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:20;display:flex;justify-content:flex-end}
+.velo[hidden]{display:none}
+.ficha{background:var(--fondo);width:min(760px,100%);height:100%;overflow-y:auto;box-shadow:-20px 0 40px rgba(0,0,0,.2)}
+.ficha-cab{background:#fff;border-bottom:1px solid var(--linea);padding:16px 18px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:flex-start}
+.ficha-cab h2{font-size:20px}.ficha-cab .meta{color:var(--gris);font-size:13px}
+.cerrar{margin-left:auto;background:transparent;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--gris)}
+.ficha-cuerpo{padding:16px 18px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.datos div{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 12px}.datos span{display:block;color:var(--gris);font-size:12px}.datos b{font-variant-numeric:tabular-nums}
+.fila-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.temp{font:700 20px ui-monospace,Consolas,monospace;background:#fff;border:2px dashed var(--acc);padding:8px 12px;border-radius:10px;display:inline-block;margin-top:6px;user-select:all}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;border-radius:10px;z-index:40;font-weight:600;max-width:90vw}
+.aviso[hidden]{display:none}
+.nota-item{border-left:3px solid var(--acc);padding:6px 10px;margin:8px 0;background:#fff;border-radius:0 8px 8px 0}.nota-item small{color:var(--gris);display:block}
+@media (max-width:820px){.dos{grid-template-columns:1fr}header.top .env{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}nav.tabs{order:3;width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="acceso" id="pantallaAcceso">
+  <form id="formAcceso" autocomplete="on">
+    <div class="marca"><span class="logo">G</span><span><b>Gastro<span>bar</span></b><small>POS SYSTEM · PANEL</small></span></div>
+    <h1 style="font-size:22px">Panel de administración</h1>
+    <p style="color:var(--gris)">Negocios, pagos y seguimiento de Gastrobar POS System.</p>
+    <label>Clave del panel<br><input type="password" id="clave" autocomplete="current-password" style="width:100%" required></label>
+    <p class="error" id="errorAcceso" role="alert"></p>
+    <button class="boton" type="submit" id="botonEntrar">Entrar</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="env">
+    <div class="marca"><span class="logo">G</span><span><b>Gastro<span>bar</span></b><small>PANEL</small></span></div>
+    <nav class="tabs" aria-label="Secciones">
+      <button data-tab="resumen" class="on">Resumen</button>
+      <button data-tab="negocios">Negocios</button>
+      <button data-tab="pagos">Pagos e ingresos</button>
+      <button data-tab="seguimiento">Seguimiento comercial</button>
+    </nav>
+    <button class="salir" id="salir">Salir</button>
+  </div></header>
+
+  <main class="env">
+    <section id="v-resumen"></section>
+    <section id="v-negocios" hidden></section>
+    <section id="v-pagos" hidden></section>
+    <section id="v-seguimiento" hidden></section>
+  </main>
+</div>
+
+<div class="velo" id="velo" hidden><div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo"></div></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script>
+"use strict";
+const API = "/gastrobarpossystem/api/sync.php";
+const WA_PROPIO = "573166982472";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pesos = (n) => "$ " + Math.round(Number(n) || 0).toLocaleString("es-CO");
+const fecha = (iso) => iso ? new Date(iso).toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const fechaHora = (iso) => iso ? new Date(iso).toLocaleString("es-CO", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+const PLAN = { esencial: "Esencial", pro: "Pro" };
+const ESTADO = { prueba: "En prueba", activo: "Activo", vencido: "Vencido", anterior: "Sin plan" };
+const chip = (e) => `<span class="chip e-${esc(e)}">${esc(ESTADO[e] || e)}</span>`;
+let token = sessionStorage.getItem("gbpanel") || "";
+let precios = { esencial: 59900, pro: 109900 };
+let cacheNegocios = [];
+
+function aviso(t) { const a = $("aviso"); a.textContent = t; a.hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(() => (a.hidden = true), 3200); }
+async function api(a, datos = {}) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a, token, ...datos }), cache: "no-store" });
+  let j = null; try { j = await r.json(); } catch {}
+  if (!j) throw new Error("El servidor no respondió (http " + r.status + ")");
+  if (j.error === "sesion") { salirPanel(); throw new Error("La sesión venció. Entra de nuevo."); }
+  return j;
+}
+
+/* ---------- Acceso ---------- */
+$("formAcceso").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("errorAcceso").textContent = ""; $("botonEntrar").disabled = true;
+  try {
+    const j = await api("panel_entrar", { clave: $("clave").value });
+    if (!j.ok) { $("errorAcceso").textContent = j.error === "bloqueado" ? "Demasiados intentos. Espera 15 minutos." : j.error === "panel_sin_clave" ? "El panel aún no tiene clave: créala en /admin/?gastrobar=1." : "Clave incorrecta."; return; }
+    token = j.token; sessionStorage.setItem("gbpanel", token); $("clave").value = ""; abrirApp();
+  } catch (err) { $("errorAcceso").textContent = err.message; }
+  finally { $("botonEntrar").disabled = false; }
+});
+function salirPanel() { if (token) fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "panel_salir", token }) }).catch(() => {}); token = ""; sessionStorage.removeItem("gbpanel"); $("app").hidden = true; $("pantallaAcceso").hidden = false; $("velo").hidden = true; }
+$("salir").addEventListener("click", salirPanel);
+function abrirApp() { $("pantallaAcceso").hidden = true; $("app").hidden = false; ir("resumen"); }
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => ir(b.dataset.tab)));
+function ir(tab) {
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  ["resumen", "negocios", "pagos", "seguimiento"].forEach((t) => ($("v-" + t).hidden = t !== tab));
+  ({ resumen: verResumen, negocios: verNegocios, pagos: verPagos, seguimiento: verSeguimiento })[tab]();
+}
+const cargando = (id) => ($(id).innerHTML = `<p class="vacio">Cargando…</p>`);
+
+function barras(obj, fmt = (v) => v) {
+  const ks = Object.keys(obj), max = Math.max(1, ...Object.values(obj));
+  return `<div class="barras">${ks.map((k) => `<i style="height:${Math.max(1.5, (obj[k] / max) * 100)}%" data-t="${esc(fecha(k + "T12:00:00"))}: ${esc(fmt(obj[k]))}"></i>`).join("")}</div>
+    <div class="eje"><span>${esc(fecha(ks[0] + "T12:00:00"))}</span><span>${esc(fecha(ks[ks.length - 1] + "T12:00:00"))}</span></div>`;
+}
+
+/* ---------- Resumen ---------- */
+async function verResumen() {
+  cargando("v-resumen");
+  try {
+    const r = await api("panel_resumen"); if (!r.ok) throw new Error(r.error);
+    precios = r.precios || precios; const c = r.cuentas;
+    const dif = r.ingresos_mes_anterior ? Math.round(100 * (r.ingresos_mes - r.ingresos_mes_anterior) / r.ingresos_mes_anterior) : null;
+    $("v-resumen").innerHTML = `
+      <div class="titulo"><div><h1>Resumen</h1><p>Cómo va Gastrobar POS System hoy.</p></div><button class="boton sec" onclick="verResumen()">Actualizar</button></div>
+      <div class="kpis">
+        <div class="kpi"><span>Negocios registrados</span><b>${c.total}</b><small>${c.anterior ? c.anterior + " sin plan (anteriores)" : "&nbsp;"}</small></div>
+        <div class="kpi"><span>En prueba</span><b>${c.prueba}</b><small>5 días gratis</small></div>
+        <div class="kpi"><span>Activos (pagando)</span><b>${c.activo}</b><small>Esencial ${r.por_plan.esencial || 0} · Pro ${r.por_plan.pro || 0}</small></div>
+        <div class="kpi"><span>Vencidos</span><b>${c.vencido}</b><small>Para recuperar</small></div>
+        <div class="kpi"><span>Ingreso mensual recurrente</span><b>${pesos(r.mrr)}</b><small>Activos × precio del plan</small></div>
+        <div class="kpi"><span>Ingresos de este mes</span><b>${pesos(r.ingresos_mes)}</b><small>${dif === null ? "Mes anterior: " + pesos(r.ingresos_mes_anterior) : (dif >= 0 ? "▲ " : "▼ ") + Math.abs(dif) + " % frente al mes anterior"}</small></div>
+        <div class="kpi"><span>Conversión prueba → pago</span><b>${r.conversion} %</b><small>Activos sobre registrados</small></div>
+      </div>
+      <div class="dos">
+        <div class="caja"><h2>Registros de los últimos 30 días</h2>${barras(r.registros_30, (v) => v + (v === 1 ? " registro" : " registros"))}</div>
+        <div class="caja"><h2>Vencen en los próximos 7 días</h2>${r.vencen_7.length ? `<table><tbody>${r.vencen_7.map((f) => `<tr class="click" data-nid="${f.id}"><td><b>${esc(f.nombre || f.negocio)}</b><br><small>${esc(PLAN[f.plan] || "")}</small></td><td>${chip(f.estado)}</td><td class="num">${f.dias <= 0 ? "hoy" : f.dias + " d"}</td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Nadie vence esta semana.</p>`}</div>
+      </div>
+      <div class="caja"><h2>Últimos pagos</h2>${tablaPagos(r.ultimos_pagos)}</div>`;
+    enlazarFilas($("v-resumen"));
+  } catch (e) { $("v-resumen").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Negocios ---------- */
+async function verNegocios() {
+  cargando("v-negocios");
+  try {
+    const r = await api("panel_negocios"); if (!r.ok) throw new Error(r.error);
+    cacheNegocios = r.negocios;
+    $("v-negocios").innerHTML = `
+      <div class="titulo"><div><h1>Negocios</h1><p>${r.negocios.length} en total. Toca uno para ver su ficha.</p></div><button class="boton sec" id="csvNeg">Exportar a Excel (CSV)</button></div>
+      <div class="filtros">
+        <input type="search" id="fTexto" placeholder="Buscar por negocio, contacto, correo, celular o documento">
+        <select id="fEstado"><option value="">Todos los estados</option><option value="prueba">En prueba</option><option value="activo">Activos</option><option value="vencido">Vencidos</option><option value="anterior">Sin plan</option></select>
+        <select id="fPlan"><option value="">Todos los planes</option><option value="esencial">Esencial</option><option value="pro">Pro</option></select>
+      </div>
+      <div class="caja tabla-cont"><table><thead><tr><th>Negocio</th><th>Estado</th><th>Plan</th><th>Vence</th><th class="num">Usuarios</th><th>Documento</th><th>Registro</th></tr></thead><tbody id="tNeg"></tbody></table></div>`;
+    const pintar = () => {
+      const q = $("fTexto").value.toLowerCase().trim(), e = $("fEstado").value, p = $("fPlan").value;
+      const lista = cacheNegocios.filter((f) => (!e || f.estado === e) && (!p || f.plan === p) && (!q || [f.nombre, f.negocio, f.contacto, f.correo, f.telefono, f.documento].join(" ").toLowerCase().includes(q)));
+      $("tNeg").innerHTML = lista.length ? lista.map((f) => `<tr class="click" data-nid="${f.id}"><td><b>${esc(f.nombre || "(sin nombre)")}</b><br><small style="color:var(--gris)">${esc(f.contacto)} · ${esc(f.correo || f.negocio)}</small></td><td>${chip(f.estado)}</td><td>${esc(PLAN[f.plan] || "—")}</td><td>${f.vence ? esc(fecha(f.vence)) + (f.dias !== null && f.estado !== "vencido" ? ` <small style="color:var(--gris)">(${f.dias} d)</small>` : "") : "—"}</td><td class="num">${f.usuarios}</td><td>${esc(f.tipo_documento)} ${esc(f.documento)}</td><td>${esc(fecha(f.creado))}</td></tr>`).join("") : `<tr><td colspan="7" class="vacio">No hay negocios con ese filtro.</td></tr>`;
+      enlazarFilas($("tNeg"));
+    };
+    ["fTexto", "fEstado", "fPlan"].forEach((id) => $(id).addEventListener("input", pintar));
+    $("csvNeg").addEventListener("click", () => csv("negocios-gastrobar.csv", ["Negocio", "Identificador", "Tipo documento", "Documento", "Contacto", "Correo", "Celular", "Estado", "Plan", "Vence", "Usuarios", "Dispositivos", "Pagado total", "Registro"],
+      cacheNegocios.map((f) => [f.nombre, f.negocio, f.tipo_documento, f.documento, f.contacto, f.correo, f.telefono, ESTADO[f.estado], PLAN[f.plan] || "", f.vence ? fecha(f.vence) : "", f.usuarios, f.dispositivos, f.pagado_total, f.creado ? fecha(f.creado) : ""])));
+    pintar();
+  } catch (e) { $("v-negocios").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Pagos ---------- */
+function tablaPagos(lista) {
+  return lista.length ? `<div class="tabla-cont"><table><thead><tr><th>Fecha</th><th>Negocio</th><th>Plan</th><th class="num">Días</th><th>Medio</th><th>Nota</th><th class="num">Monto</th></tr></thead><tbody>${lista.map((p) => `<tr class="click" data-nid="${p.id}"><td>${esc(fechaHora(p.fecha))}</td><td>${esc(p.nombre || p.negocio)}</td><td>${esc(PLAN[p.plan] || "")}</td><td class="num">${p.dias}</td><td>${esc(p.medio || "")}</td><td>${esc(p.nota || "")}</td><td class="num"><b>${pesos(p.monto)}</b></td></tr>`).join("")}</tbody></table></div>` : `<p class="vacio">Todavía no hay pagos registrados.</p>`;
+}
+async function verPagos() {
+  cargando("v-pagos");
+  try {
+    const r = await api("panel_pagos"); if (!r.ok) throw new Error(r.error);
+    const meses = Object.entries(r.por_mes); const total = r.pagos.reduce((s, p) => s + (Number(p.monto) || 0), 0);
+    $("v-pagos").innerHTML = `
+      <div class="titulo"><div><h1>Pagos e ingresos</h1><p>${r.pagos.length} pagos · total ${pesos(total)}</p></div><button class="boton sec" id="csvPag">Exportar a Excel (CSV)</button></div>
+      <div class="dos">
+        <div class="caja"><h2>Todos los pagos</h2>${tablaPagos(r.pagos)}</div>
+        <div class="caja"><h2>Ingresos por mes</h2>${meses.length ? `<table><tbody>${meses.map(([m, v]) => `<tr><td>${esc(new Date(m + "-15T12:00:00").toLocaleDateString("es-CO", { month: "long", year: "numeric" }))}</td><td class="num"><b>${pesos(v)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Sin ingresos todavía.</p>`}
+          <p style="color:var(--gris);font-size:13px;margin-top:10px">Los pagos se registran desde la ficha de cada negocio («Registrar pago»).</p></div>
+      </div>`;
+    $("csvPag").addEventListener("click", () => csv("pagos-gastrobar.csv", ["Fecha", "Negocio", "Identificador", "Plan", "Días", "Medio", "Nota", "Monto", "Acceso hasta"],
+      r.pagos.map((p) => [fechaHora(p.fecha), p.nombre, p.negocio, PLAN[p.plan] || "", p.dias, p.medio || "", p.nota || "", p.monto, p.hasta ? fecha(p.hasta) : ""])));
+    enlazarFilas($("v-pagos"));
+  } catch (e) { $("v-pagos").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Seguimiento comercial ---------- */
+function mensajeWa(tipo, f) {
+  const hola = `Hola${f.contacto ? " " + f.contacto.split(" ")[0] : ""}, te escribo de Gastrobar POS System.`;
+  const plan = PLAN[f.plan] || "Esencial", precio = pesos(precios[f.plan] || precios.esencial);
+  const t = {
+    prueba_vence: `${hola} Tu prueba gratis de ${f.nombre} ${f.dias <= 0 ? "termina hoy" : f.dias === 1 ? "termina mañana" : "termina en " + f.dias + " días"}. Para seguir usando el sistema sin perder nada de lo que ya cargaste, activa tu plan ${plan} por ${precio} al mes. ¿Te ayudo con el pago?`,
+    vencidos: `${hola} El acceso de ${f.nombre} está en pausa, pero tus datos siguen guardados. Al activar tu plan ${plan} (${precio} al mes) sigues exactamente donde ibas. ¿Quieres que te ayude a activarlo?`,
+    por_vencer: `${hola} Tu plan ${plan} de ${f.nombre} vence el ${fecha(f.vence)}. Para no tener interrupciones en tu caja, renueva por ${precio}. ¿Te envío los datos de pago?`,
+    nuevos: `${hola} Bienvenido. Vi que registraste ${f.nombre}. ¿Te ayudo a cargar tu carta y tus mesas para que empieces a vender hoy mismo?`
+  };
+  return t[tipo];
+}
+const enlaceWa = (tel, txt) => tel ? `https://wa.me/57${String(tel).replace(/\D/g, "").replace(/^57(?=\d{10}$)/, "")}?text=${encodeURIComponent(txt)}` : "";
+async function verSeguimiento() {
+  cargando("v-seguimiento");
+  try {
+    const r = await api("panel_seguimiento"); if (!r.ok) throw new Error(r.error);
+    const g = [["prueba_vence", "Pruebas que terminan en 2 días o menos", "Es el mejor momento para convertirlos en clientes."],
+               ["vencidos", "Vencidos (últimos 60 días)", "Recupéralos: sus datos siguen guardados."],
+               ["por_vencer", "Clientes activos que vencen en 5 días o menos", "Recuérdales renovar para que no se interrumpa su caja."],
+               ["nuevos", "Registros nuevos (últimos 3 días)", "Dales la bienvenida y ofrece ayuda para empezar."]];
+    $("v-seguimiento").innerHTML = `<div class="titulo"><div><h1>Seguimiento comercial</h1><p>Mensajes listos para enviar por WhatsApp desde tu número.</p></div><button class="boton sec" onclick="verSeguimiento()">Actualizar</button></div>` +
+      g.map(([k, tit, ayuda]) => `<div class="grupo"><h2>${tit} <span class="n">${r[k].length}</span></h2><p style="color:var(--gris);margin-bottom:8px">${ayuda}</p>${r[k].length ? r[k].map((f) => {
+        const txt = mensajeWa(k, f), wa = enlaceWa(f.telefono, txt);
+        return `<div class="tarjeta"><div class="info"><b>${esc(f.nombre)}</b><small>${esc(f.contacto)} · ${esc(f.telefono || "sin celular")} · ${esc(f.correo)} · ${chip(f.estado)} ${f.vence ? "vence " + esc(fecha(f.vence)) : ""}</small></div>
+          ${wa ? `<a class="boton wa chico" href="${esc(wa)}" target="_blank" rel="noopener">Escribir por WhatsApp</a>` : ""}
+          <button class="boton sec chico" data-copiar="${esc(txt)}">Copiar mensaje</button>
+          <button class="boton sec chico" data-nid="${f.id}">Ver ficha</button></div>`;
+      }).join("") : `<p class="vacio">Nadie en este grupo.</p>`}</div>`).join("");
+    $("v-seguimiento").querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copiar); aviso("Mensaje copiado"); } catch { aviso("No se pudo copiar"); } }));
+    $("v-seguimiento").querySelectorAll("button[data-nid]").forEach((b) => b.addEventListener("click", () => abrirFicha(b.dataset.nid)));
+  } catch (e) { $("v-seguimiento").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Ficha del negocio ---------- */
+function enlazarFilas(cont) { cont.querySelectorAll("tr.click[data-nid]").forEach((tr) => tr.addEventListener("click", () => abrirFicha(tr.dataset.nid))); }
+$("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrarFicha(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("velo").hidden) cerrarFicha(); });
+function cerrarFicha() { $("velo").hidden = true; }
+async function abrirFicha(nid) {
+  $("velo").hidden = false; $("ficha").innerHTML = `<p class="vacio">Cargando…</p>`;
+  try {
+    const r = await api("panel_negocio", { nid }); if (!r.ok) throw new Error(r.error);
+    const f = r.ficha, c = r.cuenta, ac = r.aceptacion, conCuenta = !!c;
+    const pagos = (c && c.pagos) || [];
+    $("ficha").innerHTML = `
+      <div class="ficha-cab"><div><h2 id="fichaTitulo">${esc(f.nombre || "(sin nombre)")}</h2><div class="meta">${chip(f.estado)} ${f.plan ? "Plan " + esc(PLAN[f.plan]) : ""} · ${esc(f.negocio)}</div></div><button class="cerrar" aria-label="Cerrar" id="cerrarFicha">×</button></div>
+      <div class="ficha-cuerpo">
+        <div class="datos">
+          <div><span>Contacto</span><b>${esc(f.contacto || "—")}</b></div>
+          <div><span>Correo</span><b>${esc(f.correo || "—")}</b></div>
+          <div><span>Celular</span><b>${esc(f.telefono || "—")}</b></div>
+          <div><span>Registro</span><b>${esc(fecha(f.creado))}</b></div>
+          <div><span>Vence</span><b>${f.vence ? esc(fecha(f.vence)) : "Sin vencimiento"}</b></div>
+          <div><span>Última sincronización</span><b>${esc(fechaHora(f.ultima_sync))}</b></div>
+          <div><span>Usuarios activos</span><b>${f.usuarios}${f.plan === "esencial" ? " / 5" : ""}</b></div>
+          <div><span>Dispositivos con sesión</span><b>${f.dispositivos}${f.plan === "esencial" ? " / 3" : ""}</b></div>
+          <div><span>Documento</span><b>${esc(f.tipo_documento || "—")} ${esc(f.documento)}</b></div>
+          <div><span>Correo verificado</span><b>${f.correo_verificado ? esc(fechaHora(f.correo_verificado)) : "—"}</b></div>
+          <div><span>Carta y mesas</span><b>${r.conteos.productos} productos · ${r.conteos.mesas} mesas</b></div>
+          <div><span>Pagado en total</span><b>${pesos(f.pagado_total)}</b></div>
+        </div>
+
+
+        ${conCuenta ? `<div class="caja" style="margin-top:14px"><h2>Plan y pagos</h2>
+          <form class="fila-acc" id="fPago">
+            <input type="number" name="monto" min="0" step="100" value="${precios[f.plan] || ""}" aria-label="Monto" style="width:130px" title="Monto en pesos">
+            <input type="number" name="dias" min="1" max="400" value="30" aria-label="Días" style="width:80px" title="Días de acceso">
+            <select name="medio" aria-label="Medio de pago"><option>Nequi</option><option>Daviplata</option><option>Transferencia</option><option>Wompi</option><option>Efectivo</option><option>Otro</option></select>
+            <input type="text" name="nota" placeholder="Nota (opcional)" maxlength="160" style="flex:1;min-width:140px">
+            <button class="boton">Registrar pago</button>
+          </form>
+          <div class="fila-acc" style="margin-top:10px">
+            <button class="boton sec" data-op="prueba">+5 días de prueba</button>
+            <select id="selPlan" aria-label="Plan">${Object.entries(PLAN).map(([k, n]) => `<option value="${k}"${f.plan === k ? " selected" : ""}>${n}</option>`).join("")}</select><button class="boton sec" data-op="plan">Cambiar plan</button>
+            <button class="boton peligro" data-op="suspender">Suspender</button>
+          </div>
+          ${pagos.length ? `<table style="margin-top:12px"><thead><tr><th>Fecha</th><th class="num">Días</th><th>Medio</th><th>Nota</th><th class="num">Monto</th></tr></thead><tbody>${pagos.slice().reverse().map((p) => `<tr><td>${esc(fechaHora(p.fecha))}</td><td class="num">${p.dias}</td><td>${esc(p.medio || "")}</td><td>${esc(p.nota || "")}</td><td class="num">${pesos(p.monto)}</td></tr>`).join("")}</tbody></table>` : `<p class="vacio">Sin pagos registrados.</p>`}
+        </div>` : `<div class="caja" style="margin-top:14px"><p style="color:var(--gris)">Negocio anterior al registro: no tiene plan ni vencimiento.</p></div>`}
+
+        <div class="caja"><h2>Usuarios</h2><p style="color:var(--gris);font-size:13px;margin-bottom:6px">Rescate: la contraseña temporal se le entrega al usuario por un canal seguro y el sistema le pide cambiarla al entrar.</p>
+          <div id="tempBox"></div>
+          <div class="tabla-cont"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Estado</th><th></th></tr></thead><tbody>${r.usuarios.map((u) => `<tr><td>${esc(u.nombre)}${u.principal ? ' <span class="chip e-anterior">Principal</span>' : ""}</td><td>${esc(u.usuario)}</td><td>${esc(u.correo)}</td><td>${!u.activo ? "Inactivo" : u.bloqueado ? '<span class="chip e-vencido">Bloqueado</span>' : u.debe_cambiar ? '<span class="chip e-prueba">Debe cambiar clave</span>' : "Activo"}</td><td style="white-space:nowrap"><button class="boton sec chico" data-op="clave" data-u="${u.id}">Contraseña temporal</button> <button class="boton sec chico" data-op="desbloquear" data-u="${u.id}">Desbloquear</button></td></tr>`).join("")}</tbody></table></div>
+        </div>
+
+        <div class="caja"><h2>Notas internas</h2>
+          <form id="fNota"><textarea name="texto" maxlength="600" placeholder="Ej: Llamé el 14/12, pagará el viernes por Nequi."></textarea><div style="margin-top:8px"><button class="boton sec">Guardar nota</button></div></form>
+          ${r.notas.length ? r.notas.map((n) => `<div class="nota-item"><small>${esc(fechaHora(n.fecha))}</small>${esc(n.texto)}</div>`).join("") : ""}
+        </div>
+
+        <div class="caja"><h2>Aceptación de términos y política</h2>
+          ${ac ? `<p>Aceptó los <b>términos de uso</b> (versión ${esc(ac.terminos)}) y autorizó el <b>tratamiento de datos</b> (versión ${esc(ac.privacidad)}) el ${esc(fechaHora(ac.fecha))}.</p><p style="color:var(--gris);font-size:13px">IP ${esc(ac.ip)} · ${esc(ac.agente)}</p>` : `<p class="vacio">Sin registro de aceptación (negocio anterior al registro).</p>`}
+        </div>
+
+        <div class="caja"><h2>Más acciones</h2>
+          <div class="fila-acc">
+            <button class="boton sec" id="bCopia">Descargar copia de datos</button>
+            <button class="boton sec" data-op="sesiones">Cerrar sesiones de todos los dispositivos</button>
+            <button class="boton peligro" data-op="eliminar">Eliminar negocio</button>
+          </div>
+          ${r.bitacora.length ? `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Bitácora de administración (${r.bitacora.length})</summary>${r.bitacora.map((b) => `<div style="font-size:13px;color:var(--gris);padding:4px 0">${esc(fechaHora(b.fecha))} · ${esc(b.op)} · ${esc(b.desde || "admin")} · ${esc(b.ip)}</div>`).join("")}</details>` : ""}
+        </div>
+      </div>`;
+    $("cerrarFicha").addEventListener("click", cerrarFicha);
+    const accion = async (datos, confirmar) => {
+      if (confirmar && !confirm(confirmar)) return;
+      try { const j = await api("panel_accion", { nid, ...datos }); if (!j.ok) return aviso(j.msg || "No se pudo: " + j.error);
+        aviso(j.msg || "Listo");
+        if (j.eliminado) { cerrarFicha(); return ir(document.querySelector("nav.tabs button.on").dataset.tab); }
+        await abrirFicha(nid);
+        if (j.temporal) $("tempBox").innerHTML = `<p><b>Contraseña temporal:</b><br><span class="temp">${esc(j.temporal)}</span></p>`;
+      } catch (e) { aviso(e.message); }
+    };
+    $("fPago")?.addEventListener("submit", (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); accion({ op: "pagar", monto: Number(d.monto) || 0, dias: Number(d.dias) || 30, medio: d.medio, nota: d.nota }, `¿Registrar pago de ${pesos(d.monto)} por ${d.dias} días?`); });
+    $("fNota").addEventListener("submit", (e) => { e.preventDefault(); const t = e.target.texto.value.trim(); if (t) accion({ op: "nota", texto: t }); });
+    $("bCopia").addEventListener("click", async () => { try { const j = await api("panel_copia", { nid }); if (!j.ok) return aviso("No se pudo"); const b = new Blob([JSON.stringify(j.copia, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `gastrobar-${f.negocio}-${new Date().toISOString().slice(0, 10)}.json`; a.click(); } catch (e) { aviso(e.message); } });
+    $("ficha").querySelectorAll("[data-op]").forEach((b) => b.addEventListener("click", () => {
+      const op = b.dataset.op;
+      if (op === "eliminar") { const v = prompt(`Para eliminar escribe exactamente el identificador del negocio: ${f.negocio}\nQueda una copia en la papelera del servidor.`); if (v) accion({ op, confirmar: v }); return; }
+      const conf = { suspender: "¿Suspender el acceso? Los datos se conservan.", sesiones: "¿Cerrar la sesión de todos los dispositivos de este negocio?", clave: "¿Crear una contraseña temporal para este usuario?" }[op];
+      accion({ op, usuario: b.dataset.u ? Number(b.dataset.u) : undefined, plan: op === "plan" ? $("selPlan").value : undefined }, conf);
+    }));
+  } catch (e) { $("ficha").innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+}
+
+/* ---------- CSV ---------- */
+function csv(nombre, cab, filas) {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const texto = "﻿" + [cab, ...filas].map((f) => f.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" })); a.download = nombre; a.click();
+}
+
+/* ---------- Arranque ---------- */
+if (token) { api("panel_resumen").then((j) => { if (j.ok) abrirApp(); }).catch(() => {}); }
+</script>
+</body>
+</html>

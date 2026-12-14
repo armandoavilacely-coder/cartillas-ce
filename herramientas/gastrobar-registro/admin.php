@@ -77,7 +77,7 @@ if (!empty($isAdmin)) {
                 $pf = $gbDir . '/panel.json'; $P = is_file($pf) ? (json_decode((string)@file_get_contents($pf), true) ?: []) : [];
                 $P['hash'] = password_hash($c1, PASSWORD_BCRYPT); $P['sesiones'] = []; $P['intentos'] = []; $P['cambiada'] = gmdate('c');
                 file_put_contents($pf, json_encode($P), LOCK_EX);
-                $gbMsg = 'Clave del panel guardada. Se cerraron las sesiones abiertas del panel. Entra en /gastrobarpossystem/panel';
+                $gbMsg = 'Clave del panel guardada. Se cerraron las sesiones abiertas del panel. Entra en /guias/gastrobar-panel';
             }
         } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $gbDir) {
             $id = (string)($_POST['id'] ?? ''); $op = (string)($_POST['op'] ?? '');
@@ -202,7 +202,7 @@ details summary{cursor:pointer;font-weight:600;margin-top:10px}
 <?php $gbPanelListo = $gbDir && is_file($gbDir . '/panel.json') && !empty((json_decode((string)@file_get_contents($gbDir . '/panel.json'), true) ?: [])['hash']); ?>
 <section class="n" style="border-color:#1F6FEB">
   <h2>Panel de Gastrobar POS System <span class="chip <?= $gbPanelListo ? 'c-activo' : 'c-prueba' ?>"><?= $gbPanelListo ? 'Con clave' : 'Sin clave' ?></span></h2>
-  <div class="meta">El panel completo (resumen, negocios, pagos y seguimiento) está en <a href="/gastrobarpossystem/panel" target="_blank" rel="noopener">/gastrobarpossystem/panel</a> y tiene su propia clave. Aquí la creas o la cambias; al cambiarla se cierran las sesiones abiertas del panel.</div>
+  <div class="meta">El panel completo (resumen, negocios, pagos y seguimiento) está en <a href="/guias/gastrobar-panel" target="_blank" rel="noopener">/guias/gastrobar-panel</a> y tiene su propia clave. Aquí la creas o la cambias; al cambiarla se cierran las sesiones abiertas del panel.</div>
   <form method="post" class="acciones" autocomplete="off"><input type="hidden" name="op" value="panel_clave"><input type="password" name="clave1" placeholder="Clave nueva del panel (12 o más)" minlength="12" required autocomplete="new-password"><input type="password" name="clave2" placeholder="Repite la clave" minlength="12" required autocomplete="new-password"><button class="p"><?= $gbPanelListo ? 'Cambiar clave' : 'Crear clave' ?></button></form>
 </section>
 <form class="buscar" method="get"><input type="hidden" name="gastrobar" value="1"><input type="search" name="q" value="<?= $h($_GET['q'] ?? '') ?>" placeholder="Buscar por negocio, correo o usuario"><button>Buscar</button></form>

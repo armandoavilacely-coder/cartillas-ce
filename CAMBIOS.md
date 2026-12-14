@@ -1,3 +1,9 @@
+## 2026-12-13 (21) · Panel de Gastrobar movido a /guias/gastrobar-panel (sitio.pak y php.pak)
+- POR QUÉ: /gastrobarpossystem/panel daba 404: el actualizador del servidor solo instala sus rutas permitidas y saltó gastrobarpossystem/panel.html.
+- QUÉ: el panel pasa a guias/gastrobar-panel.html (ruta permitida; noindex, no está en el sitemap) con la API y las fuentes en rutas absolutas; se quita gastrobarpossystem/panel.html del paquete; admin/index.php enlaza a /guias/gastrobar-panel. Misma clave y mismas funciones.
+- CÓMO: probado con PHP local y Chromium (ingreso, resumen, enlace desde /admin). Firmas HMAC validadas.
+- NOTA PARA LA OTRA IA: archivos nuevos solo en rutas que el actualizador instala (guias/*.html, concursos/*.html, og-*.png, y los archivos ya existentes); gastrobarpossystem/ solo acepta los archivos que ya estaban.
+
 ## 2026-12-13 (20) · Gastrobar POS: registro con documento y correo verificado por código, crear otro negocio en el mismo navegador y panel sin ventas (php.pak y sitio.pak)
 - POR QUÉ: Ariel pidió que el registro pida nombre del negocio, NIT o cédula, correo, WhatsApp, y que verifique el correo con un código; no podía crear un negocio porque su navegador ya tenía uno; y el panel no debe mostrar las ventas de los clientes.
 - QUÉ:
