@@ -21,11 +21,12 @@ h1{position:absolute;left:72px;width:500px;top:324px;font:800 50px/1.1 PS}h1 spa
 .pg1{left:110px;top:0;transform:rotate(7deg)}.pg2{left:140px;top:30px;transform:rotate(11deg)}
 .cv{position:absolute;left:0;top:26px;width:290px;height:410px;transform:rotateY(-18deg) rotateZ(-1deg);transform-origin:left center;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:-14px 0 0 #081a3a,0 30px 50px rgba(0,0,0,.55)}
 .cv img{width:100%;height:100%;object-fit:cover}.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,transparent 10%,rgba(255,255,255,.12) 60%,transparent)}
-.grid{position:absolute;left:72px;right:72px;top:770px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.cd{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:26px;padding:22px 24px;min-height:148px}
+.grid{position:absolute;left:72px;right:72px;top:822px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cd{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:26px;padding:16px 24px;min-height:128px}
 .tl{flex:none;width:86px;height:86px;border-radius:22px;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 10px 18px rgba(0,0,0,.3)}.tl img{width:62px;height:62px}
 .cd b{display:block;font:800 30px/1.15 PS}.cd span{display:block;font:500 23px/1.3 I;color:#D6E2F7;margin-top:6px}
 .disc{position:absolute;left:72px;top:1136px;font:500 20px I;color:#9DB3D9}
+.lpc{position:absolute;left:76px;font:800 30px PS;color:#fff}
 .ft{position:absolute;left:0;right:0;bottom:0;height:168px;background:#FFDD3C;color:#0E2F63;text-align:center;padding-top:34px}.ft p{font:800 28px PS}.ft b{display:block;font:800 52px/1.3 PS}
 '''
 TL=['linear-gradient(#FFE97A,#F5C400)','linear-gradient(#7DB7FF,#2A6FC4)','linear-gradient(#FF8A80,#E53935)','linear-gradient(#FFFFFF,#DDE6F2)']
@@ -41,7 +42,7 @@ def pieza(c,nivel,sub,cards,hsub):
 body{{background:radial-gradient(700px 520px at 900px 520px,{glow},transparent 70%),linear-gradient(165deg,{a} 0%,{b} 50%,{d} 100%)}}.pill{{color:{a}}}</style>
 <div class="top"><div class="ic">{logo}</div><div class="nm"><b>CONCURSOS</b><em>DEL ESTADO</em></div></div><div class="pill"><i></i>{etq}</div>
 <div class="word">DOCENTES</div><div class="ln"><i style="width:150px;background:#FFD43B"></i><i style="width:150px;background:#E53935"></i></div>
-<h1><span>Ebook gratis:</span> {nivel}</h1><p class="sub">{sub}</p><div class="btn">📥 Descarga gratis</div>
+<h1><span>Ebook gratis:</span> {nivel}</h1><p class="sub">{sub}</p><div class="btn">📥 Descarga gratis</div><p class="lpc" style="top:{hsub+222}px">👇 Link en el primer comentario</p>
 <div class="bk"><img class="pg pg2" src="file://{E}{c}-p2.png"><img class="pg pg1" src="file://{E}{c}-p1.png"><div class="cv"><img src="file://{E}{c}-portada.png"></div></div>
 <div class="grid">{''.join(card(i,*x) for i,x in enumerate(cards))}</div>
 <p class="disc">Material independiente · No afiliado a la CNSC ni al Ministerio de Educación</p>
