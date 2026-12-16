@@ -1,3 +1,9 @@
+## 2026-12-16 (31) · Gastrobar POS oculto al público: fuera del sitemap y con noindex (sitio.pak)
+- POR QUÉ: Claudia pidió mantener todo lo del POS oculto al público, accesible solo con el enlace.
+- QUÉ: sitemap.xml sin guias/gastrobar-pos-system, guias/gastrobar-terminos ni guias/gastrobar-privacidad (1.047 → 1.044 URL); esas tres páginas llevan <meta name="robots" content="noindex, nofollow"> después del canonical. El POS, el panel y guias/gastrobar-mesa ya tenían noindex. Ninguna otra página del sitio enlaza al Gastrobar.
+- CÓMO: copias actualizadas en herramientas/gastrobar-landing/ y herramientas/gastrobar-registro/legal/publicado/. Sitemap validado como XML. Firma HMAC validada.
+- PARA LA OTRA IA: no volver a poner páginas del Gastrobar en el sitemap ni enlazarlas desde el sitio.
+
 ## 2026-12-16 (30) · Gastrobar POS: «Primeros pasos» y cuenta del cliente desde la mesa con pago Wompi del restaurante (php.pak y sitio.pak)
 - POR QUÉ: Claudia pidió (1) un tutorial para el cliente nuevo: datos del negocio, categoría, producto y mesas; (2) que el comensal vea la carta y su cuenta con un código que le da el mesero, pueda llamar al mesero, dejar propina y pagar con Wompi; el dinero va al Wompi de cada restaurante.
 - QUÉ:
