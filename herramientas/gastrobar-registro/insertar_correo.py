@@ -66,6 +66,18 @@ una("""</head>""", """<style>
 </style>
 </head>""")
 
+# Sin descargas automáticas de copias .json en los dispositivos de los clientes (16-dic-2026)
+una("""  try { descargarCopia("negocio-borrado"); } catch {}
+""", """""")
+una("""    try { descargarCopia("antes-de-crear-otro-negocio"); }
+    catch { $("regYaHayError").textContent = "No se pudo descargar la copia. No se cambió nada."; return; }""",
+    """    if (!enServidor) {                                                 // solo si hay datos que el servidor aún no tiene
+      try { descargarCopia("antes-de-crear-otro-negocio"); }
+      catch { $("regYaHayError").textContent = "No se pudo descargar la copia. No se cambió nada."; return; }
+    }""")
+una("""      ? `Se descargará una copia de «${nombreNegocioLocal()}» y este navegador quedará libre para crear el negocio nuevo.\\n\\nEl negocio actual sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\\n\\n¿Continuar?`""",
+    """      ? `Este navegador quedará libre para crear el negocio nuevo.\\n\\n«${nombreNegocioLocal()}» sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\\n\\n¿Continuar?`""")
+
 JS = r'''
 /* =========================================================
    Correo obligatorio: cada usuario entra con su correo y su contraseña (sin usuarios duplicados).

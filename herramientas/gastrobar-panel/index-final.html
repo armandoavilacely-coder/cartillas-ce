@@ -9490,7 +9490,6 @@ $("formBorrarTodo").addEventListener("submit", async (e) => {
 });
 function reiniciarPorBorrado() {                                      // otro dispositivo borró el negocio: este también se reinicia
   if (window.__reiniciando) return; window.__reiniciando = true;
-  try { descargarCopia("negocio-borrado"); } catch {}
   mostrarAviso("El administrador borró el negocio. Este dispositivo se reinicia…");
   setTimeout(() => { vaciarDispositivo(); location.reload(); }, 3000);
 }
@@ -11806,11 +11805,13 @@ try {                                                                // «Record
     $("regYaHayError").textContent = "";
     const enServidor = !!sync && !sucioSync;
     const aviso = enServidor
-      ? `Se descargará una copia de «${nombreNegocioLocal()}» y este navegador quedará libre para crear el negocio nuevo.\n\nEl negocio actual sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\n\n¿Continuar?`
+      ? `Este navegador quedará libre para crear el negocio nuevo.\n\n«${nombreNegocioLocal()}» sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\n\n¿Continuar?`
       : `ATENCIÓN: los datos de «${nombreNegocioLocal()}» en este navegador NO están confirmados en el servidor.\n\nSe descargará una copia completa; guárdala, porque sin ella esos datos se perderían.\n\n¿Continuar de todas formas?`;
     if (!confirm(aviso)) return;
-    try { descargarCopia("antes-de-crear-otro-negocio"); }
-    catch { $("regYaHayError").textContent = "No se pudo descargar la copia. No se cambió nada."; return; }
+    if (!enServidor) {                                                 // solo si hay datos que el servidor aún no tiene
+      try { descargarCopia("antes-de-crear-otro-negocio"); }
+      catch { $("regYaHayError").textContent = "No se pudo descargar la copia. No se cambió nada."; return; }
+    }
     setTimeout(() => { try { limpiarNavegador(); } catch { location.reload(); } }, 1200);
   });
 
