@@ -1,3 +1,4 @@
+import os
 """Parche exacto sobre gastrobarpossystem/api/sync.php (versión publicada en php.pak).
 Agrega: registro de negocios con aceptación obligatoria de términos y política (guardada como respaldo),
 cuenta con plan y prueba de 5 días, bloqueo al vencer, acción «cuenta» y límites del plan Esencial.
@@ -247,6 +248,15 @@ una("""    if (count($I[$ip] ?? []) >= 20) {""", """    if (count($I[$ip] ?? [])
 una("""    $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;""",
     """    $rg = $in['registro'] ?? null; $cuenta = null; $acepta = null;
     if (!is_array($rg)) salir(['ok' => false, 'error' => 'registro_requerido'], 403);""")
+
+
+# 16) Cuenta del cliente en la mesa (código), carta pública, llamar al mesero y pago con el Wompi del restaurante
+_mesa_api = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mesa_api.php"), encoding="utf-8").read()
+_mesa_auth = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mesa_auth.php"), encoding="utf-8").read()
+una("""$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';""", _mesa_api + "\n$id = $in['id'] ?? ''; $clave = $in['clave'] ?? '';")
+una("""if ($a === 'estado') salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""", _mesa_auth + """if ($a === 'estado') salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""")
+una("""    guardar($f, $reg); registrar_correos($dir, $id, $reg['datos']); recordar_google($dir, $reg['datos']); salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""",
+    """    guardar($f, $reg); registrar_correos($dir, $id, $reg['datos']); recordar_google($dir, $reg['datos']); mc_indexar($id, $reg['datos']); salir(['ok' => true, 'version' => $reg['version'], 'fecha' => $reg['fecha']]);""")
 
 open(dst, "w", encoding="utf8").write(t)
 print("ok", len(t))

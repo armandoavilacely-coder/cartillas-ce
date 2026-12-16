@@ -1,0 +1,87 @@
+<style>
+#guiaPasos{position:fixed;right:18px;bottom:18px;z-index:900;width:360px;max-width:calc(100vw - 24px);background:#fff;color:#14213d;border-radius:18px;box-shadow:0 18px 50px rgba(15,23,42,.28);font-size:.95rem;overflow:hidden}
+#guiaPasos .gp-cab{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;padding:14px 16px 12px}
+#guiaPasos .gp-cab b{display:block;font-size:1.08rem}#guiaPasos .gp-cab span{opacity:.9;font-size:.85rem}
+#guiaPasos .gp-barra{height:7px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:10px;overflow:hidden}#guiaPasos .gp-barra i{display:block;height:100%;background:#facc15;transition:width .4s}
+#guiaPasos ol{list-style:none;margin:0;padding:8px 10px 4px}
+#guiaPasos li{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-radius:12px}
+#guiaPasos li.actual{background:#eff6ff}
+#guiaPasos .gp-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#e2e8f0;color:#334155;font-size:.85rem}
+#guiaPasos li.hecho .gp-n{background:#16a34a;color:#fff}#guiaPasos li.actual .gp-n{background:#2563eb;color:#fff}
+#guiaPasos .gp-t{flex:1}#guiaPasos .gp-t b{display:block}#guiaPasos li.hecho .gp-t b{text-decoration:line-through;color:#64748b}
+#guiaPasos .gp-t small{display:block;color:#64748b;line-height:1.35;margin-top:2px}
+#guiaPasos .gp-ir{flex:none;border:0;background:#2563eb;color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:.85rem}
+#guiaPasos .gp-pie{display:flex;justify-content:space-between;padding:6px 16px 12px}#guiaPasos .gp-pie button{border:0;background:none;color:#64748b;cursor:pointer;font-size:.82rem;text-decoration:underline}
+#guiaPildora{position:fixed;left:14px;bottom:86px;z-index:900;border:0;background:#2563eb;color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:0 10px 26px rgba(37,99,235,.4);cursor:pointer}
+.guia-pista{background:#eff6ff;border:2px solid #93c5fd;color:#1e3a8a;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-weight:600;line-height:1.4}
+.guia-pista b{color:#1d4ed8}
+.guia-resalta{outline:3px solid #facc15!important;outline-offset:3px;border-radius:10px;animation:guiaLatido 1.2s ease-in-out 4}
+@keyframes guiaLatido{50%{outline-color:#f59e0b;outline-offset:6px}}
+@media (max-width:640px){#guiaPasos{left:10px;right:10px;bottom:78px;width:auto}#guiaPildora{bottom:84px}}
+</style>
+<script>
+/* Primeros pasos: guía para el administrador de un negocio nuevo (datos del negocio, categoría, producto, mesas) */
+(() => {
+  const CLAVE = "gbpos-guia-v1";                       // por dispositivo (no se sincroniza)
+  const leerG = () => { try { return JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch { return {}; } };
+  const guardarG = (o) => { try { localStorage.setItem(CLAVE, JSON.stringify({ ...leerG(), ...o })); } catch {} };
+  const em = () => (typeof config !== "undefined" && config.emisor) || {};
+  const PASOS = [
+    { id: "negocio", vista: "negocio", titulo: "Completa los datos de tu negocio", txt: "Nombre, NIT o cédula, dirección y teléfono: salen en las facturas.",
+      pista: "<b>Paso 1 de 4.</b> Llena el nombre comercial, el NIT o cédula, la dirección y el teléfono, y pulsa <b>Guardar</b> al final del formulario.",
+      foco: "#negNombreComercial", hecho: () => !!(em().nombreComercial && em().nit && em().direccion && em().telefono) },
+    { id: "categoria", vista: "categorias", titulo: "Crea una categoría", txt: "Agrupa tus productos: Cervezas, Cócteles, Comidas…",
+      pista: "<b>Paso 2 de 4.</b> Escribe el nombre de la categoría (por ejemplo «Cervezas») y pulsa <b>Guardar</b>. Puedes crear varias.",
+      foco: "#formCategoria input[type=text]", hecho: () => typeof categorias !== "undefined" && Array.isArray(categorias) && categorias.length > 0 },
+    { id: "producto", vista: "productos", titulo: "Agrega tu primer producto", txt: "Con su categoría, precio de venta y existencias.",
+      pista: "<b>Paso 3 de 4.</b> Escribe el nombre, elige la categoría, pon el precio de venta y pulsa <b>Guardar</b>.",
+      foco: "#formProducto input[type=text]", hecho: () => typeof productos !== "undefined" && Array.isArray(productos) && productos.length > 0 },
+    { id: "mesas", vista: "mesas", titulo: "Crea tus mesas", txt: "El sistema trae una mesa de ejemplo: agrega las tuyas para armar el plano del salón.",
+      pista: "<b>Paso 4 de 4.</b> Toca <b>Crear o eliminar mesas</b>, elige cuántas mesas tienes y guárdalas. Si tienes varios espacios (terraza, segundo piso), crea primero una zona.",
+      foco: "#botonNuevaMesaConfig", hecho: () => typeof mesas !== "undefined" && Array.isArray(mesas) && mesas.length > 1 }
+  ];
+  let caja = null, pildora = null, abierta = true, ultimoHechos = -1;
+  const esAdmin = () => { try { return !document.body.classList.contains("sin-sesion") && puede("gestionarProductos") && puede("gestionarMesas"); } catch { return false; } };
+  const estado = () => PASOS.map((p) => { try { return !!p.hecho(); } catch { return false; } });
+  function quitarPistas() { document.querySelectorAll(".guia-pista").forEach((n) => n.remove()); document.querySelectorAll(".guia-resalta").forEach((n) => n.classList.remove("guia-resalta")); }
+  function ir(p) {
+    try { if (!mostrarVista(p.vista)) return; } catch { return; }
+    quitarPistas();
+    const v = document.getElementById("vista-" + p.vista);
+    if (v) { const d = document.createElement("div"); d.className = "guia-pista"; d.innerHTML = p.pista; const bh = v.querySelector(".barra-herramientas"); (bh ? bh.after(d) : v.prepend(d)); }
+    abierta = false; pintar();
+    setTimeout(() => { const f = document.querySelector(p.foco); if (f) { f.classList.add("guia-resalta"); f.scrollIntoView({ behavior: "smooth", block: "center" }); if (f.tagName === "INPUT") try { f.focus({ preventScroll: true }); } catch {} } }, 350);
+  }
+  function pintar() {
+    const g = leerG();
+    if (g.cerrada || !esAdmin()) { caja && (caja.hidden = true); pildora && (pildora.hidden = true); return; }
+    const e = estado(), n = e.filter(Boolean).length;
+    if (n === PASOS.length) {
+      if (ultimoHechos >= 0 && ultimoHechos < PASOS.length) { try { mostrarAviso("¡Listo! Tu negocio está preparado para vender 🎉"); } catch {} }
+      guardarG({ cerrada: true }); quitarPistas(); caja && (caja.hidden = true); pildora && (pildora.hidden = true); return;
+    }
+    if (ultimoHechos >= 0 && n > ultimoHechos) {
+      quitarPistas(); const sig = PASOS[e.indexOf(false)];
+      try { mostrarAviso("¡Paso completado! Sigue: " + sig.titulo.toLowerCase()); } catch {}
+    }
+    ultimoHechos = n;
+    if (!caja) {
+      caja = document.createElement("section"); caja.id = "guiaPasos"; caja.setAttribute("aria-label", "Primeros pasos"); document.body.appendChild(caja);
+      pildora = document.createElement("button"); pildora.id = "guiaPildora"; pildora.type = "button"; document.body.appendChild(pildora);
+      pildora.addEventListener("click", () => { abierta = true; pintar(); });
+    }
+    const actual = e.indexOf(false);
+    caja.innerHTML = `<div class="gp-cab"><b>👋 Primeros pasos</b><span>Deja tu negocio listo para vender: ${n} de ${PASOS.length}</span><div class="gp-barra"><i style="width:${(n / PASOS.length) * 100}%"></i></div></div><ol>${PASOS.map((p, i) =>
+      `<li class="${e[i] ? "hecho" : i === actual ? "actual" : ""}"><span class="gp-n">${e[i] ? "✓" : i + 1}</span><span class="gp-t"><b>${p.titulo}</b><small>${p.txt}</small></span>${e[i] ? "" : `<button type="button" class="gp-ir" data-i="${i}">${i === actual ? "Empezar" : "Ir"}</button>`}</li>`).join("")}</ol>
+      <div class="gp-pie"><button type="button" class="gp-min">Minimizar</button><button type="button" class="gp-cerrar">No volver a mostrar</button></div>`;
+    caja.querySelectorAll(".gp-ir").forEach((b) => b.addEventListener("click", () => ir(PASOS[+b.dataset.i])));
+    caja.querySelector(".gp-min").addEventListener("click", () => { abierta = false; pintar(); });
+    caja.querySelector(".gp-cerrar").addEventListener("click", () => { if (confirm("¿Ocultar la guía de primeros pasos en este dispositivo?")) { guardarG({ cerrada: true }); quitarPistas(); pintar(); } });
+    pildora.textContent = `👋 Primeros pasos ${n}/${PASOS.length}`;
+    caja.hidden = !abierta; pildora.hidden = abierta;
+  }
+  let firma = "";
+  setInterval(() => { const f = (leerG().cerrada ? "c" : "") + (esAdmin() ? "a" : "") + estado().join(""); if (f !== firma) { firma = f; pintar(); } }, 1500);
+  document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest("[data-vista]"); if (b && !ev.target.closest("#guiaPasos")) quitarPistas(); }, true);
+})();
+</script>

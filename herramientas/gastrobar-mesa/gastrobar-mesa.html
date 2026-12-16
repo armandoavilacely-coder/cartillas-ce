@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi cuenta en la mesa · Gastrobar POS System</title>
+<meta name="description" content="Consulta la carta y tu cuenta, llama al mesero y paga desde tu mesa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<style>
+:root{--azul:#1d4ed8;--marino:#0b1f3a;--gris:#64748b;--fondo:#f3f6fb;--verde:#16a34a}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:#0f172a;min-height:100vh}
+header{background:var(--marino);color:#fff;padding:18px 18px 16px}
+header .marca{font-weight:800;letter-spacing:.02em;font-size:1.05rem}header .marca span{color:#60a5fa}
+header .sub{font-size:.75rem;letter-spacing:.32em;color:#93c5fd;margin-top:2px}
+main{max-width:560px;margin:0 auto;padding:16px 14px 120px}
+.tarjeta{background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 22px rgba(15,23,42,.07);margin-bottom:14px}
+h1{font-size:1.35rem;line-height:1.2}h2{font-size:1.1rem;margin-bottom:10px}
+.ayuda{color:var(--gris);line-height:1.45;margin-top:6px}
+.codigo{display:flex;gap:8px;margin-top:14px}
+.codigo input{flex:1;min-width:0;font:800 1.6rem/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-align:center;padding:14px 8px;border:2px solid #cbd5e1;border-radius:14px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1rem;cursor:pointer;background:var(--azul);color:#fff;text-decoration:none}
+.boton.sec{background:#e2e8f0;color:#0f172a}.boton.ancho{width:100%}.boton:disabled{opacity:.55;cursor:default}
+.error{color:#b91c1c;font-weight:700;margin-top:10px;min-height:1.2em}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mesa{background:#eff6ff;color:var(--azul);font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pestanas{display:flex;gap:6px;background:#e2e8f0;border-radius:14px;padding:4px;margin:4px 0 14px}
+.pestanas button{flex:1;border:0;background:transparent;border-radius:11px;padding:11px;font-weight:800;color:#334155;cursor:pointer;font-size:.98rem}
+.pestanas button.activa{background:#fff;color:var(--azul);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+table{width:100%;border-collapse:collapse}td{padding:9px 0;border-bottom:1px solid #eef2f7;vertical-align:top}
+td.num{text-align:right;white-space:nowrap;font-weight:700}td small{display:block;color:var(--gris)}
+.fila{display:flex;justify-content:space-between;padding:6px 0;font-weight:600}.fila.total{font-size:1.25rem;font-weight:800;border-top:2px solid #e2e8f0;margin-top:6px;padding-top:12px}
+.fila.pagado{color:var(--verde)}
+.propinas{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.propinas button{flex:1;min-width:90px;border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px;font-weight:800;cursor:pointer}
+.propinas button.sel{border-color:var(--azul);background:#eff6ff;color:var(--azul)}
+.cat{margin-top:12px}.cat h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--azul);margin-bottom:4px}
+.prod{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f7}.prod b{white-space:nowrap}.prod.agotado{opacity:.5}
+.ok{background:#dcfce7;color:#166534;border-radius:14px;padding:14px;font-weight:800;text-align:center}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 22px rgba(15,23,42,.12);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.barra .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.legal{font-size:.78rem;color:var(--gris);text-align:center;margin-top:16px;line-height:1.4}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="marca">Gastro<span>bar</span></div><div class="sub">POS SYSTEM</div></header>
+<main>
+  <section class="tarjeta" id="pasoCodigo">
+    <h1>Tu cuenta en la mesa</h1>
+    <p class="ayuda">Escribe el código de 6 letras que te dio el mesero para ver la carta, tu cuenta y pagar desde tu celular.</p>
+    <form class="codigo" id="formCodigo"><input id="codigo" maxlength="6" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="ABC123" aria-label="Código de la mesa"><button class="boton" type="submit">Entrar</button></form>
+    <p class="error" id="errCodigo" role="alert"></p>
+  </section>
+
+  <section id="pasoCuenta" hidden>
+    <div class="tarjeta cab"><div><h1 id="negocio"></h1><p class="ayuda" id="actualizado"></p></div><span class="mesa" id="mesa"></span></div>
+    <div class="pestanas" role="tablist"><button type="button" class="activa" data-p="cuenta">Mi cuenta</button><button type="button" data-p="carta">Carta</button></div>
+    <div id="pCuenta">
+      <div class="tarjeta"><h2>Lo que has pedido</h2><table><tbody id="items"></tbody></table>
+        <div id="totales" style="margin-top:8px"></div></div>
+      <div class="tarjeta" id="cajaPago" hidden>
+        <h2>Pagar desde la mesa</h2>
+        <div id="cajaPropina"><p class="ayuda">La propina es voluntaria. Puedes dejarla o no.</p><div class="propinas" id="propinas"></div></div>
+        <div class="fila total"><span>Vas a pagar</span><span id="aPagar"></span></div>
+        <p class="error" id="errPago" role="alert"></p>
+        <p class="legal">Pagas con Wompi (tarjeta, PSE, Nequi y otros). El dinero va directo a la cuenta del restaurante.</p>
+      </div>
+      <div class="ok" id="cajaPagado" hidden>✅ Tu cuenta está pagada. ¡Gracias!</div>
+    </div>
+    <div id="pCarta" hidden><div class="tarjeta" id="carta"></div></div>
+    <p class="legal">Precios con impuestos incluidos. La cuenta se actualiza sola cada pocos segundos; si pides algo nuevo, aparece aquí cuando el mesero lo registre.</p>
+  </section>
+</main>
+<div class="barra" id="barra" hidden><div class="in">
+  <button class="boton sec" type="button" id="llamar">🔔 Llamar al mesero</button>
+  <button class="boton ancho" type="button" id="pagar" hidden>Pagar</button>
+</div></div>
+<script>
+(() => {
+  const API = "/gastrobarpossystem/api/sync.php";
+  const $ = (id) => document.getElementById(id);
+  const pesos = (v) => "$ " + Math.round(v).toLocaleString("es-CO");
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const q = new URLSearchParams(location.search);
+  let codigo = (q.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6), tx = q.get("id") || "", datos = null, propina = null, temp = null;
+  const llamar = async (cuerpo) => { const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), cache: "no-store" }); try { return await r.json(); } catch { return { ok: false, error: "red" }; } };
+  const ERR = { codigo: "Ese código no existe o la cuenta ya se cerró. Pídele el código al mesero.", espera: "Demasiados intentos. Espera unos minutos.", red: "Sin conexión. Revisa tu internet." };
+
+  async function cargar(primera) {
+    const r = await llamar({ a: "mesa_cliente", codigo, tx: tx || undefined });
+    if (tx) { tx = ""; history.replaceState(null, "", location.pathname + "?c=" + codigo); }
+    if (!r.ok) {
+      if (primera || r.error === "codigo") { $("pasoCuenta").hidden = true; $("barra").hidden = true; $("pasoCodigo").hidden = false; $("errCodigo").textContent = ERR[r.error] || "No se pudo abrir la cuenta."; clearInterval(temp); }
+      return;
+    }
+    datos = r; $("pasoCodigo").hidden = true; $("pasoCuenta").hidden = false; $("barra").hidden = false;
+    if (primera) { try { localStorage.setItem("gbmesa-codigo", codigo); } catch {} }
+    pintar();
+  }
+  function pintar() {
+    const d = datos, c = d.cuenta;
+    document.title = d.negocio + " · Mi cuenta";
+    $("negocio").textContent = d.negocio; $("mesa").textContent = d.mesa;
+    $("actualizado").textContent = "Código " + codigo;
+    $("items").innerHTML = c.items.map((l) => `<tr><td>${esc(l.producto)}<small>${l.cantidad} × ${pesos(l.precio)}</small></td><td class="num">${pesos(l.total)}</td></tr>`).join("") || `<tr><td>Aún no hay productos en tu cuenta.</td></tr>`;
+    const pend = Math.max(0, c.total - d.pagado);
+    $("totales").innerHTML = (c.descuento ? `<div class="fila"><span>Descuento</span><span>− ${pesos(c.descuento)}</span></div>` : "") +
+      `<div class="fila total"><span>Total</span><span>${pesos(c.total)}</span></div>` +
+      (d.pagado ? `<div class="fila pagado"><span>Pagado en línea</span><span>${pesos(Math.min(d.pagado, c.total))}</span></div><div class="fila"><span>Pendiente</span><span>${pesos(pend)}</span></div>` : "");
+    const pagado = c.total > 0 && pend < 1500;
+    $("cajaPagado").hidden = !pagado;
+    const puedePagar = d.pagoEnLinea && !pagado && pend >= 1500;
+    $("cajaPago").hidden = !puedePagar; $("pagar").hidden = !puedePagar;
+    if (puedePagar) {
+      const opciones = c.propinaPct > 0 ? [[0, "Sin propina"], [c.propinaSugerida, c.propinaPct + " %"]] : [];
+      $("cajaPropina").hidden = !opciones.length;
+      if (propina === null) propina = 0;
+      if (propina > c.propinaMax) propina = c.propinaMax;
+      $("propinas").innerHTML = opciones.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === propina ? "sel" : ""}">${t}${v ? "<br><small>" + pesos(v) + "</small>" : ""}</button>`).join("");
+      $("propinas").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { propina = Number(b.dataset.v); pintar(); }));
+      $("aPagar").textContent = pesos(pend + propina); $("pagar").textContent = "Pagar " + pesos(pend + propina);
+    }
+    $("carta").innerHTML = (d.carta || []).map((cat) => `<div class="cat"><h3>${esc(cat.categoria)}</h3>${cat.productos.map((p) => `<div class="prod${p.agotado ? " agotado" : ""}"><span>${esc(p.nombre)}${p.agotado ? " · agotado" : ""}</span><b>${pesos(p.precio)}</b></div>`).join("")}</div>`).join("") || "<p class='ayuda'>El restaurante aún no ha publicado su carta.</p>";
+  }
+  document.querySelectorAll(".pestanas button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".pestanas button").forEach((x) => x.classList.toggle("activa", x === b));
+    $("pCuenta").hidden = b.dataset.p !== "cuenta"; $("pCarta").hidden = b.dataset.p !== "carta";
+  }));
+  $("formCodigo").addEventListener("submit", (e) => {
+    e.preventDefault(); codigo = $("codigo").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (codigo.length !== 6) return ($("errCodigo").textContent = "El código tiene 6 letras o números.");
+    $("errCodigo").textContent = ""; history.replaceState(null, "", location.pathname + "?c=" + codigo); iniciar();
+  });
+  $("llamar").addEventListener("click", async () => {
+    const b = $("llamar"); b.disabled = true;
+    const r = await llamar({ a: "mesa_llamar", codigo });
+    b.textContent = r.ok ? "✅ Ya avisamos al mesero" : r.error === "ya_llamaste" ? "Ya avisamos, ya viene" : "No se pudo avisar";
+    setTimeout(() => { b.disabled = false; b.textContent = "🔔 Llamar al mesero"; }, 45000);
+  });
+  $("pagar").addEventListener("click", async () => {
+    const b = $("pagar"); b.disabled = true; $("errPago").textContent = "";
+    const r = await llamar({ a: "mesa_pagar", codigo, propina: propina || 0 });
+    if (r.ok && r.url) { location.href = r.url; return; }
+    b.disabled = false;
+    $("errPago").textContent = { sin_pago: "Este restaurante no tiene activo el pago en línea.", nada_por_pagar: "No hay saldo pendiente por pagar.", espera: ERR.espera }[r.error] || "No se pudo iniciar el pago. Intenta de nuevo.";
+  });
+  function iniciar() { clearInterval(temp); cargar(true); temp = setInterval(() => { if (!document.hidden) cargar(false); }, 15000); }
+  if (!codigo) { try { codigo = ""; $("codigo").value = localStorage.getItem("gbmesa-codigo") || ""; } catch {} }
+  if (codigo.length === 6) iniciar();
+})();
+</script>
+</body>
+</html>

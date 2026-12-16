@@ -1,3 +1,4 @@
+import os
 """Correo obligatorio para todos los usuarios y entrada con correo y contraseña.
 Uso: python3 insertar_correo.py entrada.html salida.html"""
 import sys
@@ -77,6 +78,12 @@ una("""    try { descargarCopia("antes-de-crear-otro-negocio"); }
     }""")
 una("""      ? `Se descargará una copia de «${nombreNegocioLocal()}» y este navegador quedará libre para crear el negocio nuevo.\\n\\nEl negocio actual sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\\n\\n¿Continuar?`""",
     """      ? `Este navegador quedará libre para crear el negocio nuevo.\\n\\n«${nombreNegocioLocal()}» sigue completo en el servidor: para volver a él, entra con su correo y contraseña.\\n\\n¿Continuar?`""")
+
+# Guía «Primeros pasos» para el administrador de un negocio nuevo (16-dic-2026)
+una("""</body>""", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "guia.part"), encoding="utf-8").read() + "</body>")
+
+# Cuenta del cliente en la mesa: código, avisos y llaves Wompi (16-dic-2026)
+una("""</body>""", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mesa_pos.part"), encoding="utf-8").read() + "</body>")
 
 JS = r'''
 /* =========================================================
