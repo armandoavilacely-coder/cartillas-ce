@@ -1,3 +1,7 @@
+## 2026-12-16 (32) · Landing de Gastrobar POS actualizada: cuenta del cliente, pago desde la mesa y capturas nuevas (sitio.pak)
+- Qué: la landing (guias/gastrobar-pos-system.html) suma pago desde la mesa en la frase principal, dos tarjetas nuevas (Cuenta del cliente en su celular y Pago desde la mesa), la sección «Tu cliente ve su cuenta y paga desde la mesa» con og-gastrobar-cliente.png (nueva), un punto más en el plan Esencial, pasos 1 y 2 reescritos, una pregunta frecuente nueva y el ingreso de meseros con su correo. Se rehicieron og-gastrobar-salon.png, og-gastrobar-cuenta.png y og-gastrobar-movil.png con la versión actual (pestañas Tomar pedido / Cuenta de la mesa, código del cliente, mesas grandes en celular). Se mantiene el noindex.
+- Por qué: Claudia pidió actualizar la landing y notó que la pantalla de la cuenta mostraba una versión vieja del sistema.
+
 ## 2026-12-16 (31) · Gastrobar POS oculto al público: fuera del sitemap y con noindex (sitio.pak)
 - POR QUÉ: Claudia pidió mantener todo lo del POS oculto al público, accesible solo con el enlace.
 - QUÉ: sitemap.xml sin guias/gastrobar-pos-system, guias/gastrobar-terminos ni guias/gastrobar-privacidad (1.047 → 1.044 URL); esas tres páginas llevan <meta name="robots" content="noindex, nofollow"> después del canonical. El POS, el panel y guias/gastrobar-mesa ya tenían noindex. Ninguna otra página del sitio enlaza al Gastrobar.
