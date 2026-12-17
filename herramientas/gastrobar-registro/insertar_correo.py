@@ -85,9 +85,6 @@ una("""</body>""", open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # Cuenta del cliente en la mesa: código, avisos y llaves Wompi (16-dic-2026)
 una("""</body>""", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mesa_pos.part"), encoding="utf-8").read() + "</body>")
 
-# Computador: menú arriba y la mesa fija a la derecha (16-dic-2026)
-una("""</body>""", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "escritorio.part"), encoding="utf-8").read() + "</body>")
-
 JS = r'''
 /* =========================================================
    Correo obligatorio: cada usuario entra con su correo y su contraseña (sin usuarios duplicados).
