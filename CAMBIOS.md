@@ -1945,3 +1945,9 @@ QUE FALTA
 ## 2026-12-07 · Imagen del correo informativo de Procuraduría
 - Qué: se agrega og-correo-pgn-ultima-hora.png (1200x630) en la raíz del sitio.
 - Por qué: es la imagen del correo «No lo dejes para última hora», programado desde el panel.
+
+## 2026-12-18 22:00 (Bogotá) — Herramienta de cifrado guardada en el repo (herramientas/cifrado/ce.py)
+- QUÉ: se agrega herramientas/cifrado/ce.py con dec_cartilla, enc_cartilla, verify_pak, sign_pak y rw (editar php.pak / sitio.pak). La clave NO está en el repo: se lee de la variable de entorno CE_UPD_KEY.
+- POR QUÉ: el espacio de trabajo de la IA se reinició y se perdieron la herramienta y la clave, que solo vivían en /tmp. Sin ellas no se podía editar la cartilla.
+- CÓMO: el formato se tomó del actualizador del servidor (concursosdelestado.com/acceso/actualizar.php, cron de cPanel). cartilla.enc = "CE1" + iv(16) + HMAC-SHA256(32) + AES-256-CBC(gzip(html)); llaves sha256("enc"+clave) y sha256("mac"+clave). Paquetes: "CP1"/"CS1" + HMAC-SHA256(sha256("php"/"site"+clave), zip) + zip. Verificado: descifra el cartilla.enc publicado y queda idéntico a ce_data/cartilla.html del servidor (87.681.371 bytes), ida y vuelta correcta, firmas de php.pak y sitio.pak válidas.
+- QUÉ FALTA: nada en la cartilla. Ariel guarda la clave; si alguna vez se filtra, cambiarla en la configuración del servidor (upd_key) y volver a cifrar/firmar los tres archivos con la nueva.
