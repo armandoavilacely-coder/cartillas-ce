@@ -1,3 +1,9 @@
+## 2026-12-21 (50) · Docentes: los 16 casos de Director rural, más largos y casuísticos, y quiz de capítulo con los casos en orden (cartilla.enc)
+- Qué: las 48 preguntas de caso de Director rural agregadas hoy (esp-dru) se reemplazan por 16 casos largos con 3 preguntas cada uno, con situación propia, datos de relleno y opciones de largo parejo. Además, en el quiz de capítulo de Docentes las preguntas de un mismo caso salen juntas y en orden.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la tercera tanda, después de Rector y Coordinador. El quiz barajaba las preguntas sueltas, así que la tercera de un caso podía salir antes que la primera y contar cómo seguía la historia. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. QUIZ recibe la opción casos (solo la pasa s-doc, con br-doc igual) y chBank de s-doc ya no baraja ni recorta a 100. Los demás concursos no cambian; el simulacro ya agrupaba los casos. Textos fuera del repo (contenido pago): cart/t20a.py, t20b.py, inj_gen.py, quiz_t20.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, 200 intentos en cada uno de cuatro quices sin casos desordenados y Chromium sin errores en Director rural.
+- Qué falta: el mismo formato en Primaria, Preescolar, Orientador, gobierno escolar, contexto rural, Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (49) · Docentes: los 15 casos de Coordinador, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: las 45 preguntas de caso de Coordinador agregadas hoy (esp-coo) se reemplazan por 15 casos largos con 3 preguntas cada uno; cada pregunta trae su propia situación, datos de relleno, opciones falsas creíbles y opciones de largo parejo.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la segunda tanda, después de Rector. Aprobó el formato y dijo «Publica».
