@@ -1,3 +1,9 @@
+## 2026-12-21 (49) · Docentes: los 15 casos de Coordinador, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: las 45 preguntas de caso de Coordinador agregadas hoy (esp-coo) se reemplazan por 15 casos largos con 3 preguntas cada uno; cada pregunta trae su propia situación, datos de relleno, opciones falsas creíbles y opciones de largo parejo.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la segunda tanda, después de Rector. Aprobó el formato y dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Textos fuera del repo (contenido pago): cart/t19_coo.py, inj_gen.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, 66 preguntas en el capítulo y Chromium sin errores en Coordinador.
+- Qué falta: el mismo formato en Director rural, Primaria, Preescolar, Orientador, gobierno escolar, contexto rural, Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (48) · Docentes: los 15 casos de Rector, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: las 45 preguntas de caso de Rector agregadas hoy (esp-rec) se reemplazan por 15 casos largos con 3 preguntas cada uno. Cada pregunta trae su propia situación y datos de relleno; las opciones falsas son decisiones creíbles y las cuatro opciones tienen un largo parejo.
 - Por qué: Claudia vio que las preguntas eran muy cortas y pidió hacerlas más largas y casuísticas; además, la respuesta correcta había quedado con frecuencia como la opción más corta, lo que la delataba. Aprobó el formato y dijo «Publica».
