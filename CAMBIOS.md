@@ -1,3 +1,9 @@
+## 2026-12-21 (56) · Docentes: casos de Psicotécnica y del manual, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: 48 preguntas agregadas hoy se reemplazan por 16 casos largos con 3 preguntas cada uno: 8 de Psicotécnica (cc, disc psico, todos los cargos) y 8 del manual de funciones (manual, filtrados por cargo). Con esto quedan reescritas las 407 preguntas agregadas hoy.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la novena y última tanda. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar, con el mismo _o y el mismo cargo asignado, para no mover el avance guardado. Textos fuera del repo (contenido pago): cart/t26a_ps.py, t26b_mn.py, inj_base.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta y Chromium sin errores en los 23 cargos.
+- Qué falta: en las preguntas anteriores a hoy la respuesta correcta todavía es a veces la opción más larga (147 de 887 en Rector, 193 de 996 en Primaria, 156 de 890 en Matemáticas) o la más corta; hay que emparejar el largo.
+
 ## 2026-12-21 (55) · Docentes: los 25 casos de Artes, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: las 75 preguntas de caso de Educación artística agregadas hoy (esp-art) se reemplazan por 25 casos largos con 3 preguntas cada uno: 12 de Danzas, 8 de Música y 5 de Artes escénicas, con datos de relleno y opciones de largo parejo. Artes plásticas no cambia.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la octava tanda. Dijo «Publica».
