@@ -1,3 +1,9 @@
+## 2026-12-21 (51) · Docentes: los 12 casos de Primaria, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: las 36 preguntas de caso de Docente de primaria agregadas hoy (esp-prim) se reemplazan por 12 casos largos con 3 preguntas cada uno, con situación propia, datos de relleno y opciones de largo parejo. En el caso del niño que se aburre se retira la cita del Decreto 1421 de 2017 (discapacidad) y se cita la Ley 115 de 1994 para las capacidades excepcionales.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la cuarta tanda, después de Rector, Coordinador y Director rural. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Textos fuera del repo (contenido pago): cart/t21_pri.py, inj_gen.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, 62 preguntas en el capítulo y Chromium sin errores en Docente de primaria.
+- Qué falta: el mismo formato en Preescolar, Orientador, gobierno escolar, contexto rural, Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (50) · Docentes: los 16 casos de Director rural, más largos y casuísticos, y quiz de capítulo con los casos en orden (cartilla.enc)
 - Qué: las 48 preguntas de caso de Director rural agregadas hoy (esp-dru) se reemplazan por 16 casos largos con 3 preguntas cada uno, con situación propia, datos de relleno y opciones de largo parejo. Además, en el quiz de capítulo de Docentes las preguntas de un mismo caso salen juntas y en orden.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la tercera tanda, después de Rector y Coordinador. El quiz barajaba las preguntas sueltas, así que la tercera de un caso podía salir antes que la primera y contar cómo seguía la historia. Dijo «Publica».
