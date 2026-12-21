@@ -1,3 +1,9 @@
+## 2026-12-21 (54) · Docentes: los 10 casos de Contexto rural y diferencial, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: las 30 preguntas del capítulo de contexto rural, territorial y diferencial (ctx), que ven todos los cargos, se reemplazan por 10 casos largos con 3 preguntas cada uno, con situación propia, datos de relleno y opciones de largo parejo.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la séptima tanda. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Ley 70 de 1993, Decreto 1122 de 1998, Ley 1732 de 2014 y Circular 16 de 2018 comparados con fuentes oficiales. Textos fuera del repo (contenido pago): cart/t24_ctx.py, inj_ctx.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta y Chromium sin errores en 8 cargos.
+- Qué falta: el mismo formato en Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (53) · Docentes: casos de Orientador y de gobierno escolar, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: 35 preguntas agregadas hoy se reemplazan por 12 casos largos: 8 de Docente orientador (esp-ori, 24 preguntas) y 4 de gobierno escolar para directivos (nor-dir, 11 preguntas). Las 5 preguntas sueltas de memoria sobre los consejos quedan dentro de casos.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la sexta tanda. Dijo «Publica».
