@@ -1,3 +1,9 @@
+## 2026-12-21 (48) · Docentes: los 15 casos de Rector, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: las 45 preguntas de caso de Rector agregadas hoy (esp-rec) se reemplazan por 15 casos largos con 3 preguntas cada uno. Cada pregunta trae su propia situación y datos de relleno; las opciones falsas son decisiones creíbles y las cuatro opciones tienen un largo parejo.
+- Por qué: Claudia vio que las preguntas eran muy cortas y pidió hacerlas más largas y casuísticas; además, la respuesta correcta había quedado con frecuencia como la opción más corta, lo que la delataba. Aprobó el formato y dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Textos fuera del repo (contenido pago): cart/t18_rec.py, inj_t18.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, 64 preguntas en el capítulo y Chromium sin errores en Rector.
+- Qué falta: aplicar el mismo formato a Coordinador, Director rural, Primaria, Preescolar, Orientador, gobierno escolar, contexto rural, Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (47) · Docentes: corrección de normas citadas (cartilla.enc)
 - Qué: en la lección y los casos de situaciones administrativas de Rector, la licencia por luto se cita con la Ley 1635 de 2013 (servidores públicos) en lugar de la Ley 1280 de 2009 (sector privado), y las 18 semanas de maternidad con la Ley 1822 de 2017, que la Ley 2114 de 2021 mantuvo. Se completan los arts. 5 y 7 del Decreto 1290 de 2009, se ajustan coma y numeración de los arts. 10 y 14 del Decreto 2247 de 1997 y se rotulan como fragmento los arts. 142 y 145 de la Ley 115.
 - Por qué: las citas se habían escrito de memoria; al cotejarlas con el Gestor Normativo de Función Pública y otras fuentes oficiales aparecieron estos errores. Las respuestas correctas de las preguntas no cambian. Claudia dijo «Publica».
