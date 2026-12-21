@@ -1,3 +1,9 @@
+## 2026-12-21 (55) · Docentes: los 25 casos de Artes, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: las 75 preguntas de caso de Educación artística agregadas hoy (esp-art) se reemplazan por 25 casos largos con 3 preguntas cada uno: 12 de Danzas, 8 de Música y 5 de Artes escénicas, con datos de relleno y opciones de largo parejo. Artes plásticas no cambia.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la octava tanda. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Textos fuera del repo (contenido pago): cart/t25a_dan.py, t25b_mt.py, t25_art.py, inj_gen.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta y Chromium sin errores en las cuatro disciplinas; cada una ve solo sus casos.
+- Qué falta: el mismo formato en Psicotécnica y manual.
+
 ## 2026-12-21 (54) · Docentes: los 10 casos de Contexto rural y diferencial, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: las 30 preguntas del capítulo de contexto rural, territorial y diferencial (ctx), que ven todos los cargos, se reemplazan por 10 casos largos con 3 preguntas cada uno, con situación propia, datos de relleno y opciones de largo parejo.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la séptima tanda. Dijo «Publica».
