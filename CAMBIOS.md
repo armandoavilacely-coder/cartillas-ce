@@ -1,3 +1,9 @@
+## 2026-12-21 (53) · Docentes: casos de Orientador y de gobierno escolar, reescritos más largos y casuísticos (cartilla.enc)
+- Qué: 35 preguntas agregadas hoy se reemplazan por 12 casos largos: 8 de Docente orientador (esp-ori, 24 preguntas) y 4 de gobierno escolar para directivos (nor-dir, 11 preguntas). Las 5 preguntas sueltas de memoria sobre los consejos quedan dentro de casos.
+- Por qué: Claudia pidió preguntas más largas y casuísticas; es la sexta tanda. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Artículos 143 a 145 de la Ley 115 de 1994 y 1 de la Ley 1566 de 2012 comparados con fuentes oficiales. Textos fuera del repo (contenido pago): cart/t23a_ori.py, t23b_nor.py, inj_gen.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta y Chromium sin errores en Orientador, Rector, Coordinador y Director rural.
+- Qué falta: el mismo formato en contexto rural, Artes, Psicotécnica y manual.
+
 ## 2026-12-21 (52) · Docentes: casos de Preescolar y de evaluación en Primaria, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: 45 preguntas agregadas hoy se reemplazan por 15 casos largos con 3 preguntas cada uno: 8 de Preescolar (esp-pre), 3 de normas de Preescolar (esp-fpre) y 4 de evaluación y promoción en Primaria (esp-fpri). Las 6 preguntas sueltas de memoria sobre los Decretos 2247 y 1290 quedan dentro de casos.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la quinta tanda. Dijo «Publica».
