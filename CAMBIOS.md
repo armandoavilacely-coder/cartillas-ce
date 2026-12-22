@@ -1,3 +1,9 @@
+## 2026-12-22 (64) · Inicio: fechas vencidas del recuadro de Procuraduría (sitio.pak)
+- Qué: en index.html, el recuadro «Concurso Procuraduría 2026» tenía cuatro fechas de noviembre ya pasadas (17, 20, 27 y 30). Quedan dos: 31 dic, última fecha de los precios 2026; y 17 abr 2027, prueba escrita, fecha tentativa que anunció el procurador general, sin confirmar.
+- Por qué: decía «20 nov» como última fecha de los valores promocionales y a los clientes se les informa 31 de diciembre. Ariel confirmó que los precios actuales van hasta el 31 de diciembre de 2026.
+- Cómo: un solo reemplazo de texto; los demás archivos del paquete son idénticos.
+- Qué falta: el 1 de enero hay que quitar la línea del 31 de diciembre y poner los precios 2027, que Ariel aún no ha definido (referencia: salario mínimo 2027 +10,1 %; IPC anual de noviembre 6,62 %).
+
 ## 2026-12-22 (63) · Publicidad: 18 piezas nuevas del 22 al 27 de diciembre (cartilla.enc)
 - Qué: se reemplazan todas las publicaciones de la semana del 21 al 27 de diciembre por 18 nuevas, tres por día del 22 al 27 (Procuraduría, CAR o ESE 2, y Docentes), con imagen cuadrada, vertical y textos para todas las redes. La semana del 28 al 31 no cambia.
 - Por qué: Ariel pidió piezas nuevas para esos días y quitar los temas obvios (por ejemplo, qué es una ESE). Los temas ahora son figuras que se confunden en una prueba y casos con datos que distraen.
