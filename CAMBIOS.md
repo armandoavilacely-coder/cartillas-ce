@@ -1,3 +1,9 @@
+## 2026-12-22 (63) · Publicidad: 18 piezas nuevas del 22 al 27 de diciembre (cartilla.enc)
+- Qué: se reemplazan todas las publicaciones de la semana del 21 al 27 de diciembre por 18 nuevas, tres por día del 22 al 27 (Procuraduría, CAR o ESE 2, y Docentes), con imagen cuadrada, vertical y textos para todas las redes. La semana del 28 al 31 no cambia.
+- Por qué: Ariel pidió piezas nuevas para esos días y quitar los temas obvios (por ejemplo, qué es una ESE). Los temas ahora son figuras que se confunden en una prueba y casos con datos que distraen.
+- Cómo: solo cambia el JSON de pub-data; el resto de la cartilla es idéntico. Copia de la semana anterior en cart/publicidad-semana-21dic-v1.json. Generadores en herramientas/redes-2026-12-22/semana1b (local).
+- Qué falta: la explicación de los cuatro casos (22, 23, 24 y 25) se publica a las 9:00 p. m. desde la pestaña Respuesta a comentarios. Sigue pendiente confirmar que el precio cambia el 1 de enero (piezas del 28 al 31).
+
 ## 2026-12-22 (62) · Publicidad: semana del 25 al 31 de diciembre y pestañas nuevas (cartilla.enc)
 - Qué: entran 19 publicaciones de Procuraduría, CAR, ESE 2 y Docentes (del 25 al 31 de diciembre) y se quitan las anteriores al 22 de diciembre. Se conservan las 8 del 22 y 23. La ventana de cada publicación tiene tres pestañas nuevas: Primer comentario, Instagram, y TikTok y Reels.
 - Por qué: Ariel pidió renovar la sección, tres publicaciones por día de concursos distintos y textos para todas las redes. Las tarjetas de Navidad no le gustaron y pidió publicar sin ellas; por eso el 24 queda sin piezas y el 25 con una.
