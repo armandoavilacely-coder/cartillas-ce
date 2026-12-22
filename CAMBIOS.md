@@ -1,3 +1,9 @@
+## 2026-12-21 (57) · Docentes: la respuesta correcta ya no es la opción más larga en las preguntas anteriores (cartilla.enc)
+- Qué: se ajustó el texto de las opciones en 465 preguntas de Docentes donde la correcta era la más larga. En unas se acortó la correcta y en otras se completó una opción falsa. No cambian la pregunta, el caso ni la respuesta. En 7 de ellas también se quitaron frases de relleno entre paréntesis.
+- Por qué: regla de Claudia: la correcta nunca puede ser la opción más larga, porque delata la respuesta. Quedan 9, todas con respuestas numéricas. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Archivos fuera del repo (contenido pago): cart/largas.json, ed.txt, ap.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, las 3.260 preguntas comparadas antes y después (solo cambian las opciones ajustadas) y Chromium sin errores en los 23 cargos.
+- Qué falta: quitar las frases de relleno entre paréntesis en unas 140 preguntas anteriores, donde marcan opciones falsas, y emparejar las preguntas donde la correcta es la más corta.
+
 ## 2026-12-21 (56) · Docentes: casos de Psicotécnica y del manual, reescritos más largos y casuísticos (cartilla.enc)
 - Qué: 48 preguntas agregadas hoy se reemplazan por 16 casos largos con 3 preguntas cada uno: 8 de Psicotécnica (cc, disc psico, todos los cargos) y 8 del manual de funciones (manual, filtrados por cargo). Con esto quedan reescritas las 407 preguntas agregadas hoy.
 - Por qué: Claudia pidió preguntas más largas y casuísticas; es la novena y última tanda. Dijo «Publica».
