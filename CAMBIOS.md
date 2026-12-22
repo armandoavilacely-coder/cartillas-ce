@@ -1,3 +1,9 @@
+## 2026-12-22 (62) · Publicidad: semana del 25 al 31 de diciembre y pestañas nuevas (cartilla.enc)
+- Qué: entran 19 publicaciones de Procuraduría, CAR, ESE 2 y Docentes (del 25 al 31 de diciembre) y se quitan las anteriores al 22 de diciembre. Se conservan las 8 del 22 y 23. La ventana de cada publicación tiene tres pestañas nuevas: Primer comentario, Instagram, y TikTok y Reels.
+- Por qué: Ariel pidió renovar la sección, tres publicaciones por día de concursos distintos y textos para todas las redes. Las tarjetas de Navidad no le gustaron y pidió publicar sin ellas; por eso el 24 queda sin piezas y el 25 con una.
+- Cómo: solo cambia el JSON de pub-data y las pestañas de publicidad(); el resto de la cartilla es idéntico. Copia de las 120 anteriores en cart/publicidad-anterior-2026-12-22.json. Generadores en herramientas/redes-2026-12-22/semana1 (local).
+- Qué falta: las piezas del 28 al 31 dicen que el precio 2026 termina el 31 de diciembre; si el precio no cambia el 1 de enero hay que quitarlas antes del 28. El día anterior, revisar en la CNSC que las inscripciones de CAR sigan aplazadas (pieza del 30). Faltan los videos del 26 y 29 y las piezas del 1 al 15 de enero.
+
 ## 2026-12-22 (61) · El avance de una cuenta ya no pasa a otra en el mismo navegador (php.pak + cartilla.enc)
 - Qué: el avance guardado en el navegador queda marcado con su cuenta (ce-sync-own). Si entra otra, lo anterior se aparta (ce-bak-<cuenta>) y se carga solo lo que esa cuenta tiene en el servidor. En un equipo del administrador (cookie ce_nc), la cuenta de un cliente se abre en «Modo revisión»: se ve el avance y no se guarda nada.
 - Por qué: al abrir la cuenta de un cliente, el avance que había en el navegador del administrador se unía con el del cliente y se subía a su cuenta. Ariel pidió que el avance del cliente solo cambie cuando el cliente estudia, y dijo «Publica».
