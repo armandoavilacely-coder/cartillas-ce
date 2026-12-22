@@ -1,3 +1,9 @@
+## 2026-12-21 (58) · Docentes: fuera las frases de relleno que delataban las opciones falsas (cartilla.enc)
+- Qué: en 196 preguntas distintas de Docentes se quitaron frases de relleno de las opciones, como «(varios compañeros lo ven razonable)» o «porque así lo sugirieron varios colegas del área», y se pusieron razones propias de cada caso. En varias se acortó también la respuesta correcta, sin cambiar cuál es.
+- Por qué: esas frases aparecían solo en opciones falsas, así que permitían descartarlas sin estudiar. Dijo «Publica».
+- Cómo: reemplazo en el mismo lugar y con el mismo _o, para no mover el avance guardado. Archivos fuera del repo (contenido pago): cart/relleno.json, relleno2.json, ed_r.txt, ed_f2.txt, ap_r.py. Verificado: base idéntica a la publicada, ida y vuelta del cifrado correcta, las 3.260 preguntas comparadas (solo cambian las opciones ajustadas), ninguna frase de relleno restante y Chromium sin errores en los 23 cargos.
+- Qué falta: emparejar las preguntas donde la correcta es la opción más corta (945; en 554 la diferencia es de 6 letras o más).
+
 ## 2026-12-21 (57) · Docentes: la respuesta correcta ya no es la opción más larga en las preguntas anteriores (cartilla.enc)
 - Qué: se ajustó el texto de las opciones en 465 preguntas de Docentes donde la correcta era la más larga. En unas se acortó la correcta y en otras se completó una opción falsa. No cambian la pregunta, el caso ni la respuesta. En 7 de ellas también se quitaron frases de relleno entre paréntesis.
 - Por qué: regla de Claudia: la correcta nunca puede ser la opción más larga, porque delata la respuesta. Quedan 9, todas con respuestas numéricas. Dijo «Publica».
