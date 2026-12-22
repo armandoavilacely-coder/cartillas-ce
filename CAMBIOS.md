@@ -1,3 +1,9 @@
+## 2026-12-22 (60) · Ingreso con código: reintento automático cuando el hosting bloquea (php.pak)
+- Qué: en acceso/index.php, si el envío a /acceso/api.php recibe 409 o 406 sin JSON (filtro antibots de HostGator), la página lo reintenta hasta 6 veces antes de mostrar «No se pudo verificar».
+- Por qué: los clientes no podían entrar con su código. El 22 de diciembre, 6 de 10 envíos de prueba recibieron 409 con document.cookie="humans_21909=1". Los códigos y las cuentas estaban bien. Ariel dijo «Publica».
+- Cómo: envoltura de window.fetch solo en la página de ingreso y solo para /acceso/api.php. No cambia códigos, cuentas, límites de equipos ni de intentos. Probado con bloqueos simulados: entra tras 3 bloqueos, avisa si bloquea siempre y hace un solo envío cuando todo va normal.
+- Qué falta: que HostGator excluya /acceso/ y /suscribir.php de esa regla (es la solución de fondo; la pide Ariel). Este arreglo no cubre los formularios de otras páginas ni el aviso de Wompi.
+
 ## 2026-12-21 (59) · Docentes: la respuesta correcta ya no se delata por ser la más corta (cartilla.enc)
 - Qué: en 460 preguntas distintas de Docentes se completó la respuesta correcta cuando era 7 letras o más corta que todas las demás. En otras 10 opciones se terminó la frase, que estaba cortada. No cambia cuál es la correcta.
 - Por qué: una respuesta mucho más corta que las otras se reconoce sin estudiar. Dijo «Publica».
