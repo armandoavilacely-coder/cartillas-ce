@@ -1,3 +1,9 @@
+## 2026-12-22 (61) · El avance de una cuenta ya no pasa a otra en el mismo navegador (php.pak + cartilla.enc)
+- Qué: el avance guardado en el navegador queda marcado con su cuenta (ce-sync-own). Si entra otra, lo anterior se aparta (ce-bak-<cuenta>) y se carga solo lo que esa cuenta tiene en el servidor. En un equipo del administrador (cookie ce_nc), la cuenta de un cliente se abre en «Modo revisión»: se ve el avance y no se guarda nada.
+- Por qué: al abrir la cuenta de un cliente, el avance que había en el navegador del administrador se unía con el del cliente y se subía a su cuenta. Ariel pidió que el avance del cliente solo cambie cuando el cliente estudia, y dijo «Publica».
+- Cómo: CE_SYNC en la cartilla (dueño del avance, envía w = últimos 6 de la huella); api.php op sync rechaza (401) si w no es la cuenta abierta e ignora lo enviado en modo revisión; lib.php ce_revision(): las cuentas con el correo del administrador sí guardan; index.php envía «rev» y marca el ingreso nuevo (ce-sync-new). Probado en copia local con dos cuentas de ejemplo: 8 casos, sin mezcla.
+- Qué falta: no limpia lo que ya se mezcló antes de hoy; Ariel debe decir qué cuentas abrió. El curso de abogados (ce_abog_v1) guarda su avance aparte y todavía no marca el dueño en el navegador; en modo revisión el servidor tampoco lo guarda.
+
 ## 2026-12-22 (60) · Ingreso con código: reintento automático cuando el hosting bloquea (php.pak)
 - Qué: en acceso/index.php, si el envío a /acceso/api.php recibe 409 o 406 sin JSON (filtro antibots de HostGator), la página lo reintenta hasta 6 veces antes de mostrar «No se pudo verificar».
 - Por qué: los clientes no podían entrar con su código. El 22 de diciembre, 6 de 10 envíos de prueba recibieron 409 con document.cookie="humans_21909=1". Los códigos y las cuentas estaban bien. Ariel dijo «Publica».
