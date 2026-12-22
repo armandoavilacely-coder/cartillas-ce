@@ -1,3 +1,9 @@
+## 2026-12-21 (59) · Docentes: la respuesta correcta ya no se delata por ser la más corta (cartilla.enc)
+- Qué: en 460 preguntas distintas de Docentes se completó la respuesta correcta cuando era 7 letras o más corta que todas las demás. En otras 10 opciones se terminó la frase, que estaba cortada. No cambia cuál es la correcta.
+- Por qué: una respuesta mucho más corta que las otras se reconoce sin estudiar. Dijo «Publica».
+- Cómo: edición solo de la opción correcta, en el mismo lugar y con el mismo _o, para no mover el avance guardado. Archivos fuera del repo (contenido pago): cart/cortas.json, ec.txt, f3.json, f3.txt, ap_c.py. Verificado: las 3.260 preguntas comparadas (solo cambia una opción por pregunta ajustada), la correcta es la más larga solo en 9 respuestas numéricas y Chromium sin errores en los 23 cargos.
+- Qué falta: en 521 preguntas la correcta sigue siendo la más corta, pero por 7 letras o menos; casi no se nota.
+
 ## 2026-12-21 (58) · Docentes: fuera las frases de relleno que delataban las opciones falsas (cartilla.enc)
 - Qué: en 196 preguntas distintas de Docentes se quitaron frases de relleno de las opciones, como «(varios compañeros lo ven razonable)» o «porque así lo sugirieron varios colegas del área», y se pusieron razones propias de cada caso. En varias se acortó también la respuesta correcta, sin cambiar cuál es.
 - Por qué: esas frases aparecían solo en opciones falsas, así que permitían descartarlas sin estudiar. Dijo «Publica».
