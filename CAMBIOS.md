@@ -1,3 +1,9 @@
+## 2026-12-23 (73) · CAR: capítulos para conductores y servicios generales (cartilla.enc)
+- Qué: dos capítulos nuevos en el nivel asistencial. «El oficio del conductor»: 6 lecciones y 17 preguntas. «Servicios generales y apoyo logístico»: 5 lecciones y 14 preguntas. Cada uno aparece como tema de la convocatoria en los empleos que tienen esas funciones y como recomendado en los cercanos. En esos empleos, el núcleo «Herramientas del puesto» sube al segundo lugar.
+- Por qué: estos empleos solo tenían una lección propia (el PESV), y ya hay clientes comprando CAR.
+- Cómo: herramientas/car/arma40.py y la lista de empleos según las funciones de su manual. El texto de las lecciones no se guarda en el repositorio. Son capítulos aparte para no mover el avance guardado de los demás. Tres opciones por pregunta y la correcta nunca es la más larga.
+- Falta: lección para quien maneja lancha y las 256 preguntas viejas en que la correcta es la más larga.
+
 ## 2026-12-23 (72) · Quiénes somos pasa a /guias/quienes-somos (sitio.pak)
 - Qué: la página nueva se mueve de la raíz a guias/quienes-somos.html y se corrigen el enlace del inicio, el canonical y sitemap.xml.
 - Por qué: en la raíz daba 404. El actualizador del servidor solo instala páginas nuevas en guias/ y concursos/ (ya estaba anotado en este historial).
