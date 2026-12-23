@@ -1,3 +1,9 @@
+## 2026-12-23 (68) · Menú oscuro: el logo va sin recuadro blanco (php.pak)
+- Qué: en acceso/api.php (estilos del menú azul oscuro de guías, noticias y cargos) se quita el bloque blanco detrás del logo y se usa la versión del logo para fondo oscuro. Entre 641 y 819 px el logo mide 124x35 y ya no se aplasta a 36 px.
+- Por qué: con el logo nuevo el recuadro blanco se veía muy grande y, en modo oscuro, las letras claras se perdían sobre él.
+- Cómo: tres reglas de CSS. Probado a 320, 360, 390, 660, 768, 1024 y 1366 px, sin desbordes.
+- Qué falta: entre 641 y unos 700 px los botones bajan a una segunda línea.
+
 ## 2026-12-23 (67) · Logo nuevo en la cartilla y en 30 piezas de publicidad (cartilla.enc)
 - Qué: logo nuevo de Concursos del Estado (edificio, documento y visto bueno, con letra Plus Jakarta Sans ExtraBold) en el menú, la portada y el acceso de la cartilla. Las 30 piezas del 22 al 31 de diciembre salen con ese logo, más grande y con más espacio respecto al nombre del concurso. En 14 de ellas el botón «Empieza gratis» pasa a «Simulacro gratis».
 - Por qué: el logo anterior se veía muy pequeño y en el celular salía sin el nombre. Ariel aprobó el diseño el 23 de diciembre y pidió que no quedara pegado a las otras letras. También pidió no decir «gratis» sin aclarar a qué.
