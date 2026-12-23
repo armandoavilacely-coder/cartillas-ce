@@ -1,3 +1,9 @@
+## 2026-12-23 (69) · CAR: portada por núcleos y ruta por cada empleo (cartilla.enc)
+- Qué: la portada y «Mis lecciones» de CAR toman el formato de Procuraduría: hasta 8 núcleos con franja de color, capítulos numerados dentro de cada núcleo, primero los que pide el empleo, y un cuadro «Tu cargo en N núcleos» con las áreas del cargo. Los 1.389 empleos se clasifican en 28 áreas según el propósito, las funciones y los conocimientos de su manual, y esas áreas suman capítulos a «Tema de tu convocatoria». El capítulo de presupuesto y contratación (n-fin) entra al nivel asistencial, solo para los empleos que lo necesitan.
+- Por qué: ya hay clientes comprando CAR y Ariel pidió estructurar la cartilla por cada cargo. La portada numeraba los capítulos en desorden y al menos 40 empleos recibían muy pocas lecciones propias.
+- Cómo: herramientas/car (fam.py, ruta.py, car_nuc.js, car_ruta.js, arma_car.py). El código se inserta antes de window.CARRUN en s-car y se regenera br-car. No se mueven lecciones ni preguntas, así que el avance guardado se conserva. Probado en el navegador con los 1.389 empleos.
+- Qué falta: en 256 de 628 preguntas la correcta es la opción más larga; 250 tienen cuatro opciones; 265 no traen caso. Ampliar planeación, control interno, transparencia, disciplinario, talento humano, conducción, seguridad en el trabajo y servicios generales. Lecciones de cobro coactivo, laboratorio, cartografía y almacén. Reglas de cada corporación (hoy solo las de Corpoboyacá).
+
 ## 2026-12-23 (68) · Menú oscuro: el logo va sin recuadro blanco (php.pak)
 - Qué: en acceso/api.php (estilos del menú azul oscuro de guías, noticias y cargos) se quita el bloque blanco detrás del logo y se usa la versión del logo para fondo oscuro. Entre 641 y 819 px el logo mide 124x35 y ya no se aplasta a 36 px.
 - Por qué: con el logo nuevo el recuadro blanco se veía muy grande y, en modo oscuro, las letras claras se perdían sobre él.
