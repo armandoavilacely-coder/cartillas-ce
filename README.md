@@ -5,6 +5,8 @@
 Lee primero CAMBIOS.md (al final están los cambios más recientes). En cada commit agrega una entrada con: QUÉ SE HIZO, POR QUÉ, CÓMO SE HIZO y QUÉ FALTA. Así la otra IA sabe en qué vamos.
 
 ### Reglas que pidió Ariel (vigentes)
+- Logo vigente desde el 23 dic 2026: usar siempre herramientas/logo/lk.py (lockup para el logo completo, solo para el edificio). No dibujar el logo anterior. Dejar aire entre el logo y cualquier otro texto.
+- No decir «gratis» sin aclarar a qué: «simulacro gratis», «ebook gratis».
 - No publicar cambios visuales sin mostrarle antes una maqueta (captura) y esperar su aprobación.
 - El menú superior debe ser idéntico en todas las páginas.
 - Lecciones nuevas: definición de términos, norma citada y explicación pedagógica; marcar "nuevo". Preguntas siempre de casos (situacionales), no de memoria.
