@@ -1,3 +1,9 @@
+## 2026-12-23 (74) · CAR: preguntas sin pistas y con tres opciones (cartilla.enc)
+- Qué: en las 659 preguntas distintas de CAR la correcta ya no es la opción más larga (256 lo eran) y todas tienen tres opciones (249 tenían cuatro). En el cuestionario de cada capítulo se quitan las preguntas armadas de forma automática con las fichas: ponían como opciones las respuestas de otras preguntas, con su explicación. Donde hay menos de diez preguntas, el texto dice cuántas son.
+- Por qué: la respuesta se podía adivinar por el largo o por el tema, y la prueba real trae tres opciones parecidas.
+- Cómo: herramientas/car/arma41.py. El banco de contenidos no se guarda en el repositorio. No cambian los enunciados, las explicaciones ni el orden de las preguntas, así que el avance se conserva.
+- Falta: los otros concursos usan el mismo generador de fichas en sus cuestionarios; hay que revisarlos.
+
 ## 2026-12-23 (73) · CAR: capítulos para conductores y servicios generales (cartilla.enc)
 - Qué: dos capítulos nuevos en el nivel asistencial. «El oficio del conductor»: 6 lecciones y 17 preguntas. «Servicios generales y apoyo logístico»: 5 lecciones y 14 preguntas. Cada uno aparece como tema de la convocatoria en los empleos que tienen esas funciones y como recomendado en los cercanos. En esos empleos, el núcleo «Herramientas del puesto» sube al segundo lugar.
 - Por qué: estos empleos solo tenían una lección propia (el PESV), y ya hay clientes comprando CAR.
