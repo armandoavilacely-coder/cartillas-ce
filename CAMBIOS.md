@@ -1,3 +1,7 @@
+## 2026-12-23 (72) · Quiénes somos pasa a /guias/quienes-somos (sitio.pak)
+- Qué: la página nueva se mueve de la raíz a guias/quienes-somos.html y se corrigen el enlace del inicio, el canonical y sitemap.xml.
+- Por qué: en la raíz daba 404. El actualizador del servidor solo instala páginas nuevas en guias/ y concursos/ (ya estaba anotado en este historial).
+
 ## 2026-12-23 (71) · Inicio nuevo: fondos claros y la mitad de largo (sitio.pak)
 - Qué: index.html pasa de 24 a unas 12 pantallas de celular. Orden: buscador, los cuatro concursos con precio, cuatro pasos, la cartilla por dentro, lo que se usa sin pagar, testimonios y quiénes somos, precios, preguntas y avisos. Las diez franjas oscuras quedan claras. Página nueva /quienes-somos con misión, visión, valores y compromiso.
 - Qué se corrigió: Docentes ya tiene su lugar en el inicio; ESE 2 muestra técnico y profesional, que ya se venden; se quita la DIAN del inicio, porque ese concurso terminó; el simulacro gratis dice 30 preguntas; se quita el aviso «31 dic, última fecha de los precios 2026»; se quita un testimonio que sonaba a promesa. El saludo de Rocky y el botón de compartir esperan a que la persona baje, para no tapar el buscador. En términos y privacidad el pie se leía oscuro sobre oscuro.
