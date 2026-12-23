@@ -1,3 +1,9 @@
+## 2026-12-23 (76) · Procuraduría: 34 casos reescritos, 102 preguntas (cartilla.enc)
+- Qué: primera tanda. Casos de Constitución, CPACA, petición y tutela, contratación y derechos humanos, y uno de cada uno de estos capítulos: Procuraduría, atención al usuario, gestión documental, disciplinario, conciliación y financiero. Enunciados más largos con datos que distraen, tres opciones creíbles, la correcta no es la más larga y las explicaciones que solo citaban un documento ahora dicen el porqué.
+- Por qué: la revisión de contenidos encontró 498 preguntas de casos con la correcta como opción más larga y muchos enunciados muy cortos; se podía acertar sin saber el tema.
+- Cómo: módulo pgn_casos_2027.js al final del motor. Cambia caso, opciones y explicación por huella del texto anterior y guarda ese texto en c0, porque los quiz por lección buscan sus preguntas con esa huella. Las tandas siguientes van en el mismo módulo.
+- Falta: 267 casos de Procuraduría; después ESE 2 y Docentes.
+
 ## 2026-12-23 (75) · Aviso de precios en el inicio y cuestionarios sin pistas (sitio.pak y cartilla.enc)
 - Qué: (1) el inicio avisa que los precios 2026 van hasta el 31 de diciembre y suben el 1 de enero de 2027; el aviso se oculta solo ese día. (2) En los cuestionarios por capítulo de Procuraduría, Docentes, ESE 2 y DIAN se quitan las preguntas armadas con las fichas, que ponían como opciones las respuestas de otras preguntas. Solo se usan si un capítulo queda con menos de cinco.
 - Por qué: Ariel confirmó el alza para el 1 de enero y ya lo anuncia en redes; la página debe decir lo mismo. En los cuestionarios la respuesta se adivinaba por el tema.
