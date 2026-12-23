@@ -1,3 +1,9 @@
+## 2026-12-23 (75) · Aviso de precios en el inicio y cuestionarios sin pistas (sitio.pak y cartilla.enc)
+- Qué: (1) el inicio avisa que los precios 2026 van hasta el 31 de diciembre y suben el 1 de enero de 2027; el aviso se oculta solo ese día. (2) En los cuestionarios por capítulo de Procuraduría, Docentes, ESE 2 y DIAN se quitan las preguntas armadas con las fichas, que ponían como opciones las respuestas de otras preguntas. Solo se usan si un capítulo queda con menos de cinco.
+- Por qué: Ariel confirmó el alza para el 1 de enero y ya lo anuncia en redes; la página debe decir lo mismo. En los cuestionarios la respuesta se adivinaba por el tema.
+- Cómo: herramientas/inicio/aviso.py y herramientas/car/arma42.py. La copia comprimida de cada motor se regenera.
+- Falta: opciones en que la correcta es la más larga y preguntas con cuatro opciones en Procuraduría, Docentes y ESE 2.
+
 ## 2026-12-23 (74) · CAR: preguntas sin pistas y con tres opciones (cartilla.enc)
 - Qué: en las 659 preguntas distintas de CAR la correcta ya no es la opción más larga (256 lo eran) y todas tienen tres opciones (249 tenían cuatro). En el cuestionario de cada capítulo se quitan las preguntas armadas de forma automática con las fichas: ponían como opciones las respuestas de otras preguntas, con su explicación. Donde hay menos de diez preguntas, el texto dice cuántas son.
 - Por qué: la respuesta se podía adivinar por el largo o por el tema, y la prueba real trae tres opciones parecidas.
