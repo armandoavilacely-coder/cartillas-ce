@@ -1,3 +1,8 @@
+## 2026-12-24 (77) · Procuraduría: cifras de Disciplinario al texto vigente (cartilla.enc)
+- Qué: dos lecciones y tres casos usaban el texto original de la Ley 1952 de 2019. Se corrigen con la Ley 2094 de 2021: indagación previa de seis meses (decía tres), audiencia del juicio verbal entre 10 y 20 días después del auto de citación (decía 5 a 15), inhabilidad de 8 a 10 años por falta gravísima con culpa gravísima (decía 5 a 10), sanciones de faltas graves y leves, y juicio ordinario o verbal ante un funcionario distinto. Los tres casos quedan además con enunciado largo y opciones creíbles.
+- Por qué: el módulo de estudio de donde salieron es anterior a la reforma, y otras lecciones de la cartilla ya traían las cifras correctas. Un aspirante podía estudiar un dato equivocado.
+- Cómo: herramientas/pgn/arma44.py; los textos de las lecciones no van en el repositorio. Fuente: Ley 2094 de 2021 en Régimen Legal de Bogotá y en el normograma de MinTIC (arts. 47, 48, 208, 213 y 225 a 230 del Código).
+
 ## 2026-12-23 (76) · Procuraduría: 34 casos reescritos, 102 preguntas (cartilla.enc)
 - Qué: primera tanda. Casos de Constitución, CPACA, petición y tutela, contratación y derechos humanos, y uno de cada uno de estos capítulos: Procuraduría, atención al usuario, gestión documental, disciplinario, conciliación y financiero. Enunciados más largos con datos que distraen, tres opciones creíbles, la correcta no es la más larga y las explicaciones que solo citaban un documento ahora dicen el porqué.
 - Por qué: la revisión de contenidos encontró 498 preguntas de casos con la correcta como opción más larga y muchos enunciados muy cortos; se podía acertar sin saber el tema.
