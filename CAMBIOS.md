@@ -1,3 +1,8 @@
+## 2026-12-24 (78) · Email marketing: plantilla «Navidad 2026» con su imagen (cartilla.enc y sitio.pak)
+- Qué: plantilla nueva en Admin → Comunicación → Email marketing, «🎄 Navidad 2026 (saludo, sin ofertas)», con asunto, texto con {nombre} e imagen og-navidad-2026.png (1200x760) en la raíz del sitio.
+- Por qué: Ariel pidió un correo de Navidad y Año Nuevo listo para enviar a sus clientes. Va sin precios ni botón de compra, para que sea un saludo y no un mensaje de mercadeo.
+- Cómo: una entrada en MSG_TPL y otra en MSG_IMG del panel. No se envía nada al publicar.
+
 ## 2026-12-24 (77) · Procuraduría: cifras de Disciplinario al texto vigente (cartilla.enc)
 - Qué: dos lecciones y tres casos usaban el texto original de la Ley 1952 de 2019. Se corrigen con la Ley 2094 de 2021: indagación previa de seis meses (decía tres), audiencia del juicio verbal entre 10 y 20 días después del auto de citación (decía 5 a 15), inhabilidad de 8 a 10 años por falta gravísima con culpa gravísima (decía 5 a 10), sanciones de faltas graves y leves, y juicio ordinario o verbal ante un funcionario distinto. Los tres casos quedan además con enunciado largo y opciones creíbles.
 - Por qué: el módulo de estudio de donde salieron es anterior a la reforma, y otras lecciones de la cartilla ya traían las cifras correctas. Un aspirante podía estudiar un dato equivocado.
