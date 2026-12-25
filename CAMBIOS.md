@@ -1,3 +1,8 @@
+## 2026-12-25 (79) · Publicidad: un caso por concurso cada mañana, del 26 al 31 de diciembre (cartilla.enc)
+- Qué: 24 publicaciones nuevas en Admin → Publicidad (Procuraduría 6:00, CAR 6:20, Docentes 6:40 y ESE 2 7:00 a. m.), cada una con imagen, historia, textos por red y la respuesta para las 9:00 p. m. Las piezas de Procuraduría de las 7:00 a. m. pasan a las 2:00 p. m. entre el 26 y el 31.
+- Por qué: Ariel vio que las preguntas traen más comentarios y pidió un caso por concurso para la página y los grupos todos los días a primera hora.
+- Cómo: solo cambia el bloque de datos pub-data; no se toca el código del panel ni el contenido de estudio. Los casos del 27 al 31 están adaptados de preguntas de las cartillas, por pedido de Ariel; los cuatro del 26 son nuevos.
+
 ## 2026-12-24 (78) · Email marketing: plantilla «Navidad 2026» con su imagen (cartilla.enc y sitio.pak)
 - Qué: plantilla nueva en Admin → Comunicación → Email marketing, «🎄 Navidad 2026 (saludo, sin ofertas)», con asunto, texto con {nombre} e imagen og-navidad-2026.png (1200x760) en la raíz del sitio.
 - Por qué: Ariel pidió un correo de Navidad y Año Nuevo listo para enviar a sus clientes. Va sin precios ni botón de compra, para que sea un saludo y no un mensaje de mercadeo.
