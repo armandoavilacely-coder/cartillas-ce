@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: tercera tanda de 30 lecciones ilustradas
+- **Qué:** pasan al formato ilustrado 10 lecciones de preescolar, 14 de primaria (incluidas las de matemáticas, lenguaje, ciencias, sociales y pensamiento computacional) y 6 del manual de secundaria. Las tablas pasan a tarjetas con ícono.
+- **Por qué:** continuar el formato aprobado, en tandas de 30. Los artículos literales no cambian; las tablas se leían apretadas en el celular.
+
 ## 2026-12-26 · Docentes: segunda tanda de 30 lecciones ilustradas
 - **Qué:** pasan al formato ilustrado 6 lecciones del manual y antecedentes de directivos, 12 del orientador, 4 de antecedentes del docente de aula, 4 del manual de preescolar y primaria, 2 de gestión académica y 2 de preescolar. Los ejemplos con cuentas se ven como un recibo con el total.
 - **Por qué:** continuar el formato aprobado, en tandas de 30. Los artículos literales no cambian; las tablas de cuentas partían palabras en el celular.
