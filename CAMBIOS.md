@@ -1,3 +1,10 @@
+## 2026-12-26 (84) · Docentes: tanda 3, manual de secundaria y títulos por área (cartilla.enc)
+
+- Qué: 21 lecciones del manual de secundaria quedan con definición, norma literal, qué significa, precisiones, caso y clave. Las 17 áreas traen su lista completa de títulos. Llevan "Nuevo".
+- Qué: se completan títulos que faltaban (Tecnología: administración de sistemas de información y administración comercial y de sistemas; Educación Física: entrenamiento deportivo o administración deportiva) y se arregla la lista de Ciencias Económicas, que mezclaba licenciaturas con títulos profesionales.
+- Qué: en Derecho se explica que no habilita Sociales y que en Económicas hubo una inclusión provisional, por lo que se debe confirmar en la OPEC.
+- Por qué: un aspirante podía descartarse o inscribirse mal con la lista incompleta.
+
 ## 2026-12-26 (83) · Docentes: tanda 2, orientador, preescolar y primaria, y preescolar al Decreto 1411 de 2022 (cartilla.enc)
 
 - Qué: 19 lecciones de orientador, preescolar, primaria y funciones de secundaria quedan con definición, norma literal, qué significa, precisiones, caso y clave. Se listan completas las 15 funciones de orientador, las 29 generales de aula y las específicas de cada nivel. Llevan "Nuevo".
