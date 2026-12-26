@@ -1,3 +1,9 @@
+## 2026-12-26 (86) · Docentes: tanda 5, el concurso, el manual y los antecedentes por cargo (cartilla.enc)
+
+- Qué: 30 lecciones comunes y de antecedentes quedan con definición, norma literal, qué significa, precisiones, caso resuelto y clave. Las cinco tablas de antecedentes (aula, orientador, rector, coordinador y director rural) traen un ejemplo con cuentas y su aporte al puntaje final. Llevan "Nuevo".
+- Qué: en derechos de participación se avisa que el Decreto 1075 fija 1,32 UVT y el acuerdo habla de salarios diarios, y que vale la suma que publique la CNSC.
+- Por qué: eran resúmenes cortos, sin norma ni ejemplos, y son los temas que más preguntan los aspirantes.
+
 ## 2026-12-26 (85) · Docentes: tanda 4, preescolar, primaria y saber disciplinar de primaria (cartilla.enc)
 
 - Qué: 24 lecciones de preescolar y primaria ganan definición, artículos literales, precisiones, caso resuelto y clave, y conservan sus tablas, mapas y ejemplos. Los objetivos de los artículos 16 y 21 de la Ley 115 quedan completos. Llevan "Nuevo".
