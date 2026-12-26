@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: títulos más visibles y lecciones ilustradas (coordinador)
+- **Qué:** títulos y subtítulos de las lecciones con un punto más de tamaño, en negrilla y con el color del capítulo. Seis lecciones del coordinador pasan al formato ilustrado: escena en 3D, "En un minuto", mapa mental o cifras, cuadro comparativo, pasos, caso en conversación, clave de examen y preguntas para tocar. Se ajustan los colores para el modo oscuro.
+- **Por qué:** el usuario pidió una lectura más clara y un aprendizaje más rápido. Los artículos literales y las precisiones no cambian. Las ilustraciones se guardan una sola vez y se reutilizan para no aumentar el peso de la cartilla.
+
 ## 2026-12-26 (86) · Docentes: tanda 5, el concurso, el manual y los antecedentes por cargo (cartilla.enc)
 
 - Qué: 30 lecciones comunes y de antecedentes quedan con definición, norma literal, qué significa, precisiones, caso resuelto y clave. Las cinco tablas de antecedentes (aula, orientador, rector, coordinador y director rural) traen un ejemplo con cuentas y su aporte al puntaje final. Llevan "Nuevo".
