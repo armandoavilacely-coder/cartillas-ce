@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: lecciones ilustradas del rector y glosarios corregidos
+- **Qué:** seis lecciones del rector pasan al formato ilustrado (escena, "En un minuto", mapas, cuadros, pasos, caso en conversación, clave y preguntas para tocar). Los glosarios de las lecciones de Docentes vuelven a separar cada término de su definición.
+- **Por qué:** continuar el formato aprobado para coordinador. El filtro de texto quitaba las etiquetas del glosario y las palabras salían pegadas. Los artículos literales y las precisiones no cambian.
+
 ## 2026-12-26 · Docentes: títulos más visibles y lecciones ilustradas (coordinador)
 - **Qué:** títulos y subtítulos de las lecciones con un punto más de tamaño, en negrilla y con el color del capítulo. Seis lecciones del coordinador pasan al formato ilustrado: escena en 3D, "En un minuto", mapa mental o cifras, cuadro comparativo, pasos, caso en conversación, clave de examen y preguntas para tocar. Se ajustan los colores para el modo oscuro.
 - **Por qué:** el usuario pidió una lectura más clara y un aprendizaje más rápido. Los artículos literales y las precisiones no cambian. Las ilustraciones se guardan una sola vez y se reutilizan para no aumentar el peso de la cartilla.
