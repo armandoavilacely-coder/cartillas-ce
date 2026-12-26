@@ -1,3 +1,8 @@
+## 2026-12-26 · Procuraduría: corrección de la ficha del cargo 260 (Sustanciador 4SU-08) y de propósitos cortados
+- **Qué:** en la convocatoria 260-2026 se ponen completos el propósito, los procesos y la ubicación de los 41 cargos por dependencia y ciudad, y se retira el núcleo de conocimientos comunes, porque la convocatoria dice "No aplica". Lo mismo se aplica a la convocatoria 364, que también dice "No aplica". En otras 144 convocatorias el propósito, que salía cortado a mitad de frase, vuelve a mostrarse completo con el texto del manual.
+- **Por qué:** al comparar la cartilla con el PDF oficial (Resolución 243 de 2026, versión 4) la ficha mostraba datos cortados y capítulos que la convocatoria no exige.
+- **Queda pendiente:** 50 convocatorias siguen con el propósito cortado y hay que revisarlas una por una con su PDF; en otras 12 los procesos también salen incompletos.
+
 ## 2026-12-26 · Docentes: novena tanda de 30 lecciones ilustradas (directivos y orientadores)
 - **Qué:** pasan al formato ilustrado 5 lecciones del coordinador, 8 del director rural, 16 del orientador y 1 de preescolar. Se aclara quién aprueba el SIEE: pasa por el consejo académico (Decreto 1075, artículo 2.3.3.3.3.11, numeral 1) y se aprueba en sesión del consejo directivo (artículo 2.3.3.3.3.8, numeral 3), en la lección y en la explicación de una pregunta. Se pone el texto literal de la función 2 del orientador, que tenía una cita equivocada, y se precisa la definición de situaciones Tipo III. Se retira de dos lecciones del orientador el texto que repetía otras lecciones.
 - **Por qué:** seguir con el formato aprobado y corregir citas. Con esta tanda quedan ilustradas todas las lecciones de directivos y de orientadores.
