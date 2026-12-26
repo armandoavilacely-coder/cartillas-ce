@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: 30 lecciones ilustradas (el concurso, el manual y directivos)
+- **Qué:** pasan al formato ilustrado las 18 lecciones sobre el concurso, 5 del manual común, 2 del manual de directivos, 4 del director rural y 1 del coordinador. Nuevos recursos: barras con el peso de cada prueba y rutas paso a paso.
+- **Por qué:** el usuario aprobó el formato y pidió tandas de 30. Los artículos literales, las explicaciones y las precisiones no cambian. Se aclara la excepción del artículo 35 de la Ley 1098 para menores de 15 años.
+
 ## 2026-12-26 · Docentes: lecciones ilustradas del rector y glosarios corregidos
 - **Qué:** seis lecciones del rector pasan al formato ilustrado (escena, "En un minuto", mapas, cuadros, pasos, caso en conversación, clave y preguntas para tocar). Los glosarios de las lecciones de Docentes vuelven a separar cada término de su definición.
 - **Por qué:** continuar el formato aprobado para coordinador. El filtro de texto quitaba las etiquetas del glosario y las palabras salían pegadas. Los artículos literales y las precisiones no cambian.
