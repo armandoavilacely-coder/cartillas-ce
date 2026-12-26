@@ -1,3 +1,9 @@
+## 2026-12-26 (82) · Docentes: 22 lecciones de directivos rehechas y normas al día (cartilla.enc)
+
+- Qué: 22 lecciones de rector, coordinador, director rural y manual quedan con definición, artículos literales, qué significa, precisiones, caso resuelto y clave de examen. Se listan completas las 24 funciones de rector y director rural y las 17 de coordinador. Llevan "Nuevo".
+- Qué: la jornada laboral pasa al texto del Decreto 277 de 2025 (6 horas de permanencia continua) en la lección y en una pregunta; en el artículo 84 de la Ley 115 y en el artículo 10 de la Ley 715 se quitan frases declaradas inexequibles.
+- Por qué: esas lecciones solo nombraban la norma y algunas usaban texto que ya no rige.
+
 ## 2026-12-26 (81) · La encuesta pasa a /guias/encuesta y guarda por suscribir.php (sitio.pak y php.pak)
 - Qué: encuesta.html pasa a guias/encuesta.html; el guardado entra en suscribir.php (op "encuesta") y las preguntas van dentro de suscribir.php y admin/index.php; se quitan _encuesta.php y responder-encuesta.php; 404.html lleva de /encuesta a /guias/encuesta.
 - Por qué: con la entrada (80) la página daba 404. actualizar.php solo instala páginas nuevas en guias/ y concursos/, y no acepta PHP nuevos. La imagen ya programada en redes dice /encuesta, por eso se conserva esa dirección.
