@@ -1,3 +1,9 @@
+## 2026-12-26 (83) · Docentes: tanda 2, orientador, preescolar y primaria, y preescolar al Decreto 1411 de 2022 (cartilla.enc)
+
+- Qué: 19 lecciones de orientador, preescolar, primaria y funciones de secundaria quedan con definición, norma literal, qué significa, precisiones, caso y clave. Se listan completas las 15 funciones de orientador, las 29 generales de aula y las específicas de cada nivel. Llevan "Nuevo".
+- Qué: las lecciones y preguntas de preescolar pasan del Decreto 2247 de 1997 al Decreto 1411 de 2022, que lo reemplazó en el Decreto 1075. Se limpian 11 enunciados que empezaban con un pedazo de texto suelto.
+- Por qué: las lecciones solo resumían la norma y la de preescolar ya no está vigente.
+
 ## 2026-12-26 (82) · Docentes: 22 lecciones de directivos rehechas y normas al día (cartilla.enc)
 
 - Qué: 22 lecciones de rector, coordinador, director rural y manual quedan con definición, artículos literales, qué significa, precisiones, caso resuelto y clave de examen. Se listan completas las 24 funciones de rector y director rural y las 17 de coordinador. Llevan "Nuevo".
