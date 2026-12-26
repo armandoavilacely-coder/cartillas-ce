@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: cuarta tanda de 30 lecciones ilustradas
+- **Qué:** pasan al formato ilustrado los títulos habilitantes de 16 áreas de secundaria, con un mapa de las familias de títulos de cada lista; 8 lecciones del concurso (reclamaciones, ajustes razonables, experiencia, desempate, período de prueba y Decreto 1814); 5 del manual, y los límites para asignar funciones. Esas 14 estrenan definición, precisiones y caso resuelto.
+- **Por qué:** cerrar los bloques del concurso y del manual con el formato aprobado. Los artículos literales no cambian.
+
 ## 2026-12-26 · Docentes: tercera tanda de 30 lecciones ilustradas
 - **Qué:** pasan al formato ilustrado 10 lecciones de preescolar, 14 de primaria (incluidas las de matemáticas, lenguaje, ciencias, sociales y pensamiento computacional) y 6 del manual de secundaria. Las tablas pasan a tarjetas con ícono.
 - **Por qué:** continuar el formato aprobado, en tandas de 30. Los artículos literales no cambian; las tablas se leían apretadas en el celular.
