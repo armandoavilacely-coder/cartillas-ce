@@ -1,3 +1,8 @@
+## 2026-12-26 (85) · Docentes: tanda 4, preescolar, primaria y saber disciplinar de primaria (cartilla.enc)
+
+- Qué: 24 lecciones de preescolar y primaria ganan definición, artículos literales, precisiones, caso resuelto y clave, y conservan sus tablas, mapas y ejemplos. Los objetivos de los artículos 16 y 21 de la Ley 115 quedan completos. Llevan "Nuevo".
+- Por qué: explicaban bien el aula, pero no traían la norma literal ni las precisiones que cambian la respuesta.
+
 ## 2026-12-26 (84) · Docentes: tanda 3, manual de secundaria y títulos por área (cartilla.enc)
 
 - Qué: 21 lecciones del manual de secundaria quedan con definición, norma literal, qué significa, precisiones, caso y clave. Las 17 áreas traen su lista completa de títulos. Llevan "Nuevo".
