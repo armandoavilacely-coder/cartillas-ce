@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: octava tanda de 30 lecciones ilustradas (directivos)
+- **Qué:** pasan al formato ilustrado 8 lecciones de gestión y Guía 34, 7 de funciones del rector y director, 6 de funciones del coordinador, 7 propias del rector y 2 del coordinador. En «Convivencia: la ruta que debes activar tú» se cambia un artículo que no correspondía (era de primera infancia) por la Ley 1620, artículo 31, y el Decreto 1965, artículo 43. En el caso del techo dañado, proteger a los estudiantes pasa a ser el primer paso. Se aclara qué hace el Consejo Académico y qué hace el Consejo Directivo ante un reclamo de evaluación.
+- **Por qué:** seguir con el formato aprobado y corregir lo que no ajustaba. Ariel autorizó publicar las tandas de lecciones sin pedirle permiso cada vez.
+
 ## 2026-12-26 · Docentes: séptima tanda de 30 lecciones ilustradas
 - **Qué:** pasan al formato ilustrado las 21 lecciones que faltaban de competencias, ética, psicotécnica y entrevista (comunes a todos los cargos) y 9 de gestión de directivos. En las lecciones de directivos había 23 títulos sin texto debajo; ahora llevan los artículos literales (Decreto Ley 1278, Leyes 115, 715, 1581, 1620 y 1755, y Decreto 1075). Se cambian por el texto literal los artículos 4 y 6 del Decreto Ley 1278 y el 33 de la Ley 1098. Se retira el ISCE y se actualizan los grados de las pruebas Saber.
 - **Por qué:** seguir con el formato aprobado y completar contenido que faltaba. Con esta tanda quedan ilustradas todas las lecciones comunes a los cuatro cargos.
