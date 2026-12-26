@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: sexta tanda de 30 lecciones ilustradas
+- **Qué:** pasan al formato ilustrado las 3 lecciones que faltaban de razonamiento cuantitativo y comprensión lectora, las 25 de convivencia, inclusión, evaluación y talleres de casos, y 2 competencias de la entrevista (liderazgo y comunicación). Se agregan los artículos literales del Decreto 1075 de 2015 sobre evaluación de estudiantes (objeto, propósitos, contenido del SIEE, escala, promoción y promoción anticipada). Se corrige el tercer propósito de la evaluación en las lecciones y en dos preguntas, y se retira el video «Evaluar para aprender», que lo decía mal.
+- **Por qué:** seguir con el formato aprobado y ajustar el texto a la norma: el tercer propósito es apoyar a los estudiantes con debilidades y con desempeños superiores, no revisar la práctica del docente.
+
 ## 2026-12-26 · Docentes: evaluación de desempeño con la norma vigente
 - **Qué:** se rehacen las 5 lecciones de evaluación de desempeño, en formato ilustrado, con el Decreto 1075 de 2015 (que compila el Decreto 3782 de 2007) y el artículo 29 del Decreto Ley 1278: siete principios, 70 % funcionales y 30 % comportamentales, escala de 1 a 100, evidencias, notificación, recursos y consecuencias. Se cambian tres preguntas y se ajustan otras cuatro.
 - **Por qué:** explicaban el instrumento anterior, con aspectos de 1 a 6 y un máximo de 84 puntos. Una pregunta daba por satisfactorio un resultado de 55 puntos, que hoy es no satisfactorio.
