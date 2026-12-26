@@ -1,3 +1,8 @@
+## 2026-12-26 (81) · La encuesta pasa a /guias/encuesta y guarda por suscribir.php (sitio.pak y php.pak)
+- Qué: encuesta.html pasa a guias/encuesta.html; el guardado entra en suscribir.php (op "encuesta") y las preguntas van dentro de suscribir.php y admin/index.php; se quitan _encuesta.php y responder-encuesta.php; 404.html lleva de /encuesta a /guias/encuesta.
+- Por qué: con la entrada (80) la página daba 404. actualizar.php solo instala páginas nuevas en guias/ y concursos/, y no acepta PHP nuevos. La imagen ya programada en redes dice /encuesta, por eso se conserva esa dirección.
+- Para la otra IA: antes de crear un archivo nuevo, revisar que su ruta esté en la lista del actualizador.
+
 ## 2026-12-25 (80) · Encuesta a aspirantes en /encuesta (sitio.pak y php.pak)
 - Qué: página nueva encuesta.html con 9 preguntas y correo opcional; responder-encuesta.php guarda las respuestas; _encuesta.php tiene las preguntas; Admin → /admin/?encuesta=1 muestra los porcentajes por concurso y descarga dos CSV (respuestas y correos). Imagen para redes og-encuesta.png.
 - Por qué: Ariel quiere saber qué les cuesta más a los aspirantes, cómo estudian y qué precio ven justo, para mejorar las cartillas interactivas.
