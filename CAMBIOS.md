@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: décima tanda de lecciones ilustradas (primaria completa)
+- **Qué:** pasan al formato ilustrado las 32 lecciones que faltaban de primaria (funciones, evaluación, SIEE, casos de sociales y funciones con norma) y las 27 de secundaria que tienen el mismo contenido: 59 en total. Se corrige el nombre del PIAR y se pone su texto literal del Decreto 1421 de 2017; se precisa que la no promoción la decide la instancia que fije el SIEE; se cambia una cita por el estándar de sexto a séptimo del Ministerio de Educación (2004); y se corrige una frase en la ruta de maltrato.
+- **Por qué:** seguir con el formato aprobado. Con esta tanda quedan ilustradas todas las lecciones de primaria.
+
 ## 2026-12-26 · Procuraduría: corrección de la ficha del cargo 260 (Sustanciador 4SU-08) y de propósitos cortados
 - **Qué:** en la convocatoria 260-2026 se ponen completos el propósito, los procesos y la ubicación de los 41 cargos por dependencia y ciudad, y se retira el núcleo de conocimientos comunes, porque la convocatoria dice "No aplica". Lo mismo se aplica a la convocatoria 364, que también dice "No aplica". En otras 144 convocatorias el propósito, que salía cortado a mitad de frase, vuelve a mostrarse completo con el texto del manual.
 - **Por qué:** al comparar la cartilla con el PDF oficial (Resolución 243 de 2026, versión 4) la ficha mostraba datos cortados y capítulos que la convocatoria no exige.
