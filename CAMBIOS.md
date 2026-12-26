@@ -1,3 +1,9 @@
+## 2026-12-25 (80) · Encuesta a aspirantes en /encuesta (sitio.pak y php.pak)
+- Qué: página nueva encuesta.html con 9 preguntas y correo opcional; responder-encuesta.php guarda las respuestas; _encuesta.php tiene las preguntas; Admin → /admin/?encuesta=1 muestra los porcentajes por concurso y descarga dos CSV (respuestas y correos). Imagen para redes og-encuesta.png.
+- Por qué: Ariel quiere saber qué les cuesta más a los aspirantes, cómo estudian y qué precio ven justo, para mejorar las cartillas interactivas.
+- Cómo: las respuestas van a ce_data/encuesta-1.jsonl con el día, sin IP ni correo. El correo va aparte, en ce_data/encuesta-1-correos.json, ordenado alfabéticamente para que no se pueda unir con las respuestas. Es obligatorio confirmar mayoría de edad y aceptar privacidad y términos. En esta página no se cargan los rastreadores de Meta y Google, ni el chat, ni el aviso de pago, ni la barra inferior (tapaba el botón Siguiente en el celular).
+- Ojo: los correos solo se pueden usar para enviar los resultados; no autorizaron publicidad. Si cambian las preguntas hay que cambiarlas en encuesta.html y en _encuesta.php (se generan juntas).
+
 ## 2026-12-25 (79) · Publicidad: un caso por concurso cada mañana, del 26 al 31 de diciembre (cartilla.enc)
 - Qué: 24 publicaciones nuevas en Admin → Publicidad (Procuraduría 6:00, CAR 6:20, Docentes 6:40 y ESE 2 7:00 a. m.), cada una con imagen, historia, textos por red y la respuesta para las 9:00 p. m. Las piezas de Procuraduría de las 7:00 a. m. pasan a las 2:00 p. m. entre el 26 y el 31.
 - Por qué: Ariel vio que las preguntas traen más comentarios y pidió un caso por concurso para la página y los grupos todos los días a primera hora.
