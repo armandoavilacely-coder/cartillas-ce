@@ -1,3 +1,7 @@
+## 2026-12-26 · Docentes: segunda tanda de 30 lecciones ilustradas
+- **Qué:** pasan al formato ilustrado 6 lecciones del manual y antecedentes de directivos, 12 del orientador, 4 de antecedentes del docente de aula, 4 del manual de preescolar y primaria, 2 de gestión académica y 2 de preescolar. Los ejemplos con cuentas se ven como un recibo con el total.
+- **Por qué:** continuar el formato aprobado, en tandas de 30. Los artículos literales no cambian; las tablas de cuentas partían palabras en el celular.
+
 ## 2026-12-26 · Docentes: 30 lecciones ilustradas (el concurso, el manual y directivos)
 - **Qué:** pasan al formato ilustrado las 18 lecciones sobre el concurso, 5 del manual común, 2 del manual de directivos, 4 del director rural y 1 del coordinador. Nuevos recursos: barras con el peso de cada prueba y rutas paso a paso.
 - **Por qué:** el usuario aprobó el formato y pidió tandas de 30. Los artículos literales, las explicaciones y las precisiones no cambian. Se aclara la excepción del artículo 35 de la Ley 1098 para menores de 15 años.
