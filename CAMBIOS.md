@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla Docentes: tanda 17, filosofía y religión (26 lecciones)
+- **Qué:** 14 lecciones de filosofía y 12 de educación religiosa pasan al formato ilustrado. Los mapas viejos se reemplazan por cuadros con los mismos autores, ideas y normas.
+- **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato. Van 542 de 619 lecciones ilustradas.
+
 ## 2026-12-27 · Cartilla Docentes: tanda 16, sociales y económicas (28 lecciones)
 - **Qué:** 16 lecciones de ciencias sociales y 12 de ciencias económicas y políticas pasan al formato ilustrado. La JEP deja de aparecer dentro de la rama judicial y queda en el marco del Acuerdo Final.
 - **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato; la JEP tiene régimen legal propio y no hace parte de la rama judicial. Van 516 de 619 lecciones ilustradas.
