@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla Docentes: tanda 13, inglés ilustrado (23 lecciones)
+- **Qué:** las 23 lecciones de inglés de secundaria pasan al formato ilustrado (definición, mapa, qué significa, clave y Compruébalo). Se precisa la Resolución 018035 de 2021: publica la lista de exámenes que certifican el nivel de lengua.
+- **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato; la frase anterior le atribuía a esa resolución una exigencia que no trae. Van 427 de 619 lecciones ilustradas.
+
 ## 2026-12-27 · Docentes: duodécima tanda de lecciones ilustradas (lengua castellana completa)
 - **Qué:** pasan al formato ilustrado las 25 lecciones de humanidades y lengua castellana. Se actualiza la regla de la tilde en «solo»: se escribe sin tilde y la RAE la admite, como opción, si quien escribe percibe ambigüedad.
 - **Por qué:** seguir con el formato aprobado y corregir una regla desactualizada. Van 404 de 619 lecciones ilustradas.
