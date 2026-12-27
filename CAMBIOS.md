@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla Docentes: tanda 14, ciencias naturales, física y química (29 lecciones)
+- **Qué:** 29 lecciones del bloque de ciencias naturales (base común, física y química) pasan al formato ilustrado. Las cifras de miles quedan con punto (1.200 kg), porque con espacio se partían en dos renglones en el celular.
+- **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato. Van 456 de 619 lecciones ilustradas.
+
 ## 2026-12-27 · Cartilla Docentes: tanda 13, inglés ilustrado (23 lecciones)
 - **Qué:** las 23 lecciones de inglés de secundaria pasan al formato ilustrado (definición, mapa, qué significa, clave y Compruébalo). Se precisa la Resolución 018035 de 2021: publica la lista de exámenes que certifican el nivel de lengua.
 - **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato; la frase anterior le atribuía a esa resolución una exigencia que no trae. Van 427 de 619 lecciones ilustradas.
