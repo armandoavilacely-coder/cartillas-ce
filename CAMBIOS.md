@@ -1,3 +1,7 @@
+## 2026-12-27 · Docentes: undécima tanda de lecciones ilustradas (matemáticas completa)
+- **Qué:** pasan al formato ilustrado las 25 lecciones de matemáticas, las 7 que faltaban de competencias funcionales de secundaria y la de funciones del docente de área: 33 en total. Se corrige un promedio mal calculado (era 3,24 y es 3,39) en dos lecciones y en la explicación de una pregunta; se arregla la lección de inecuaciones, donde el signo "<" cortaba el texto; y se cambia un "verifica la norma" por la norma exacta del SIEE.
+- **Por qué:** seguir con el formato aprobado y corregir errores encontrados al revisar. Con esta tanda queda ilustrada toda el área de matemáticas.
+
 ## 2026-12-26 · Docentes: décima tanda de lecciones ilustradas (primaria completa)
 - **Qué:** pasan al formato ilustrado las 32 lecciones que faltaban de primaria (funciones, evaluación, SIEE, casos de sociales y funciones con norma) y las 27 de secundaria que tienen el mismo contenido: 59 en total. Se corrige el nombre del PIAR y se pone su texto literal del Decreto 1421 de 2017; se precisa que la no promoción la decide la instancia que fije el SIEE; se cambia una cita por el estándar de sexto a séptimo del Ministerio de Educación (2004); y se corrige una frase en la ruta de maltrato.
 - **Por qué:** seguir con el formato aprobado. Con esta tanda quedan ilustradas todas las lecciones de primaria.
