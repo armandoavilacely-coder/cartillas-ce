@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla Docentes: tanda 15, biología, química y física (32 lecciones)
+- **Qué:** 14 lecciones de biología y práctica de aula, 9 de química y 9 de física pasan al formato ilustrado. Los mapas viejos se reemplazan por cuadros que conservan sus fórmulas y datos.
+- **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato. Van 488 de 619 lecciones ilustradas.
+
 ## 2026-12-27 · Cartilla Docentes: tanda 14, ciencias naturales, física y química (29 lecciones)
 - **Qué:** 29 lecciones del bloque de ciencias naturales (base común, física y química) pasan al formato ilustrado. Las cifras de miles quedan con punto (1.200 kg), porque con espacio se partían en dos renglones en el celular.
 - **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato. Van 456 de 619 lecciones ilustradas.
