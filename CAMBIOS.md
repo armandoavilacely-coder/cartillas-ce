@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla ESE 2: respuestas correctas de tres módulos
+- **Qué:** corregí la respuesta marcada como correcta en 63 preguntas: 21 de Seguridad y salud en el trabajo, 20 de Promoción y prevención, 20 de Sistemas y 2 de Equipos biomédicos, en los tres niveles (asistencial, técnico y profesional). También precisé la pregunta y la lección de Urgencias sobre quién responde en el traslado: si la ambulancia es de otra empresa, aplica el artículo 2.5.3.2.16 del Decreto 780 de 2016.
+- **Por qué:** la opción marcada no coincidía con la explicación de la misma pregunta, desde la primera versión de la cartilla. Revisé cada clave contra su explicación. Los enunciados y las opciones no cambiaron.
+
 ## 2026-12-27 · Cartilla Docentes: tanda 19, educación física, ética y tecnología (44 lecciones)
 - **Qué:** 13 lecciones de educación física, 18 de ética y 13 de tecnología pasan al formato ilustrado. Se quita la mención a Supérate: el programa vigente se llama Juegos Intercolegiados Nacionales.
 - **Por qué:** con esta tanda quedan ilustradas todas las lecciones de Docentes; Mindeporte usa hoy el nombre Juegos Intercolegiados Nacionales. Van 619 de 619 lecciones ilustradas.
