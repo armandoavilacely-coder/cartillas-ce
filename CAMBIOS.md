@@ -1,3 +1,7 @@
+## 2026-12-27 · Cartilla Docentes: tanda 19, educación física, ética y tecnología (44 lecciones)
+- **Qué:** 13 lecciones de educación física, 18 de ética y 13 de tecnología pasan al formato ilustrado. Se quita la mención a Supérate: el programa vigente se llama Juegos Intercolegiados Nacionales.
+- **Por qué:** con esta tanda quedan ilustradas todas las lecciones de Docentes; Mindeporte usa hoy el nombre Juegos Intercolegiados Nacionales. Van 619 de 619 lecciones ilustradas.
+
 ## 2026-12-27 · Cartilla Docentes: tanda 18, educación artística (33 lecciones)
 - **Qué:** las 33 lecciones de artística (base común, música, danzas, artes escénicas y artes plásticas) pasan al formato ilustrado. Se corrige el glosario de compás (el pasillo va en 3/4 y el bambuco en 6/8, como ya decía otra lección) y se completa la equivalencia de la semicorchea.
 - **Por qué:** sigue el plan de tener todas las lecciones de Docentes con el mismo formato; dos lecciones de música decían cosas distintas sobre el bambuco. Van 575 de 619 lecciones ilustradas.
