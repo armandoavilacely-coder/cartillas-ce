@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: 22 lecciones técnicas de logística y producción
+- **Qué:** cuatro capítulos nuevos marcados «Nuevo»: Logística (6), Producción industrial (6), Sistema integrado de gestión (5) y Seguridad y salud en el trabajo para instructores (5), con 44 preguntas de caso. Cada uno se asigna a su cargo de instructor.
+- **Por qué:** esos cuatro cargos tenían entre 19 y 28 temas técnicos de su ficha en «por estudiar», sin lección. Con esto queda cubierta toda la red Logística y Gestión de la Producción.
+- **Cómo:** se incluyen los cambios recientes que la ficha no trae: ISO 9001 e ISO 14001 versión 2026, ISO 45001 en lugar de OHSAS 18001 y Decreto 1072 de 2015 en lugar del 1443 de 2014. Probadas las 341 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: capítulo nuevo de procesamiento de alimentos (10 lecciones)
 - **Qué:** capítulo «Procesamiento de alimentos» con 10 lecciones marcadas «Nuevo» y 24 preguntas de caso. Se asigna a los seis cargos de instructor de alimentos: frutas y verduras, chocolatería, panadería, cárnicos, lácteos y pescados.
 - **Por qué:** esos cargos tenían 17 temas técnicos de su ficha en «por estudiar», sin lección. Es la primera familia técnica de instructores que queda cubierta.
