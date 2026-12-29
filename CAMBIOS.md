@@ -1,3 +1,9 @@
+## 2026-12-28 · Admin: concurso SENA 4 con sus cinco niveles
+- **Qué:** SENA 4 queda como un concurso más del admin: crear códigos (empiezan por N-), activar o quitar el concurso a un código, ventas, clientes, filtros, correos, finanzas, avance, puesto anónimo y entornos de prueba («Ver como»). Niveles: asistencial, técnico, profesional, instructor, asesor o todos. El cliente con código SENA la ve en Mi panel y solo encuentra los cargos de su nivel; su avance se guarda en el servidor. También se corrige un error viejo: a los clientes con más de un concurso el botón «Cambiar de concurso» les fallaba.
+- **Por qué:** Ariel pidió crear el concurso en el admin para administrar todo lo del SENA 4.
+- **Cómo:** claves sena-asi/tec/pro/ins/ase/todos en lib.php, api.php, index.php y en la cartilla; los bloques de SENA pasan antes de pub-data y el servidor los entrega como archivo aparte, igual que ESE. Clave de avance: sena-env-sena-todos-v1.
+- **Falta:** precio. Mientras no se defina, SENA suma $0 en Ventas (se puede escribir el valor a mano) y no se vende por la página ni por Wompi.
+
 ## 2026-12-28 · Acceso: la cartilla SENA 4 queda protegida como módulo de pago
 - **Qué:** acceso/index.php trata «sena» igual que Procuraduría: el contenido solo se entrega a quien tenga un plan que incluya SENA o al administrador; a los demás el servidor les responde 403 y la página les llega sin esos datos.
 - **Por qué:** Ariel pidió que la cartilla del SENA sea exclusiva de quienes pagan, con el mismo nivel de seguridad de Procuraduría. Antes dependía solo del marcador CE-PUB; si se desfasaba, el contenido podía llegar a otros clientes.
