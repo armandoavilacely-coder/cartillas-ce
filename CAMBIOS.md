@@ -1,3 +1,9 @@
+## 2026-12-28 · Acceso: la cartilla SENA 4 queda protegida como módulo de pago
+- **Qué:** acceso/index.php trata «sena» igual que Procuraduría: el contenido solo se entrega a quien tenga un plan que incluya SENA o al administrador; a los demás el servidor les responde 403 y la página les llega sin esos datos.
+- **Por qué:** Ariel pidió que la cartilla del SENA sea exclusiva de quienes pagan, con el mismo nivel de seguridad de Procuraduría. Antes dependía solo del marcador CE-PUB; si se desfasaba, el contenido podía llegar a otros clientes.
+- **Cómo:** «sena» en ce_mods_dueno, en ?js= (sena y dsena) y en los dos recortes de la página. Probado con PHP: Procuraduría, CAR, plan desconocido, cuenta gratis, SENA y administrador, con el marcador bien y desfasado.
+- **Falta:** precio, códigos y pago (lib.php, api.php, wompi.php); hoy no se pueden crear códigos SENA.
+
 ## 2026-12-28 · Cartilla SENA 4: primera versión, visible solo para el administrador
 - **Qué:** cartilla nueva del concurso SENA 4 con la estructura y el diseño de Procuraduría: selector de cargo, portada por núcleos con franjas, «Tu empleo por dentro», plan de estudio por módulos, simulacro, fichas de repaso y novedades. Trae 633 perfiles (Asistencial 8, Técnico 57, Profesional 381, Instructor 153, Asesor 34), 67 capítulos, 297 lecciones y 924 preguntas. Los capítulos de cada cargo salen de los conocimientos de su ficha. También se corrigió el marcador CE-PUB, que estaba corrido 1.098 bytes.
 - **Por qué:** Ariel pidió crear la cartilla del SENA igual a la de Procuraduría y con el contenido según el manual de funciones de cada cargo. Queda solo para el administrador porque faltan el precio y los códigos de acceso en el servidor.
