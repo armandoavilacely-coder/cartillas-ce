@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: 18 lecciones técnicas de comercio y ventas
+- **Qué:** tres capítulos nuevos marcados «Nuevo»: Mercadeo y ventas (9), Negociación internacional (5) y Contact center y BPO (4), con 36 preguntas de caso. Se asignan a los cuatro cargos de instructor de la red Comercio y Ventas.
+- **Por qué:** esos cargos tenían entre 18 y 31 temas técnicos de su ficha en «por estudiar», sin lección.
+- **Cómo:** se verificaron las normas y se incluye la Ley 2586 de 2026 (nuevo régimen sancionatorio aduanero). Queda pendiente el tema de inglés A2 del instructor de Contact Center. Probadas las 359 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: 22 lecciones técnicas de logística y producción
 - **Qué:** cuatro capítulos nuevos marcados «Nuevo»: Logística (6), Producción industrial (6), Sistema integrado de gestión (5) y Seguridad y salud en el trabajo para instructores (5), con 44 preguntas de caso. Cada uno se asigna a su cargo de instructor.
 - **Por qué:** esos cuatro cargos tenían entre 19 y 28 temas técnicos de su ficha en «por estudiar», sin lección. Con esto queda cubierta toda la red Logística y Gestión de la Producción.
