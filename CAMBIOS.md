@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: quedan ilustradas todas las lecciones (84 más)
+- **Qué:** bienes, talento humano, seguridad y salud, gestión documental a fondo, tecnología, procedimiento administrativo, argumentación jurídica, penal, auditoría, comunicación, bibliotecología y responsabilidad social suman mapas mentales, flujos, cuadros comparativos, gráficos y autoevaluación. La lección de Gobierno Digital se actualiza al Decreto 767 de 2022.
+- **Por qué:** completar el pedido de Ariel de lecciones más pedagógicas en todo el concurso SENA; el Decreto 1008 de 2018 ya fue subrogado y la lección lo mostraba como vigente.
+- **Cómo:** promedio de 3,9 recursos visuales y 13 ilustraciones por lección, cerca de un 35 % menos que Docentes (6,6 y 20). Probadas las 309 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: 122 lecciones generales con mapas, flujos y comparadores
 - **Qué:** Constitución, Estado, integridad, disciplinario, petición y tutela, servicio al ciudadano, gestión documental, ofimática, MIPG y control interno, planeación, contratación y presupuesto suman mapa mental, flujo de pasos, cuadro comparativo, gráficos y tres preguntas de autoevaluación por lección.
 - **Por qué:** Ariel pidió que todas las lecciones del SENA fueran más pedagógicas, con un 30 % menos de ilustraciones que Docentes. Van 213 de 309 lecciones.
