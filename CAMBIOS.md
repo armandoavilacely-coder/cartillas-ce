@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: 25 lecciones administrativas y de bibliotecas
+- **Qué:** cuatro capítulos nuevos marcados «Nuevo»: Gestión administrativa (6), Procesos de talento humano (6), Gestión documental y archivo (6) y Bibliotecas (7), con 50 preguntas de caso.
+- **Por qué:** los instructores de esas cuatro áreas tenían los temas técnicos de su ficha sin lección.
+- **Cómo:** cada capítulo se conectó a su área. Probadas las 394 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: 10 lecciones de contabilidad y finanzas
 - **Qué:** capítulo nuevo marcado «Nuevo», Contabilidad y finanzas (10 lecciones, 21 preguntas de caso): marco NIF, partida doble, estados financieros, indicadores, nómina, impuestos, costos, tesorería, control y riesgos, y crédito y cartera.
 - **Por qué:** los instructores de Contabilidad, Finanzas y Servicios Financieros tenían los temas técnicos de su ficha sin lección.
