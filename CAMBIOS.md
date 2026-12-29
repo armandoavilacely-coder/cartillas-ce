@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: lecciones más completas, ilustradas y con los documentos propios del SENA
+- **Qué:** las 91 lecciones propias del SENA suman mapas mentales, flujos, comparadores, gráficos de barras, precisiones, caso resuelto y autoevaluación. Entran 12 lecciones nuevas con documentos del SENA: Código de Integridad, Programa de Transparencia y Ética Pública, trato digno, protocolo de atención, PQRSD, política de riesgos y su materialización, política de archivos, seguridad de la información, plan de SST 2026, Plan Estratégico 2023-2026 y el motivo de la suspensión. Hay 15 preguntas de caso nuevas. Las 12 habilidades pedagógicas comunes a los instructores pasan de «Por estudiar» a los capítulos que las cubren.
+- **Por qué:** Ariel pidió lecciones menos básicas y más pedagógicas, con un 30 % menos de ilustraciones que Docentes, y contenido según el manual de funciones.
+- **Cómo:** biblioteca visual de Docentes (dv) con motor kit.py. Las citas largas y las tablas ya no se salen de la pantalla del celular. Probadas las 309 lecciones en ancho de 390 px, sin desbordes ni errores. Las 206 lecciones reutilizadas de otros concursos siguen en la próxima tanda.
+
 ## 2026-12-28 · SENA 4: el selector de cargo ya funciona en el celular
 - **Qué:** la lista desplegable de cargos se cambia por una lista de botones: se elige el nivel o se escribe el cargo, se toca y entra directo a los temas.
 - **Por qué:** en Chrome de Android la lista se quedaba trabada y no seleccionaba el cargo (lo reportó Ariel con captura).
