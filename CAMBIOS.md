@@ -1,3 +1,8 @@
+## 2026-12-28 · SENA 4: el selector de cargo ya funciona en el celular
+- **Qué:** la lista desplegable de cargos se cambia por una lista de botones: se elige el nivel o se escribe el cargo, se toca y entra directo a los temas.
+- **Por qué:** en Chrome de Android la lista se quedaba trabada y no seleccionaba el cargo (lo reportó Ariel con captura).
+- **Cómo:** función gate() de s-sena, sin select de cargo. Probado con toque en pantalla de celular, con todos los niveles y con un código de solo instructor.
+
 ## 2026-12-28 · SENA 4: precios por nivel y página de pago
 - **Qué:** precios 2026 del SENA 4: asistencial $55.000, técnico $60.000, profesional $65.000, instructor $65.000 y asesor $70.000 (Plus +$20.000). Quedan en Ventas del admin (lib.php y cartilla) y en pagar.html, con un aviso de que el proceso está suspendido y sin fecha de prueba. «Todos los niveles» no tiene precio de lista: se escribe a mano.
 - **Por qué:** Ariel aprobó la escala propuesta con $5.000 más en cada nivel.
