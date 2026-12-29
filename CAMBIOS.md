@@ -1,3 +1,9 @@
+## 2026-12-29 · Acceso: un computador y un celular a la vez (php.pak)
+- **Qué:** cada código de cliente puede estar abierto en un computador y en un celular al mismo tiempo. Un segundo equipo del mismo tipo cierra el anterior de ese tipo.
+- **Por qué:** con el límite de un solo equipo, una clienta quedaba por fuera al alternar equipos; Ariel pidió permitir un computador y un celular, nada más.
+- **Cómo:** en acceso/lib.php (ce_equipo_validar) cada equipo se marca como «pc» o «cel» según el navegador; las sesiones antiguas sin marca se conservan si su cupo está libre. Se actualizó el texto de Seguridad. Probado con un simulador en PHP.
+- **Qué falta:** confirmar con clientes reales.
+
 ## 2026-12-29 · SENA 4: 25 lecciones administrativas y de bibliotecas
 - **Qué:** cuatro capítulos nuevos marcados «Nuevo»: Gestión administrativa (6), Procesos de talento humano (6), Gestión documental y archivo (6) y Bibliotecas (7), con 50 preguntas de caso.
 - **Por qué:** los instructores de esas cuatro áreas tenían los temas técnicos de su ficha sin lección.
