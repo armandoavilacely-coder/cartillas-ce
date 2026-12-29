@@ -1,3 +1,9 @@
+## 2026-12-28 · SENA 4: precios por nivel y página de pago
+- **Qué:** precios 2026 del SENA 4: asistencial $55.000, técnico $60.000, profesional $65.000, instructor $65.000 y asesor $70.000 (Plus +$20.000). Quedan en Ventas del admin (lib.php y cartilla) y en pagar.html, con un aviso de que el proceso está suspendido y sin fecha de prueba. «Todos los niveles» no tiene precio de lista: se escribe a mano.
+- **Por qué:** Ariel aprobó la escala propuesta con $5.000 más en cada nivel.
+- **Cómo:** la opción SENA de pagar.html aparece sola cuando acceso/wompi.php?vende=1 responde sena:true. wompi.php no está en el repositorio: Ariel debe subirlo por cPanel. wp_precio_base trae 45/50/55/55/60 mil y wp_alza suma 10.000; no cambiar las dos cosas a la vez.
+- **También:** cuando un cliente compraba por Wompi un segundo concurso o nivel, wompi.php unía los planes con coma y la cartilla y el admin solo entendían «+». Ahora se aceptan las dos formas y el wompi.php nuevo une con «+».
+
 ## 2026-12-28 · Admin: concurso SENA 4 con sus cinco niveles
 - **Qué:** SENA 4 queda como un concurso más del admin: crear códigos (empiezan por N-), activar o quitar el concurso a un código, ventas, clientes, filtros, correos, finanzas, avance, puesto anónimo y entornos de prueba («Ver como»). Niveles: asistencial, técnico, profesional, instructor, asesor o todos. El cliente con código SENA la ve en Mi panel y solo encuentra los cargos de su nivel; su avance se guarda en el servidor. También se corrige un error viejo: a los clientes con más de un concurso el botón «Cambiar de concurso» les fallaba.
 - **Por qué:** Ariel pidió crear el concurso en el admin para administrar todo lo del SENA 4.
