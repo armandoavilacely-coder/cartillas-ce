@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: 10 lecciones de contabilidad y finanzas
+- **Qué:** capítulo nuevo marcado «Nuevo», Contabilidad y finanzas (10 lecciones, 21 preguntas de caso): marco NIF, partida doble, estados financieros, indicadores, nómina, impuestos, costos, tesorería, control y riesgos, y crédito y cartera.
+- **Por qué:** los instructores de Contabilidad, Finanzas y Servicios Financieros tenían los temas técnicos de su ficha sin lección.
+- **Cómo:** se conectó el capítulo a las tres áreas. Probadas las 369 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: 18 lecciones técnicas de comercio y ventas
 - **Qué:** tres capítulos nuevos marcados «Nuevo»: Mercadeo y ventas (9), Negociación internacional (5) y Contact center y BPO (4), con 36 preguntas de caso. Se asignan a los cuatro cargos de instructor de la red Comercio y Ventas.
 - **Por qué:** esos cargos tenían entre 18 y 31 temas técnicos de su ficha en «por estudiar», sin lección.
