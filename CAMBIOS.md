@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: 122 lecciones generales con mapas, flujos y comparadores
+- **Qué:** Constitución, Estado, integridad, disciplinario, petición y tutela, servicio al ciudadano, gestión documental, ofimática, MIPG y control interno, planeación, contratación y presupuesto suman mapa mental, flujo de pasos, cuadro comparativo, gráficos y tres preguntas de autoevaluación por lección.
+- **Por qué:** Ariel pidió que todas las lecciones del SENA fueran más pedagógicas, con un 30 % menos de ilustraciones que Docentes. Van 213 de 309 lecciones.
+- **Cómo:** los textos legales literales no se tocaron; los cuadros se insertan antes de cada subtítulo. Probadas las 309 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: lecciones más completas, ilustradas y con los documentos propios del SENA
 - **Qué:** las 91 lecciones propias del SENA suman mapas mentales, flujos, comparadores, gráficos de barras, precisiones, caso resuelto y autoevaluación. Entran 12 lecciones nuevas con documentos del SENA: Código de Integridad, Programa de Transparencia y Ética Pública, trato digno, protocolo de atención, PQRSD, política de riesgos y su materialización, política de archivos, seguridad de la información, plan de SST 2026, Plan Estratégico 2023-2026 y el motivo de la suspensión. Hay 15 preguntas de caso nuevas. Las 12 habilidades pedagógicas comunes a los instructores pasan de «Por estudiar» a los capítulos que las cubren.
 - **Por qué:** Ariel pidió lecciones menos básicas y más pedagógicas, con un 30 % menos de ilustraciones que Docentes, y contenido según el manual de funciones.
