@@ -1,3 +1,8 @@
+## 2026-12-29 · SENA 4: capítulo nuevo de procesamiento de alimentos (10 lecciones)
+- **Qué:** capítulo «Procesamiento de alimentos» con 10 lecciones marcadas «Nuevo» y 24 preguntas de caso. Se asigna a los seis cargos de instructor de alimentos: frutas y verduras, chocolatería, panadería, cárnicos, lácteos y pescados.
+- **Por qué:** esos cargos tenían 17 temas técnicos de su ficha en «por estudiar», sin lección. Es la primera familia técnica de instructores que queda cubierta.
+- **Cómo:** normas verificadas en fuente oficial (Resolución 2674 de 2013, Decreto 60 de 2002, resoluciones 5109 de 2005 y 810 de 2021). Probadas las 319 lecciones en ancho de celular, sin desbordes ni errores.
+
 ## 2026-12-29 · SENA 4: quedan ilustradas todas las lecciones (84 más)
 - **Qué:** bienes, talento humano, seguridad y salud, gestión documental a fondo, tecnología, procedimiento administrativo, argumentación jurídica, penal, auditoría, comunicación, bibliotecología y responsabilidad social suman mapas mentales, flujos, cuadros comparativos, gráficos y autoevaluación. La lección de Gobierno Digital se actualiza al Decreto 767 de 2022.
 - **Por qué:** completar el pedido de Ariel de lecciones más pedagógicas en todo el concurso SENA; el Decreto 1008 de 2018 ya fue subrogado y la lección lo mostraba como vigente.
