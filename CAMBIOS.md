@@ -1,3 +1,9 @@
+## 2026-12-30 · Simulacro de Procuraduría con cuatro opciones (cartilla.enc)
+- **Por qué:** un aspirante señaló que las pruebas anteriores usaron cuatro opciones; Ariel decidió manejar cuatro mientras sale la guía del concurso («Publica»).
+- **Qué:** las 30 preguntas del simulacro pasan de 3 a 4 opciones. No cambian los enunciados ni las respuestas correctas; la correcta no es la opción más larga y queda repartida entre A, B, C y D.
+- **Cómo:** solo se reemplazó el bloque fp-simulacro-procuraduria; CE-PUB no cambia porque el bloque va después del marcador.
+- **Qué falta:** las preguntas de la cartilla de Procuraduría siguen con 3 opciones.
+
 ## 2026-12-29 · Acceso: un computador y un celular a la vez (php.pak)
 - **Qué:** cada código de cliente puede estar abierto en un computador y en un celular al mismo tiempo. Un segundo equipo del mismo tipo cierra el anterior de ese tipo.
 - **Por qué:** con el límite de un solo equipo, una clienta quedaba por fuera al alternar equipos; Ariel pidió permitir un computador y un celular, nada más.
