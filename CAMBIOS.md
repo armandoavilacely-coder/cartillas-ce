@@ -1,3 +1,9 @@
+## 2026-12-30 · Admin: buscador de cargo por OPEC para CAR (cartilla.enc)
+- **Por qué:** Ariel no podía escoger el cargo de un cliente CAR por OPEC (caso 251074); CAR solo dejaba elegir el nivel. Aprobado por Ariel.
+- **Qué:** en Administrar, «Cambiar nivel y cargo», CAR tiene buscador por OPEC, nombre o corporación con las 1.389 ofertas; el nivel se toma del cargo. ESE 2 y SENA 4 siguen sin buscador en el admin.
+- **Cómo:** se agregan las ofertas a CE_CG a partir de d-car y se quita CAR de la excepción en nvc. CE-PUB recalculado (59184808). No se tocó ningún s-* ni br-*. Probado a 400 px: busca, elige y guarda 251074.
+- **Qué falta:** el cargo guardado en el admin es informativo; el cliente escoge su oferta al entrar.
+
 ## 2026-12-30 · Simulacro de Procuraduría con cuatro opciones (cartilla.enc)
 - **Por qué:** un aspirante señaló que las pruebas anteriores usaron cuatro opciones; Ariel decidió manejar cuatro mientras sale la guía del concurso («Publica»).
 - **Qué:** las 30 preguntas del simulacro pasan de 3 a 4 opciones. No cambian los enunciados ni las respuestas correctas; la correcta no es la opción más larga y queda repartida entre A, B, C y D.
