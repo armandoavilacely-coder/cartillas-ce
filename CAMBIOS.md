@@ -4,6 +4,11 @@
 - **Cómo:** en acceso/lib.php (ce_equipo_validar) cada equipo se marca como «pc» o «cel» según el navegador; las sesiones antiguas sin marca se conservan si su cupo está libre. Se actualizó el texto de Seguridad. Probado con un simulador en PHP.
 - **Qué falta:** confirmar con clientes reales.
 
+## 2026-12-30 · Dos noticias nuevas: Territorial y UApA, y DIAN 2676 (sitio.pak)
+- POR QUÉ: avisos de la CNSC del 28 y 29 de diciembre. Ariel pidió publicar las novedades de los concursos («Publica»).
+- QUÉ: guias/noticia-territorial-uapa-resultados-requisitos-20-enero-2027 y guias/noticia-dian-2676-respuestas-reclamaciones-sin-fecha (con imagen para compartir), tarjetas en noticias-concursos y sitemap.
+- CÓMO: herramientas/noticias/mknot_cnsc_2026_12_30.py y og_cnsc_2026_12_30.py. Fuentes: cnsc.gov.co/node/72000 y /node/72116.
+
 ## 2026-12-29 · SENA 4: 25 lecciones administrativas y de bibliotecas
 - **Qué:** cuatro capítulos nuevos marcados «Nuevo»: Gestión administrativa (6), Procesos de talento humano (6), Gestión documental y archivo (6) y Bibliotecas (7), con 50 preguntas de caso.
 - **Por qué:** los instructores de esas cuatro áreas tenían los temas técnicos de su ficha sin lección.
