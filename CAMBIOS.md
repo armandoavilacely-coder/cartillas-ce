@@ -1,3 +1,9 @@
+## 2026-12-31 · Noticia: presidente de la CNSC para 2027 (sitio.pak)
+- **Por qué:** la CNSC lo informó el 30 de diciembre; Ariel aprobó publicarla.
+- **Qué:** guias/noticia-cnsc-presidente-2027-edwin-ruiz-moreno, su imagen, la tarjeta en noticias-concursos y el sitemap.
+- **Cómo:** herramientas/noticias/mknot_cnsc_2026_12_31.py y og_cnsc_2026_12_31.py. Fuentes: portada y perfil del comisionado en cnsc.gov.co.
+- **Qué falta:** nada. Los precios 2027 se publican el 1 de enero.
+
 ## 2026-12-31 · Correo «Último día de precios 2026» (cartilla.enc y sitio.pak)
 - **Por qué:** Ariel pidió escribir a quienes se registraron y no han comprado, con permiso de mercadeo («Publica correo»).
 - **Qué:** plantilla comercial «⏳ Último día de precios 2026» en Email marketing, con su imagen og-correo-ultimo-dia-2026.png.
