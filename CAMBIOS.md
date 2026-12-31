@@ -1,3 +1,9 @@
+## 2026-12-31 · Saludo de año nuevo 2027 (sitio.pak)
+- **Por qué:** Ariel aprobó publicar el saludo y pidió publicarlo siempre en Facebook, Instagram, X y la página web.
+- **Qué:** guias/noticia-feliz-ano-nuevo-2027, sus dos imágenes, la tarjeta en noticias-concursos y el sitemap.
+- **Cómo:** herramientas/noticias/mk_saludo_2027.py, que reutiliza el molde de las noticias.
+- **Qué falta:** nada.
+
 ## 2026-12-31 · Noticia: presidente de la CNSC para 2027 (sitio.pak)
 - **Por qué:** la CNSC lo informó el 30 de diciembre; Ariel aprobó publicarla.
 - **Qué:** guias/noticia-cnsc-presidente-2027-edwin-ruiz-moreno, su imagen, la tarjeta en noticias-concursos y el sitemap.
