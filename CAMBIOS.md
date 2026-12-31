@@ -1,3 +1,9 @@
+## 2026-12-31 · Correo «Último día de precios 2026» (cartilla.enc y sitio.pak)
+- **Por qué:** Ariel pidió escribir a quienes se registraron y no han comprado, con permiso de mercadeo («Publica correo»).
+- **Qué:** plantilla comercial «⏳ Último día de precios 2026» en Email marketing, con su imagen og-correo-ultimo-dia-2026.png.
+- **Cómo:** se agrega a MSG_TPL (com:true) y MSG_IMG; CE-PUB recalculado. No se envía nada solo.
+- **Qué falta:** prueba a info@ y envío, que confirma Ariel. Sirve solo el 31 de diciembre.
+
 ## 2026-12-30 · Admin: buscador de cargo por OPEC para CAR (cartilla.enc)
 - **Por qué:** Ariel no podía escoger el cargo de un cliente CAR por OPEC (caso 251074); CAR solo dejaba elegir el nivel. Aprobado por Ariel.
 - **Qué:** en Administrar, «Cambiar nivel y cargo», CAR tiene buscador por OPEC, nombre o corporación con las 1.389 ofertas; el nivel se toma del cargo. ESE 2 y SENA 4 siguen sin buscador en el admin.
