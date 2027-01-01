@@ -1,3 +1,9 @@
+## 2027-01-01 · Precios 2027 en los mensajes de WhatsApp de cada cargo (sitio.pak)
+- **Por qué:** el mensaje escrito en el botón de WhatsApp conservaba el precio de 2026; lo vio Ariel.
+- **Qué:** 2.418 enlaces en 840 páginas pasan al precio 2027, igual al que muestra cada página. También «desde $55.000» en la encuesta.
+- **Cómo:** en esos enlaces el signo $ va como %24. En el próximo cambio de precios hay que buscar las dos formas.
+- **Qué falta:** nada.
+
 ## 2027-01-01 · Precios 2027: cada precio sube $5.000 (sitio.pak, php.pak y cartilla.enc)
 - **Por qué:** Ariel lo pidió el 31 de diciembre («mañana sube cada precio 5.000»).
 - **Qué:** 50 pasa a 55, 55 a 60, 60 a 65, 65 a 70 y 70 a 75 mil, en el sitio, el chat, el admin y la cartilla. No cambian el Plan Plus (+$20.000) ni Abogados ($99.000). Se retira la plantilla de correo del último día de precios 2026.
