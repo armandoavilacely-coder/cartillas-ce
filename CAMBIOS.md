@@ -1,3 +1,9 @@
+## 2027-01-01 · Precios 2027: cada precio sube $5.000 (sitio.pak, php.pak y cartilla.enc)
+- **Por qué:** Ariel lo pidió el 31 de diciembre («mañana sube cada precio 5.000»).
+- **Qué:** 50 pasa a 55, 55 a 60, 60 a 65, 65 a 70 y 70 a 75 mil, en el sitio, el chat, el admin y la cartilla. No cambian el Plan Plus (+$20.000) ni Abogados ($99.000). Se retira la plantilla de correo del último día de precios 2026.
+- **Cómo:** reemplazo automático y CE-PUB recalculado.
+- **Qué falta:** wompi.php no está en el repositorio. Ariel debe dejar wp_alza() en 15000 desde el 1 de enero; sin ese cambio se cobra el precio anterior.
+
 ## 2026-12-31 · Saludo de año nuevo 2027 (sitio.pak)
 - **Por qué:** Ariel aprobó publicar el saludo y pidió publicarlo siempre en Facebook, Instagram, X y la página web.
 - **Qué:** guias/noticia-feliz-ano-nuevo-2027, sus dos imágenes, la tarjeta en noticias-concursos y el sitemap.
