@@ -1,3 +1,8 @@
+## 2027-01-01 · Términos: concursos disponibles y precios del SENA 4 (sitio.pak)
+- **Por qué:** la sección 1 solo nombraba DIAN y Procuraduría, y la 7 no tenía los precios del SENA 4. Aprobado por Ariel con «Publica».
+- **Qué:** sección 1 con los cinco concursos que se venden; sección 7 con los precios del SENA 4 y el aviso de proceso suspendido.
+- **Qué falta:** nada.
+
 ## 2027-01-01 · Términos: fecha de los valores 2027 (sitio.pak)
 - **Por qué:** los valores ya eran los de 2027, pero el texto decía que regían desde el 26 de noviembre de 2026.
 - **Qué:** la actualización y la vigencia de los valores pasan al 1 de enero de 2027. No cambia ninguna otra condición.
