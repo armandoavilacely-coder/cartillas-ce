@@ -1,3 +1,8 @@
+## 2027-01-01 · Términos: fecha de los valores 2027 (sitio.pak)
+- **Por qué:** los valores ya eran los de 2027, pero el texto decía que regían desde el 26 de noviembre de 2026.
+- **Qué:** la actualización y la vigencia de los valores pasan al 1 de enero de 2027. No cambia ninguna otra condición.
+- **Qué falta:** por decidir con Ariel: precios del SENA 4 en la sección 7 y lista de concursos en la sección 1.
+
 ## 2027-01-01 · Precios 2027 en los mensajes de WhatsApp de cada cargo (sitio.pak)
 - **Por qué:** el mensaje escrito en el botón de WhatsApp conservaba el precio de 2026; lo vio Ariel.
 - **Qué:** 2.418 enlaces en 840 páginas pasan al precio 2027, igual al que muestra cada página. También «desde $55.000» en la encuesta.
