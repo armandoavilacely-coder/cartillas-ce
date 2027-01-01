@@ -1,3 +1,8 @@
+## 2027-01-01 · Procuraduría: fecha tentativa de la prueba, 17 de abril (cartilla.enc)
+- **Por qué:** la cartilla decía "mayo de 2027" en dos sitios y el sitio web ya decía 17 de abril, fecha tentativa anunciada por el procurador. Aprobado por Ariel con "Publica así a todo".
+- **Qué:** se corrige la lección de etapas del concurso y la nota del plan semanal; la fecha por defecto del plan pasa de 2027-05-16 a 2027-04-17. Siempre se dice que no es oficial.
+- **Qué falta:** cambiarla cuando salga la citación. El marcador CE-PUB ya está recalculado.
+
 ## 2027-01-01 · Términos: concursos disponibles y precios del SENA 4 (sitio.pak)
 - **Por qué:** la sección 1 solo nombraba DIAN y Procuraduría, y la 7 no tenía los precios del SENA 4. Aprobado por Ariel con «Publica».
 - **Qué:** sección 1 con los cinco concursos que se venden; sección 7 con los precios del SENA 4 y el aviso de proceso suspendido.
